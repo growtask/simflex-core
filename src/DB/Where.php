@@ -8,7 +8,7 @@ use Exception;
 class Where implements ArrayAccess
 {
     protected array $data = [];
-    protected array $bind = [];
+    protected ?array $bind = null;
 
     /**
      * Конструктор Where.
@@ -20,7 +20,6 @@ class Where implements ArrayAccess
     {
         if ($where instanceof static) {
             $this->data = $where->data;
-            $this->bind = $where->bind;
         }
 
         if (is_string($where) || $where instanceof Expr) {
@@ -35,6 +34,7 @@ class Where implements ArrayAccess
 
     public function offsetSet(mixed $offset, mixed $value): void
     {
+        $this->bind = null;
         if (is_null($offset)) {
             $this->data[] = $value;
         } else {
@@ -49,6 +49,7 @@ class Where implements ArrayAccess
 
     public function offsetUnset(mixed $offset): void
     {
+        $this->bind = null;
         unset($this->data[$offset]);
     }
 
@@ -67,7 +68,7 @@ class Where implements ArrayAccess
 
     public function getBinds(): array
     {
-        return $this->bind;
+        return $this->bind ?? $this->toArray()['bind'];
     }
 
     /**
@@ -77,14 +78,12 @@ class Where implements ArrayAccess
      * @return string SQL-выражение WHERE
      * @throws Exception
      */
-    public function toString(bool $withWhereWord = true): string
+    public function toString(bool $withWhereWord = true, string $parameterPrefix = 'id_'): string
     {
-        if (($data = static::prepareData($this->data, $this->bind)) && $data['result']) {
-            $this->bind = $data['bind'];
-            return ($withWhereWord ? 'WHERE ' : '') . implode(' AND ', $data['result']);
-        }
-
-        return '';
+        $counter = 0;
+        $compiled = static::prepareData($this->data, $parameterPrefix, $counter);
+        $this->bind = $compiled['bind'];
+        return $compiled['result'] ? ($withWhereWord ? 'WHERE ' : '') . implode(' AND ', $compiled['result']) : '';
     }
 
     /**
@@ -92,24 +91,31 @@ class Where implements ArrayAccess
      */
     public function toArray(): array
     {
-        return static::prepareData($this->data, $this->bind);
+        $counter = 0;
+        return static::prepareData($this->data, 'id_', $counter);
     }
 
     /**
      * Подготавливает данные WHERE
      *
      * @param array $data Входные данные
-     * @param array $oldBinds Прежние параметры запроса (если есть)
+     * @param string $parameterPrefix Префикс параметров выражения
+     * @param int $counter Следующий номер параметра, общий для всех условий
      * @return array{result: array, bind: array}
      * @throws Exception
      */
-    protected static function prepareData(array $data, array $oldBinds = []): array
+    protected static function prepareData(array $data, string $parameterPrefix, int &$counter): array
     {
-        $bind = $oldBinds;
+        $bind = [];
         $result = [];
         foreach ($data as $index => $value) {
+            if ($value instanceof self) {
+                $nested = static::prepareData($value->data, $parameterPrefix, $counter);
+                array_push($result, ...$nested['result']);
+                $bind += $nested['bind'];
+                continue;
+            }
             $wrappedIndex = implode('.', array_map(fn($i) => DB::wrapName($i), explode('.', $index)));
-            $idCrc = 'id_' . (string)crc32($wrappedIndex);
 
             if (is_array($value) && !$value) {
                 continue;
@@ -118,18 +124,18 @@ class Where implements ArrayAccess
             } elseif ((string)$index !== (string)(int)$index) {
                 if (is_array($value)) {
                     $values = [];
-                    $i = 0;
-                    foreach ($value as $val) {
-                        $values[] = ':' . $idCrc . '_' . $i;
-                        $bind[$idCrc . '_' . $i] = $val;
-                        $i++;
+                    foreach ($value as $element) {
+                        $parameter = $parameterPrefix . $counter++;
+                        $values[] = ':' . $parameter;
+                        $bind[$parameter] = $element;
                     }
 
                     $values = implode(',', $values);
                     $result[] = "$wrappedIndex IN ($values)";
                 } else {
-                    $result[] = "$wrappedIndex = :$idCrc";
-                    $bind[$idCrc] = $value;
+                    $parameter = $parameterPrefix . $counter++;
+                    $result[] = "$wrappedIndex = :$parameter";
+                    $bind[$parameter] = $value;
                 }
             } else {
                 if (is_array($value)) {
@@ -151,12 +157,7 @@ class Where implements ArrayAccess
      */
     public function add(string|array|Where|Expr $where): void
     {
-        $myArr = $this->toArray();
-
-        $other = new static($where);
-        $otherArr = $other->toArray();
-
-        $this->data = array_filter(array_merge($myArr['result'], $otherArr['result']));
-        $this->bind = array_merge($myArr['bind'], $otherArr['bind']);
+        $this->bind = null;
+        $this->data[] = new static($where);
     }
 }

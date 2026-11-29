@@ -39,7 +39,7 @@ class JoinClause
         $this->alias = $alias;
     }
 
-    public function toSql(string $leftTable): string
+    public function toSql(string $leftTable, string $parameterPrefix = 'id_'): string
     {
         $sql = "$this->type JOIN `$this->table`" . ($this->alias ? " `$this->alias`" : '');
         if (!$this->joinColumn2 && !$this->extraOnConditions) {
@@ -51,7 +51,7 @@ class JoinClause
             $sql .= " ON $c1 = $c2";
             if (
                 $this->extraOnConditions
-                && ($eoc = $this->extraOnConditions->toString(false))
+                && ($eoc = $this->extraOnConditions->toString(false, $parameterPrefix))
             ) {
                 $sql .= " AND $eoc";
             }
