@@ -8,6 +8,15 @@ import {confirm, register, request, toast} from './admin.js';
 
 const path = () => window.location.pathname;
 
+const submitListAction = async (url) => {
+    try {
+        await request(url, {method: 'POST'});
+        window.location.assign(path());
+    } catch (error) {
+        toast(error.message, {type: 'error'});
+    }
+};
+
 /**
  * Адрес списка с фильтрами: значения полей [data-sf-filter] внутри root (меню фильтра колонки, окно фильтров,
  * поиск) и списков фильтров (Dropdown .filter-select); у переключателей radio — выбранный
@@ -205,7 +214,7 @@ register('list', (list) => {
         if (action === 'edit') {
             window.location.href = `?action=form&ids=${ids.join(',')}`;
         } else if (action === 'copy') {
-            window.location.href = `?action=copy&ids=${ids.join(',')}`;
+            await submitListAction(`?action=copy&ids=${ids.join(',')}`);
         } else if (action === 'delete') {
             const isConfirmed = await confirm(
                 ids.length === 1 ? 'Запись будет удалена без возможности восстановления.'
@@ -215,7 +224,7 @@ register('list', (list) => {
             if (isConfirmed) {
                 const params = new URLSearchParams({action: 'delete'});
                 ids.forEach((id) => params.append('rows[]', id));
-                window.location.href = `?${params}`;
+                await submitListAction(`?${params}`);
             }
         }
     });
@@ -228,7 +237,7 @@ register('list', (list) => {
                 confirmText: 'Удалить',
                 danger: true,
             })) {
-                window.location.href = remove.dataset.sfRowDelete;
+                await submitListAction(remove.dataset.sfRowDelete);
             }
             return;
         }
@@ -278,10 +287,12 @@ register('list', (list) => {
         const enumButton = event.target.closest('.td-enum')?.querySelector('[data-sf-enum-change]');
         try {
             if (enumInput && event.target === enumInput && enumButton) {
-                await request(`${enumButton.dataset.sfEnumChange}&newstatus=${encodeURIComponent(enumInput.value)}`);
+                await request(`${enumButton.dataset.sfEnumChange}&newstatus=${encodeURIComponent(enumInput.value)}`,
+                    {method: 'POST'});
                 toast('Статус изменён', {type: 'success'});
             } else if (event.target.matches('[data-sf-npp]')) {
-                await request(`${event.target.dataset.sfNpp}&val=${encodeURIComponent(event.target.value)}`);
+                await request(`${event.target.dataset.sfNpp}&val=${encodeURIComponent(event.target.value)}`,
+                    {method: 'POST'});
             }
         } catch (error) {
             toast(error.message || 'Не удалось сохранить изменение', {type: 'error'});

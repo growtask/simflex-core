@@ -165,7 +165,7 @@ register('table-editor', (root) => {
     };
 
     const load = async (nextPage) => {
-        const response = await request(actionUrl('vtGet', {page: nextPage}));
+        const response = await request(actionUrl('vtGet', {page: nextPage}), {method: 'POST'});
         page = nextPage;
         total = Number(response.total ?? 0);
         data = typeof response.v === 'string' ? JSON.parse(response.v) : response.v;
@@ -258,7 +258,7 @@ register('table-editor', (root) => {
         }
         if (isVirtual) {
             try {
-                await request(actionUrl('vtDelete', {id: key}));
+                await request(actionUrl('vtDelete', {id: key}), {method: 'POST'});
             } catch (error) {
                 toast(error.message || 'Не удалось удалить строку', {type: 'error'});
             }

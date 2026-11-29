@@ -89,11 +89,24 @@ abstract class Table extends Handler
     protected array $errors = [];
     /** По какому-то полю есть фильтр (FieldDefinition::$filter): список показывает панель фильтров */
     protected bool $isFilter = false;
+    /** Методы обработчика, которые вызываются только по POST. Действия виртуальных таблиц тоже требуют POST. */
+    protected const array POST_ACTION_METHODS = [
+        'save', 'savegroup', 'delete', 'copy', 'boolchange', 'changeenum', 'changenpp',
+        'deletefield', 'uploadimg', 'uploadfile', 'uploadtablefile',
+    ];
+    /** Методы, которым требуется право редактирования существующих записей. */
+    protected const array EDIT_ACTION_METHODS = [
+        'boolchange', 'changeenum', 'changenpp', 'deletefield', 'vtadd', 'vtedit', 'vtdelete',
+    ];
+    /** @var array<string, array{method: string}> Имена действий HTTP-запросов и их обработчики. */
     protected array $actionHandlers = [
         '' => ['method' => 'show'],
+        'show' => ['method' => 'show'],
         'form' => ['method' => 'form'],
         'save' => ['method' => 'save'],
         'delete' => ['method' => 'delete'],
+        'copy' => ['method' => 'copy'],
+        'boolChange' => ['method' => 'boolChange'],
         'validate' => ['method' => 'validate'],
         'change_enum' => ['method' => 'changeENUM'],
         'change_npp' => ['method' => 'changeNPP'],
@@ -102,7 +115,11 @@ abstract class Table extends Handler
         'upload_file' => ['method' => 'uploadFile'],
         'upload_table_file' => ['method' => 'uploadTableFile'],
         'showDetail' => ['method' => 'showDetail'],
+        'searchInt' => ['method' => 'searchInt'],
+        'searchMultiKey' => ['method' => 'searchMultiKey'],
         'searchTags' => ['method' => 'searchTags'],
+        'filterReset' => ['method' => 'filterReset'],
+        'columnReset' => ['method' => 'columnReset'],
     ];
     /** Запрос показываемого списка, для полей со связанными записями его записей (FieldMultiKey) */
     public static ?AQ $currentQuery = null;
@@ -432,9 +449,25 @@ abstract class Table extends Handler
      */
     public function content(): string
     {
-        $this->initTable();
-
         $action = $this->request->get('action', '');
+        $method = is_string($action) ? ($this->actionHandlers[$action]['method'] ?? null) : null;
+        if ($method === null || !method_exists($this, $method)) {
+            Container::getResponse()->setStatusCode(404);
+            return (string)Settings::get('error404');
+        }
+        $normalizedMethod = strtolower($method);
+        if (!$this->request->isPost()
+            && (in_array($normalizedMethod, static::POST_ACTION_METHODS, true)
+                || str_starts_with($normalizedMethod, 'vt'))
+        ) {
+            Container::getResponse()->setStatusCode(405)->setHeader('Allow', 'POST');
+            return '';
+        }
+        if (in_array($normalizedMethod, static::EDIT_ACTION_METHODS, true)) {
+            $this->requireEditPermission();
+        }
+
+        $this->initTable();
 
         if ($action === 'save') {
             // запись, её связи и то, что дописывают наследники в save(), сохраняются вместе или не сохраняются
@@ -449,14 +482,13 @@ abstract class Table extends Handler
                 }
                 exit();
             }
+            if (Container::getResponse()->getStatusCode() === 403) {
+                return '';
+            }
             // не сохранено: снова форма, с ошибками
             return $this->form();
         }
 
-        $method = isset($this->actionHandlers[$action]) ? $this->actionHandlers[$action]['method'] : $action;
-        if (!method_exists($this, $method)) {
-            return (string)Settings::get('error404');
-        }
         $out = $this->$method();
         return is_string($out) ? $out : '';
     }
@@ -470,6 +502,15 @@ abstract class Table extends Handler
             throw ApiException::forbidden("Поле «{$field->label}» только для чтения");
         }
         return $newValue;
+    }
+
+    protected function requireEditPermission(): void
+    {
+        if (!$this->canEdit) {
+            $this->sendJson(static function (): never {
+                throw ApiException::forbidden('В этом разделе запрещено редактировать записи');
+            });
+        }
     }
 
     protected function afterChangeENUM(Field $field, $row, $newValue, $success): void
@@ -1311,6 +1352,8 @@ abstract class Table extends Handler
 
     public function copy(): never
     {
+        $this->requireCopyPermission();
+
         $ids = array_map('intval', explode(',', $this->ids));
         $rows = $this->getQuery()->where([$this->pk->name => $ids])->all();
         $fieldNames = ['name', 'title', 'label'];
@@ -1333,6 +1376,15 @@ abstract class Table extends Handler
         }
         header('location: ' . Page::get()->getPath());
         exit;
+    }
+
+    protected function requireCopyPermission(): void
+    {
+        if (!$this->canCopy) {
+            $this->sendJson(static function (): never {
+                throw ApiException::forbidden('Недостаточно прав для копирования записей');
+            });
+        }
     }
 
     /**
@@ -1365,6 +1417,11 @@ abstract class Table extends Handler
 
     public function saveGroup(): string
     {
+        if (!$this->canEditGroup) {
+            $this->denySave();
+            return '';
+        }
+
         $success = true;
         $idList = array_values(array_unique(array_filter(array_map('intval', explode(',', (string)($this->request->post('group_ids', '')))))));
         $ids = implode(',', $idList);
@@ -1420,9 +1477,14 @@ abstract class Table extends Handler
     public function save(): string|int|false
     {
         if (!empty($this->request->post('group_ids'))) {
-            return $this->saveGroup();
+            return $this->saveGroup() ?: false;
         }
 
+        $isInsert = empty($this->request->post($this->pk->name));
+        if ($isInsert ? !$this->canAdd : !$this->canEdit) {
+            $this->denySave();
+            return false;
+        }
         $pkValue = null;
         if ($this->isValid()) {
             foreach ($this->fields as $index => $field) {
@@ -1431,7 +1493,6 @@ abstract class Table extends Handler
                 }
             }
 
-            $isInsert = empty($this->request->post($this->pk->name));
             $isUpdate = !$isInsert;
             // через модель: срабатывают её хуки (beforeSave() и др.) и события
             if ($isInsert) {
@@ -1517,6 +1578,12 @@ abstract class Table extends Handler
 
         // при ошибках content() снова показывает форму с ошибками и отправленными значениями
         return count($this->errors) ? false : $pkValue;
+    }
+
+    private function denySave(): void
+    {
+        Container::getResponse()->setStatusCode(403);
+        Alert::error('Недостаточно прав для сохранения записей');
     }
 
     /**

@@ -9,6 +9,7 @@
 
 use Simflex\Core\Admin\Page;
 use Simflex\Core\Extensions\Alert\Alert;
+use Simflex\Core\Http\Csrf;
 use Simflex\Core\Layout\Components\UI\Core\Buttons\Button\ButtonStyle;
 use Simflex\Core\Layout\Components\UI\Core\Buttons\Button\ButtonTheme;
 use Simflex\Core\Layout\Components\UI\Core\Buttons\Button\Layout as Button;
@@ -27,6 +28,7 @@ $action = Page::url('login') . '?r=' . urlencode($back);
 $card = $page->drawLogo('auth__logo', '/')
     . '<form class="auth-card auth-card-theme_' . $theme . '" method="post" action="'
     . htmlspecialchars($action) . '">'
+    . '<input type="hidden" name="' . Csrf::FIELD . '" value="' . Csrf::token() . '">'
     . '<h1 class="auth-card__title">Вход в панель управления</h1>'
     . $messages['notices']
     . '<div class="auth-card__fields">'

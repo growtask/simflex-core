@@ -19,6 +19,7 @@
 use Simflex\Core\Admin\Fields\Field;
 use Simflex\Core\Admin\Page;
 use Simflex\Core\Helpers\Str;
+use Simflex\Core\Http\Csrf;
 use Simflex\Core\Layout\Components\UI\Core\Buttons\Button\ButtonSize;
 use Simflex\Core\Layout\Components\UI\Core\Buttons\Button\ButtonStyle;
 use Simflex\Core\Layout\Components\UI\Core\Buttons\Button\ButtonTheme;
@@ -159,6 +160,7 @@ $save = fn(string $class) => Button::drawButton(
 ?>
 <form class="edit-form edit-form-theme_<?= $theme ?>" method="post" action="?action=save" enctype="multipart/form-data"
       data-sf="edit-form">
+    <input type="hidden" name="<?= Csrf::FIELD ?>" value="<?= Csrf::token() ?>"/>
     <input id="sf-form-submit" type="hidden" name="submit_save" value=""/>
     <input type="hidden" name="request_uri" value="<?= htmlspecialchars($this->request->getUri()) ?>"/>
     <input type="hidden" id="info-table" value="<?= $this->table ?>"/>

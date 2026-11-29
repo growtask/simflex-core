@@ -6,6 +6,7 @@
  */
 
 use Simflex\Core\Admin\Page;
+use Simflex\Core\Http\Csrf;
 use Simflex\Core\Layout\Components\UI\Core\Buttons\Button\ButtonSize;
 use Simflex\Core\Layout\Components\UI\Core\Buttons\Button\ButtonStyle;
 use Simflex\Core\Layout\Components\UI\Core\Buttons\Button\ButtonTheme;
@@ -37,6 +38,7 @@ $save = Button::drawButton(
 );
 ?>
 <form class="edit-form edit-form-theme_<?= $theme ?>" action="" method="post" data-sf="edit-form">
+    <input type="hidden" name="<?= Csrf::FIELD ?>" value="<?= Csrf::token() ?>"/>
     <?= Page::get()->drawPageHead('Данные пользователя', $save) ?>
     <div class="edit-layout">
         <div class="edit-main">
