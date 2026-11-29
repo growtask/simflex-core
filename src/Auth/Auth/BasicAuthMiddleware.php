@@ -19,8 +19,7 @@ class BasicAuthMiddleware extends BaseMiddleware
         $login = $request?->server('PHP_AUTH_USER');
         $password = $request?->server('PHP_AUTH_PW');
         if (is_string($login) && $login !== '' && is_string($password) && $password !== '') {
-            $userClass = Container::getFactory()->getStatic($this->userModelClass);
-            $user = $userClass::findOne(['login' => $login]);
+            $user = $this->findActiveUser(['login' => $login]);
             if ($user && Password::verify($password, (string)$user->password)) {
                 Password::upgradeLegacy($user, $password);
                 return $next($user);

@@ -3,8 +3,6 @@
 namespace Simflex\Core\Auth\Auth;
 
 use Simflex\Core\Auth\SessionStorage;
-use Simflex\Core\System\Container;
-use Simflex\Core\Models\User;
 
 class SessionMiddleware extends BaseMiddleware
 {
@@ -17,12 +15,8 @@ class SessionMiddleware extends BaseMiddleware
             return $next($payload);
         }
         $userId = SessionStorage::get();
-        if ($userId) {
-            /** @var User $user */
-            $user = Container::getFactory()->create($this->userModelClass, $userId);
-            if ($user->getId()) {
-                return $next($user);
-            }
+        if ($userId && ($user = $this->findActiveUser((int)$userId))) {
+            return $next($user);
         }
         return $next($payload);
     }
