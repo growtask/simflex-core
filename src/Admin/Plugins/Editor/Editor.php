@@ -3,6 +3,7 @@
 namespace Simflex\Core\Admin\Plugins\Editor;
 
 use Simflex\Core\Admin\Page;
+use Simflex\Core\Http\Api\JsonResponse;
 use Simflex\Core\Http\Assets;
 use Simflex\Core\Http\Request;
 use Simflex\Core\System\Container;
@@ -111,10 +112,11 @@ class Editor
      */
     protected static function respondWithError(int $code, string $message): void
     {
-        http_response_code($code);
-        header('Content-Type: application/json; charset=utf-8');
-        header('Cache-Control: no-store');
-        echo json_encode(['error' => $message], JSON_UNESCAPED_UNICODE);
+        (new JsonResponse())
+            ->setStatusCode($code)
+            ->setHeader('Cache-Control', 'no-store')
+            ->setData(['error' => $message])
+            ->output();
     }
 
     /**

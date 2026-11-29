@@ -9,7 +9,7 @@ namespace Simflex\Core\System;
  * @method static ConfigBase getConfig
  * @method static \Simflex\Core\Http\Page|\Simflex\Core\Admin\Page getPage
  * @method static \Simflex\Core\Http\Request getRequest
- * @method static \Simflex\Core\Http\Response getResponse
+ * @method static \Simflex\Core\Http\Response getResponse()
  * @method static \Simflex\Core\System\DI\Factory getFactory
  * @method static EventManager getEvents
  */
