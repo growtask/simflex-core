@@ -50,13 +50,4 @@ class JsonResponse extends Response
     {
         return json_encode($this->data, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
     }
-
-    /**
-     * Выводит ответ и завершает работу
-     */
-    public function send(): never
-    {
-        $this->output();
-        exit;
-    }
 }

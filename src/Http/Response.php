@@ -130,6 +130,13 @@ abstract class Response implements \Simflex\Core\System\DI\Service
         echo $this->makeBody();
     }
 
+    /** Выводит ответ и завершает работу */
+    public function send(): never
+    {
+        $this->output();
+        exit;
+    }
+
     public function outputHeaders(): void
     {
         http_response_code($this->statusCode);

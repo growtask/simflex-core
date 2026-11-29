@@ -6,6 +6,8 @@ namespace Simflex\Core\Http;
 
 use DomainException;
 use Simflex\Core\Http\Api\ApiException;
+use Simflex\Core\Http\Html\HtmlResponse;
+use Simflex\Core\System\Container;
 use Simflex\Core\System\Session;
 
 /**
@@ -51,6 +53,22 @@ final class Csrf
     {
         if (!self::isValid($request)) {
             throw new DomainException('Запрос отклонён: обновите страницу и повторите действие');
+        }
+    }
+
+    /** Проверка формы. При отказе отправляет HTTP 403 с сообщением и завершает запрос. */
+    public static function requireFormToken(Request $request): void
+    {
+        try {
+            self::check($request);
+        } catch (DomainException $exception) {
+            $response = Container::getResponse();
+            if (!$response instanceof HtmlResponse) {
+                $response = new HtmlResponse();
+            }
+            $response->setStatusCode(403);
+            $response->setContent(htmlspecialchars($exception->getMessage()));
+            $response->send();
         }
     }
 
