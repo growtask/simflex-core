@@ -30,6 +30,7 @@ class AQ
     protected string $custom = '';
     protected string $prefix = '';
     protected array $binds = [];
+    private array $generatedBinds = [];
 
     public function asArray(bool $asArray = true): static
     {
@@ -141,7 +142,7 @@ class AQ
      */
     public function getBinds(): array
     {
-        return $this->binds;
+        return array_merge($this->binds, $this->generatedBinds);
     }
 
     public function setModelClass(string $class): static
@@ -165,8 +166,9 @@ class AQ
      * SELECT без ORDER BY и LIMIT: часть объединения UNION ALL
      * @throws \Exception
      */
-    protected function buildSelect(): string
+    protected function buildSelect(string $parameterPrefix = 'aq_'): string
     {
+        $this->generatedBinds = [];
         if ($this->modelClass) {
             foreach ($this->modelClass::aqModifiersDefault() as $modifier) {
                 $this->modify($modifier);
@@ -178,21 +180,21 @@ class AQ
 
         $q = ['SELECT ' . $this->getSelect()];
         $q[] = "FROM `$this->from`" . ($this->fromAlias ? (' ' . $this->fromAlias) : '');
-        foreach ($this->join as $join) {
-            $q[] = $join->toSql($this->from);
-            $this->bind($join->getBinds());
+        foreach ($this->join as $index => $join) {
+            $q[] = $join->toSql($this->from, $parameterPrefix . 'join_' . $index . '_');
+            $this->generatedBinds += $join->getBinds();
         }
 
         $where = new Where($this->where);
-        $q[] = $where->toString();
-        $this->bind($where->getBinds());
+        $q[] = $where->toString(parameterPrefix: $parameterPrefix . 'where_');
+        $this->generatedBinds += $where->getBinds();
 
         if ($groupBy = $this->groupBy) {
             $q[] = 'GROUP BY ' . (is_array($groupBy) ? implode(', ', $groupBy) : $groupBy);
             $having = new Where($this->having);
-            if ($sql = $having->toString(false)) {
+            if ($sql = $having->toString(false, $parameterPrefix . 'having_')) {
                 $q[] = 'HAVING ' . $sql;
-                $this->bind($having->getBinds());
+                $this->generatedBinds += $having->getBinds();
             }
         }
 
@@ -209,9 +211,10 @@ class AQ
             $q[] = $pf;
         }
         $q[] = $this->buildSelect();
-        foreach ($this->unions as [$union, $all]) {
-            $q[] = ($all ? 'UNION ALL ' : 'UNION ') . $union->buildSelect();
-            $this->bind($union->getBinds());
+        foreach ($this->unions as $index => [$union, $all]) {
+            $branch = clone $union;
+            $q[] = ($all ? 'UNION ALL ' : 'UNION ') . $branch->buildSelect('aq_union_' . $index . '_');
+            $this->generatedBinds = array_merge($this->generatedBinds, $branch->getBinds());
         }
 
         if ($orderBy = $this->orderBy) {
@@ -242,7 +245,7 @@ class AQ
     {
         $q = 'INSERT INTO ' . DB::wrapName($table)
             . ' (' . implode(', ', array_map(DB::wrapName(...), $columns)) . ') ' . $this->build();
-        if (!DB::query($q, $this->binds)) {
+        if (!DB::query($q, $this->getBinds())) {
             throw new \RuntimeException("Insert into $table failed: " . DB::error());
         }
 
@@ -255,7 +258,7 @@ class AQ
     public function fetchScalar(int|string $column = 0): string|int|float|null
     {
         $q = $this->build();
-        $r = DB::query($q, $this->binds);
+        $r = DB::query($q, $this->getBinds());
         $row = DB::fetch($r);
         if (!$row) {
             return null;
@@ -272,7 +275,7 @@ class AQ
      */
     public function fetchColumn(int|string $column = 0): array
     {
-        $r = DB::query($this->build(), $this->binds);
+        $r = DB::query($this->build(), $this->getBinds());
         $result = [];
         while ($row = DB::fetch($r)) {
             $result[] = static::columnValue($row, $column);
@@ -301,7 +304,7 @@ class AQ
     {
         $q = $this->build();
 
-        $r = DB::query($q, $this->binds);
+        $r = DB::query($q, $this->getBinds());
         $row = DB::fetch($r);
         if (!$row) {
             return null;
@@ -325,7 +328,7 @@ class AQ
             throw new \Exception('Model class not specified');
         }
         $q = $this->build();
-        $r = DB::query($q, $this->binds);
+        $r = DB::query($q, $this->getBinds());
         $result = [];
         $counter = 0;
         while ($row = DB::fetch($r)) {
