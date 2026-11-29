@@ -2,6 +2,7 @@
 
 namespace Simflex\Core\Auth\Auth;
 
+use Simflex\Core\Auth\Password;
 use Simflex\Core\System\Container;
 
 class BasicAuthMiddleware extends BaseMiddleware
@@ -16,10 +17,12 @@ class BasicAuthMiddleware extends BaseMiddleware
         }
         $request = Container::getRequest();
         $login = $request?->server('PHP_AUTH_USER');
-        $pass = $request?->server('PHP_AUTH_PW');
-        if ($login && $pass) {
-            $user = Container::getFactory()->getStatic($this->userModelClass)::findOne(['login' => $login, 'password' => md5($pass)]);
-            if ($user) {
+        $password = $request?->server('PHP_AUTH_PW');
+        if (is_string($login) && $login !== '' && is_string($password) && $password !== '') {
+            $userClass = Container::getFactory()->getStatic($this->userModelClass);
+            $user = $userClass::findOne(['login' => $login]);
+            if ($user && Password::verify($password, (string)$user->password)) {
+                Password::upgradeLegacy($user, $password);
                 return $next($user);
             }
         }

@@ -3,6 +3,7 @@
 namespace Simflex\Core\Admin\Handlers;
 
 use Simflex\Core\Admin\Page;
+use Simflex\Core\Auth\Password;
 use Simflex\Core\Extensions\Alert\Alert;
 use Simflex\Core\Admin\Handler;
 use Simflex\Core\System\Container;
@@ -59,7 +60,7 @@ class Account extends Handler
         }
         $set = ['email' => $email === '' ? null : $email, 'name' => $name];
         if ($password !== '') {
-            $set['password'] = md5($password);
+            $set['password'] = Password::hash($password);
         }
         try {
             $isSaved = UserModel::bulkUpdate($set, ['user_id' => $userId]);

@@ -2,7 +2,7 @@
 
 namespace Simflex\Core\Admin\Fields;
 
-use Simflex\Core\Helpers\Str;
+use Simflex\Core\Auth\Password;
 
 class FieldPassword extends Field
 {
@@ -21,17 +21,11 @@ class FieldPassword extends Field
 
     public function getPOST(bool $simple = false, string|int|null $group = null): mixed
     {
-        $pw = $this->getRequest()->request($this->name);
-        if (!$pw) {
-            return $pw;
+        $password = $this->getRequest()->request($this->name);
+        if (!is_string($password) || $password === '') {
+            return $password;
         }
 
-        if ($this->getRecordId() > 2) {
-            $pw = crypt($pw, '$6$' . Str::random(16) . '$');
-        } else {
-            $pw = md5($pw);
-        }
-
-        return $pw;
+        return Password::hash($password);
     }
 }

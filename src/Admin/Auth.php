@@ -4,12 +4,10 @@ namespace Simflex\Core\Admin;
 
 use Simflex\Core\System\Container;
 use Simflex\Core\Admin\Plugins\Log\Log;
-
-;
-
 use Simflex\Core\Auth\Bootstrap;
 use Simflex\Core\Auth\CookieTokenBag;
 use Simflex\Core\Auth\Models\UserAuth;
+use Simflex\Core\Auth\Password;
 use Simflex\Core\Auth\SessionStorage;
 use Simflex\Core\Models\User;
 use Simflex\Core\Extensions\Alert\Alert;
@@ -34,23 +32,26 @@ class Auth
 
         $successLogin = false;
         $redirect = self::getSafeRedirect($redirect);
-        if (preg_match('@^[0-9a-z_\@\-\.]+$@i', $login)) {
+        if (is_string($login) && is_string($password) && preg_match('@^[0-9a-z_\@\-\.]+$@i', $login)) {
             // активный пользователь активной роли
             $row = User::findAdv()
                 ->asArray()
                 ->select('user.*')
-                ->join('user_role', 'user.role_id', '.role_id', alias: 'r')
-                ->where(['user.login' => strtolower($login), 'user.active' => 1, 'r.active' => 1])
+                ->where(['user.login' => strtolower($login)])
+                ->modify('activeAccount')
                 ->fetchOne();
-            if ($row && md5($password) === $row['password']) {
+            if ($row && Password::verify($password, (string)$row['password'])) {
                 $user = (new User())->fill($row);
                 if ($user->ican(Privilege::ADMIN)) {
+                    Password::upgradeLegacy($user, $password);
                     SessionStorage::set($row['user_id']);
                     Bootstrap::authByUser($user);
                     if ($isRemember) {
                         $auth = UserAuth::create($row['user_id'], static::REMEMBER_ME_INTERVAL);
-                        $cookies = new CookieTokenBag(CookieTokenBag::defaultPrefix());
-                        $cookies->set($auth->token, new \DateTime(static::REMEMBER_ME_INTERVAL));
+                        if ($auth) {
+                            $cookies = new CookieTokenBag(CookieTokenBag::defaultPrefix());
+                            $cookies->set($auth->token, new \DateTime(static::REMEMBER_ME_INTERVAL));
+                        }
                     }
                     $successLogin = true;
                     $logLogin = $login;
@@ -59,7 +60,7 @@ class Auth
             }
         }
         if (!$successLogin) {
-            Log::a('login_attempt', "Логин: {$login}");
+            Log::a('login_attempt', 'Логин: ' . (is_string($login) ? $login : ''));
             Alert::error(static::WRONG_LOGIN_MESSAGE);
         }
 
