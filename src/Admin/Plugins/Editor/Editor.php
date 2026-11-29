@@ -4,7 +4,6 @@ namespace Simflex\Core\Admin\Plugins\Editor;
 
 use Simflex\Core\Admin\Page;
 use Simflex\Core\Http\Assets;
-use Simflex\Core\Http\Csrf;
 use Simflex\Core\Http\Request;
 use Simflex\Core\System\Container;
 use Simflex\Core\System\FileUsage;
@@ -86,7 +85,7 @@ class Editor
     {
         $request = Container::getRequest() ?? new Request();
         $user = Container::getUser();
-        if (!$user || !$user->ican(Privilege::ADMIN) || !Csrf::isValid($request)) {
+        if (!$user || !$user->ican(Privilege::ADMIN) || !$request->isPost()) {
             static::respondWithError(403, 'Нет доступа');
             return;
         }

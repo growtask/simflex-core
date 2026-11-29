@@ -19,7 +19,6 @@ use Simflex\Core\Layout\Components\UI\Core\Notice\Layout as NoticeLayout;
 use Simflex\Core\Layout\Components\UI\Core\Notice\NoticeTheme;
 use Simflex\Core\System\Container;
 use Simflex\Core\System\ExtensionConfig;
-use Simflex\Core\Http\Csrf;
 use Simflex\Core\Http\Html\HtmlRequest;
 use Simflex\Core\Http\Html\HtmlResponse;
 use Simflex\Core\System\Privilege;
@@ -210,7 +209,7 @@ class Page
         $this->ajax = true;
         $request = Container::getRequest();
         $response = Container::getResponse();
-        if (!Csrf::isValid($request)) {
+        if (!$request->isPost()) {
             $response->setStatusCode(403);
             return;
         }

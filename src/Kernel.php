@@ -18,7 +18,11 @@ use Simflex\Core\System\Events\Events;
 use Simflex\Core\Logger\Log;
 use Simflex\Core\Logger\FileLogger;
 use Simflex\Core\Logger\StdLogger;
+use Simflex\Core\Http\Api\JsonEnvelopeResponse;
+use Simflex\Core\Http\Api\JsonResponse;
+use Simflex\Core\Http\Csrf;
 use Simflex\Core\Http\Html\HtmlRequest;
+use Simflex\Core\Http\Request;
 use Simflex\Core\Http\Page;
 use Simflex\Core\System\Location;
 use Simflex\Core\System\Paths;
@@ -71,7 +75,7 @@ class Kernel
         if ($path === AdminPage::url('fm')) {
             $this->executeFileManager();
         } elseif ($path === Editor::getUploadUrl()) {
-            // загрузка файлов визуального редактора (texted): вход в админку и CSRF проверяет Editor
+            // Загрузка файлов визуального редактора (texted): доступ к админке проверяет Editor.
             Editor::respondToUpload();
         } else {
             $this->execute(false);
@@ -118,6 +122,10 @@ class Kernel
         $this->initEvents();
         $this->initLogger();
 
+        if ($location === Location::Admin) {
+            $this->getAdminCsrfRejection(Container::getRequest() ?? new HtmlRequest())?->send();
+        }
+
         Log::debug('Simflex Framework v' . getSimflexVersion());
 
         // подсистемы ядра
@@ -132,6 +140,22 @@ class Kernel
         }
 
         $ev->dispatch(new Event(Events::PostInit, static::class));
+    }
+
+    protected function getAdminCsrfRejection(Request $request): ?JsonResponse
+    {
+        if (!$request->isPost() || Csrf::isValid($request)) {
+            return null;
+        }
+
+        $message = 'Запрос отклонён: обновите страницу и повторите действие';
+        if ($request->getPath() === Editor::getUploadUrl()) {
+            return (new JsonResponse())->setStatusCode(403)->setHeader('Cache-Control', 'no-store')
+                ->setData(['error' => $message]);
+        }
+
+        return (new JsonEnvelopeResponse())->setErrorMessage($message, 403)
+            ->setHeader('Cache-Control', 'no-store');
     }
 
     /**
@@ -161,12 +185,11 @@ class Kernel
     {
         $request = Container::getRequest() ?? new \Simflex\Core\Http\Request();
         $config = Container::getConfig();
-        // изменяющие действия - только с CSRF-токеном сессии (meta csrf-token админки, заголовок X-CSRF-Token);
-        // менеджер - отдельный пакет: запрос ему передаётся массивами
+        // Менеджер — отдельный пакет. Запрос ему передаётся массивами после общей проверки токена.
         $mgr = new \Simflex\FileManager\Manager(
             Container::getPaths()->getPublic('uf'),
             $this->canUseFileManager(...),
-            fn(): bool => \Simflex\Core\Http\Csrf::isValid($request),
+            null,
             new \Simflex\FileManager\Request($request->get(), $request->post(), $request->file(), $request->server()),
         );
         // где стоит ссылка на файл: предупреждение перед удалением, переименованием и перемещением

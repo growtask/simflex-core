@@ -98,7 +98,7 @@
         parts(root).meta.textContent = sizeText(file.size);
     };
 
-    document.addEventListener('click', (event) => {
+    document.addEventListener('click', async (event) => {
         const root = event.target.closest(ROOT);
         if (!root || root.classList.contains('uploader_disabled')) {
             return;
@@ -107,19 +107,30 @@
             parts(root).input.click();
         } else if (event.target.closest('[data-sf-uploader-remove]')) {
             setError(root, '');
-            setValue(root, '');
             // сохранённый файл удаляется сразу (файл и значение в записи), только что загруженный — только из поля
             if (root.dataset.deleteUrl) {
-                fetch(root.dataset.deleteUrl, {
-                    method: 'POST',
-                    credentials: 'same-origin',
-                    headers: {
-                        'X-Requested-With': 'XMLHttpRequest',
-                        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.content ?? '',
-                    },
-                });
+                try {
+                    if (window.sfAdmin) {
+                        await window.sfAdmin.request(root.dataset.deleteUrl, {method: 'POST'});
+                    } else {
+                        const response = await fetch(root.dataset.deleteUrl, {
+                            method: 'POST',
+                            headers: {
+                                'X-Requested-With': 'XMLHttpRequest',
+                                'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.content ?? '',
+                            },
+                        });
+                        if (!response.ok) {
+                            throw new Error('Не удалось удалить файл');
+                        }
+                    }
+                } catch (error) {
+                    setError(root, error.message);
+                    return;
+                }
                 delete root.dataset.deleteUrl;
             }
+            setValue(root, '');
         } else if (event.target.closest('[data-sf-uploader-library]')) {
             window.fileManager?.open({
                 onSelect: ([file]) => {
