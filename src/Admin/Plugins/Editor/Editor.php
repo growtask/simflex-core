@@ -104,6 +104,7 @@ class Editor
             $preset,
             true,
             fn(string $url): bool => $usage->find((string)parse_url($url, PHP_URL_PATH)) !== [],
+            'user:' . $user->getId(),
         );
     }
 
