@@ -33,9 +33,7 @@ class Auth
         }
 
         $successLogin = false;
-        if (strpos($redirect, '//') !== false) {
-            $redirect = '/';
-        }
+        $redirect = self::getSafeRedirect($redirect);
         if (preg_match('@^[0-9a-z_\@\-\.]+$@i', $login)) {
             // активный пользователь активной роли
             $row = User::findAdv()
@@ -69,14 +67,22 @@ class Auth
         exit;
     }
 
+    private static function getSafeRedirect(string $redirect): string
+    {
+        if (!str_starts_with($redirect, '/') || str_starts_with($redirect, '//')
+            || str_starts_with($redirect, '/\\') || preg_match('~[\x00-\x1f\x7f]~', $redirect)
+        ) {
+            return '/';
+        }
+
+        return $redirect;
+    }
+
     public static function logout(): never
     {
-        $redirect = Container::getRequest()->request('r') ?? Page::url();
-        if (strpos($redirect, '//') !== false) {
-            $redirect = '/';
-        }
+        $redirect = Container::getRequest()->request('r', Page::url());
         Bootstrap::signOut();
-        header("Location: $redirect");
+        header('Location: ' . self::getSafeRedirect(is_string($redirect) ? $redirect : ''));
         exit;
     }
 }

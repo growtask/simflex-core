@@ -176,11 +176,12 @@ class Page
 
         if ($this->getUri(0) === 'login') {
             $login = (array)$request->request('login', []);
+            $redirect = $request->request('r', static::url());
             Auth::login(
                 $login['login'] ?? null,
                 $login['password'] ?? null,
                 isset($login['remember']),
-                $request->request('r') ?? static::url()
+                is_string($redirect) ? $redirect : '/'
             );
         } elseif ($this->getUri(0) === 'logout') {
             Auth::logout();
