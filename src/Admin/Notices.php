@@ -59,20 +59,22 @@ final class Notices
     private static function collect(): array
     {
         $notices = [];
+        $sources = [StandardPasswordNoticeSource::class];
         foreach (ExtensionConfig::getAll() as $config) {
-            foreach ($config->getAdminNoticeSources() as $class) {
-                try {
-                    /** @var NoticeSource $source */
-                    $source = new $class();
-                    foreach ($source->getNotices() as $notice) {
-                        $notices[$notice->key] ??= $notice;
-                    }
-                } catch (\Throwable $exception) {
-                    Log::error('Источник уведомлений админки {source}: {error}', [
-                        'source' => $class,
-                        'error' => $exception->getMessage(),
-                    ]);
+            array_push($sources, ...$config->getAdminNoticeSources());
+        }
+        foreach (array_unique($sources) as $class) {
+            try {
+                /** @var NoticeSource $source */
+                $source = new $class();
+                foreach ($source->getNotices() as $notice) {
+                    $notices[$notice->key] ??= $notice;
                 }
+            } catch (\Throwable $exception) {
+                Log::error('Источник уведомлений админки {source}: {error}', [
+                    'source' => $class,
+                    'error' => $exception->getMessage(),
+                ]);
             }
         }
 

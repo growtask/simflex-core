@@ -9,26 +9,41 @@ use Simflex\Core\System\ModelBase;
 /**
  * Класс UserAuth
  * @package Simflex\Core\Auth\Models
- * @property string $token
+ * @property string $token Открытый токен на экземпляре, только что возвращённом create().
  */
 class UserAuth extends ModelBase
 {
     protected static string $table = 'user_auth';
     protected static string $primaryKeyName = 'auth_id';
+    private ?string $issuedToken = null;
 
     public static function create(int|string|null $userId, string $validInterval = '1 WEEK'): ?static
     {
-        $token = md5(microtime());
+        $token = bin2hex(random_bytes(32));
         $useragent = Container::getRequest()?->getUserAgent() ?? '';
         $model = new static();
         $success = $model->save([
             'user_id' => $userId,
-            'token' => $token,
+            'token' => hash('sha256', $token),
             'time_expires' => new Expr("NOW() + INTERVAL $validInterval"),
             'useragent' => $useragent,
             'ip' => static::getRemoteAddr(),
         ]);
-        return $success ? $model : null;
+        if (!$success) {
+            return null;
+        }
+
+        $model->issuedToken = $token;
+        return $model;
+    }
+
+    public function offsetGet(mixed $offset): mixed
+    {
+        if ($offset === 'token' && $this->issuedToken !== null) {
+            return $this->issuedToken;
+        }
+
+        return parent::offsetGet($offset);
     }
 
     protected static function getRemoteAddr(): string
@@ -39,7 +54,7 @@ class UserAuth extends ModelBase
     public static function findByToken(string $token): ?static
     {
         static::bulkDelete(['time_last_login < NOW() - INTERVAL 1 YEAR']);
-        return static::findOne(['time_expires > NOW()', 'token' => $token]);
+        return static::findOne(['time_expires > NOW()', 'token' => hash('sha256', $token)]);
     }
 
     public function prolong(string $validInterval = '1 WEEK'): bool

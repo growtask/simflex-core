@@ -3,6 +3,7 @@
 namespace Simflex\Core\Models;
 
 use Exception;
+use Simflex\Core\DB\AQ;
 use Simflex\Core\System\Buffer;
 use Simflex\Core\System\ModelBase;
 use Simflex\Core\System\Privilege;
@@ -60,12 +61,20 @@ class User extends ModelBase
         });
     }
 
+    /** Активная учётная запись с активной ролью. */
+    public static function aqModifyActiveAccount(AQ $query): void
+    {
+        $table = static::getTableName();
+        $query->andWhere([$table . '.active' => 1]);
+        $query->andWhere("$table.role_id IN (SELECT role_id FROM user_role WHERE active = 1)");
+    }
+
     /**
      * Пользователи, у которых есть любая из привилегий по роли или лично, и разработчики
      *
      * @example User::findAdv()->modify('hasPrivileges', ['privilege_name'])->all()
      */
-    public static function aqModifyHasPrivileges(\Simflex\Core\DB\AQ $AQ, array $privileges): void
+    public static function aqModifyHasPrivileges(AQ $AQ, array $privileges): void
     {
         if (empty($privileges)) {
             return;
