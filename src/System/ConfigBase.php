@@ -98,6 +98,52 @@ abstract class ConfigBase
     public array $fileManagerProtectedDirs = ['/images', '/files', '/video', '/audio'];
 
     /**
+     * @var string[] Прокси перед сайтом: IP или подсети CIDR. Только от них Request::getIp() принимает адрес
+     *      посетителя из X-Forwarded-For (последний в списке), от остальных — REMOTE_ADDR. По умолчанию — локальные
+     *      и частные сети: прокси хостинга и Docker. Пустой список — X-Forwarded-For не читается
+     */
+    public array $trustedProxies = [
+        '127.0.0.0/8',
+        '::1',
+        '10.0.0.0/8',
+        '172.16.0.0/12',
+        '192.168.0.0/16',
+        'fc00::/7',
+    ];
+
+    /**
+     * @var int Защита входа от перебора (Auth\LoginThrottle): неудачных попыток подряд по одному логину, после
+     *      которых вход по нему закрывается на $loginLockMinutes
+     */
+    public int $loginMaxFailures = 5;
+
+    /**
+     * @var int Неудачных попыток с одного IP по любым логинам за $loginLockMinutes, после которых вход с этого IP
+     *      закрывается (перебор логинов)
+     */
+    public int $loginIpMaxFailures = 20;
+
+    /**
+     * @var int На сколько минут закрывается вход: от последней неудачной попытки
+     */
+    public int $loginLockMinutes = 15;
+
+    /**
+     * @var int За сколько попыток до блокировки форма входа предупреждает об остатке
+     */
+    public int $loginWarnRemaining = 2;
+
+    /**
+     * @var int Сколько дней хранится журнал попыток входа (login_attempt); старые записи удаляются при записи новых
+     */
+    public int $loginAttemptKeepDays = 60;
+
+    /**
+     * @var int Сколько последних записей журнала попыток входа хранится не больше
+     */
+    public int $loginAttemptMaxRows = 50000;
+
+    /**
      * @var string Тема по умолчанию
      */
     public string $theme = 'default';
