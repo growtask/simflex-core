@@ -57,12 +57,29 @@ class UserAuth extends ModelBase
         return static::findOne(['time_expires > NOW()', 'token' => hash('sha256', $token)]);
     }
 
+    /**
+     * Отозвать токен «Запомнить меня»: при выходе и новом входе в этом браузере украденная cookie перестаёт
+     * действовать сразу, а не по истечении срока
+     */
+    public static function deleteByToken(string $token): bool
+    {
+        if ($token === '') {
+            return true;
+        }
+
+        return static::bulkDelete(['token' => hash('sha256', $token)]);
+    }
+
+    /**
+     * Продлить токен на $validInterval от этого входа: вход по cookie. bulkUpdate(), а не update(): update()
+     * передаёт значения параметрами и не принимает выражения Expr
+     */
     public function prolong(string $validInterval = '1 WEEK'): bool
     {
-        return $this->update([
+        return static::bulkUpdate([
             'time_expires' => new Expr("NOW() + INTERVAL $validInterval"),
             'time_last_login' => new Expr('NOW()'),
             'ip' => static::getRemoteAddr(),
-        ]);
+        ], [static::getPrimaryKeyName() => $this->getId()]);
     }
 }

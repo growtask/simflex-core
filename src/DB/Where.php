@@ -9,6 +9,8 @@ class Where implements ArrayAccess
 {
     protected array $data = [];
     protected ?array $bind = null;
+    /** @var array<string, mixed> Значения именованных параметров условий-строк (bind()) */
+    protected array $fragmentBinds = [];
 
     /**
      * Конструктор Where.
@@ -20,6 +22,7 @@ class Where implements ArrayAccess
     {
         if ($where instanceof static) {
             $this->data = $where->data;
+            $this->fragmentBinds = $where->fragmentBinds;
         }
 
         if (is_string($where) || $where instanceof Expr) {
@@ -66,6 +69,24 @@ class Where implements ArrayAccess
         return $this->toString();
     }
 
+    /**
+     * Значения именованных параметров условий-строк: условие, которое не выражается массивом, пишется фрагментом
+     * с плейсхолдером, значение передаётся отдельно. Работает везде, где принимается Where: AQ, bulkDelete(),
+     * bulkUpdate(), DB::delete()
+     *
+     * ```php
+     * Log::bulkDelete((new Where('time_create < :before'))->bind(['before' => $date]));
+     * ```
+     *
+     * @param array<string, mixed> $binds Имя параметра без двоеточия => значение
+     */
+    public function bind(array $binds): static
+    {
+        $this->bind = null;
+        $this->fragmentBinds = array_merge($this->fragmentBinds, $binds);
+        return $this;
+    }
+
     public function getBinds(): array
     {
         return $this->bind ?? $this->toArray()['bind'];
@@ -82,7 +103,7 @@ class Where implements ArrayAccess
     {
         $counter = 0;
         $compiled = static::prepareData($this->data, $parameterPrefix, $counter);
-        $this->bind = $compiled['bind'];
+        $this->bind = $compiled['bind'] + $this->fragmentBinds;
         return $compiled['result'] ? ($withWhereWord ? 'WHERE ' : '') . implode(' AND ', $compiled['result']) : '';
     }
 
@@ -92,7 +113,10 @@ class Where implements ArrayAccess
     public function toArray(): array
     {
         $counter = 0;
-        return static::prepareData($this->data, 'id_', $counter);
+        $compiled = static::prepareData($this->data, 'id_', $counter);
+        $compiled['bind'] += $this->fragmentBinds;
+
+        return $compiled;
     }
 
     /**
@@ -112,7 +136,7 @@ class Where implements ArrayAccess
             if ($value instanceof self) {
                 $nested = static::prepareData($value->data, $parameterPrefix, $counter);
                 array_push($result, ...$nested['result']);
-                $bind += $nested['bind'];
+                $bind += $nested['bind'] + $value->fragmentBinds;
                 continue;
             }
             $wrappedIndex = implode('.', array_map(fn($i) => DB::wrapName($i), explode('.', $index)));
