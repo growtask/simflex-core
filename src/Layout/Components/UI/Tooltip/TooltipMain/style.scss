@@ -1,0 +1,371 @@
+/* Подсказка Tooltip/main, Tooltip/rich, Tooltip/info (Figma 231:32297, design-ui-tooltips.md) */
+.tooltip-wrap {
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+
+    // показ при наведении и фокусе с задержкой 150 мс; Esc (script.js) прячет до ухода курсора и фокуса
+    &:hover,
+    &:focus-within,
+    &.tooltip-wrap_open {
+        &:not(.tooltip-wrap_closed) > .tooltip {
+            visibility: visible;
+            opacity: 1;
+            translate: 0 0;
+            // показ — base с плавным торможением, после задержки 150 мс
+            transition: opacity var(--motion-base) var(--ease-out) 150ms, visibility var(--motion-base) var(--ease-out) 150ms, translate var(--motion-base) var(--ease-out) 150ms;
+        }
+    }
+}
+
+/* Плашка: ui/medium, отступы 16, тень shadows/gray/s, текст ui/xs, ширина по тексту до 240 px;
+ * стрелка 8×4 px цвета плашки, у side left/right — в 16 px от края */
+.tooltip {
+    --tooltip-bg: var(--color-main-gray-black);
+    --tooltip-gap: #{vw(8px)};
+    --tooltip-arrow: #{vw(4px)};
+    --tooltip-arrow-offset: #{vw(16px)};
+
+    position: absolute;
+    z-index: z('tooltip');
+    box-sizing: border-box;
+    width: max-content;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    background: var(--tooltip-bg);
+    color: var(--color-text-icon-gray-white);
+    border-radius: var(--radius-ui-medium);
+    box-shadow: var(--shadow-gray-s);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+    @include ui-xs;
+    @include spacing(max-width, 240px);
+    @include spacing(padding, 16px);
+    // скрытие — быстрее показа; сдвиг 4 px от элемента свойством translate (не спорит с transform у сторон)
+    translate: var(--tooltip-enter, 0 -4px);
+    transition: opacity var(--motion-fast) var(--ease-in), visibility var(--motion-fast) var(--ease-in), translate var(--motion-fast) var(--ease-in);
+
+    @include HD {
+        --tooltip-gap: #{vwh(8px)};
+        --tooltip-arrow: #{vwh(4px)};
+        --tooltip-arrow-offset: #{vwh(16px)};
+    }
+    @include Tablet {
+        --tooltip-gap: #{vwt(8px)};
+        --tooltip-arrow: #{vwt(4px)};
+        --tooltip-arrow-offset: #{vwt(16px)};
+    }
+    @include Mobile {
+        --tooltip-gap: #{vwm(8px)};
+        --tooltip-arrow: #{vwm(4px)};
+        --tooltip-arrow-offset: #{vwm(16px)};
+    }
+
+    // стрелка цвета плашки
+    &::before {
+        content: '';
+        position: absolute;
+        border: var(--tooltip-arrow) solid transparent;
+    }
+
+    &-theme_dark {
+        --tooltip-bg: var(--color-main-gray-light);
+        color: var(--color-text-icon-gray-darker);
+    }
+
+    &_style_error {
+        --tooltip-bg: var(--color-states-error-light);
+        color: var(--color-states-error-dark);
+
+        &.tooltip-theme_dark {
+            --tooltip-bg: var(--color-states-error-dark);
+            color: var(--color-states-error-light);
+        }
+    }
+
+    // стрелка сверху: подсказка под элементом
+    &_position_top {
+        top: calc(100% + var(--tooltip-gap));
+
+        &::before {
+            bottom: 100%;
+            border-bottom-color: var(--tooltip-bg);
+        }
+    }
+
+    &_position_bottom {
+        --tooltip-enter: 0 4px;
+        bottom: calc(100% + var(--tooltip-gap));
+
+        &::before {
+            top: 100%;
+            border-top-color: var(--tooltip-bg);
+        }
+    }
+
+    &_position_top,
+    &_position_bottom {
+        &.tooltip_side_center {
+            left: 50%;
+            transform: translateX(-50%);
+
+            &::before {
+                left: calc(50% - var(--tooltip-arrow));
+            }
+        }
+
+        &.tooltip_side_left {
+            left: 0;
+
+            &::before {
+                left: var(--tooltip-arrow-offset);
+            }
+        }
+
+        &.tooltip_side_right {
+            right: 0;
+
+            &::before {
+                right: var(--tooltip-arrow-offset);
+            }
+        }
+    }
+
+    // стрелка слева: подсказка справа от элемента
+    &_position_left,
+    &_position_right {
+        top: 50%;
+        transform: translateY(-50%);
+
+        &::before {
+            top: calc(50% - var(--tooltip-arrow));
+        }
+    }
+
+    &_position_left {
+        --tooltip-enter: -4px 0;
+        left: calc(100% + var(--tooltip-gap));
+
+        &::before {
+            right: 100%;
+            border-right-color: var(--tooltip-bg);
+        }
+    }
+
+    &_position_right {
+        --tooltip-enter: 4px 0;
+        right: calc(100% + var(--tooltip-gap));
+
+        &::before {
+            left: 100%;
+            border-left-color: var(--tooltip-bg);
+        }
+    }
+
+    // rich (Tooltip/rich): заголовок, текст, действие; на плашку можно навести курсор и нажать ссылку
+    &_rich {
+        --tooltip-bg: var(--color-main-gray-black);
+        display: flex;
+        flex-direction: column;
+        pointer-events: auto;
+        box-shadow: var(--shadow-gray-s);
+        @include spacing(gap, 12px);
+        @include spacing(min-width, 200px);
+        @include spacing(max-width, 240px);
+        @include spacing(padding, 16px);
+
+        // невидимый мостик через зазор, чтобы подсказка не пропадала по пути курсора
+        &::after {
+            content: '';
+            position: absolute;
+        }
+
+        .tooltip__head {
+            display: flex;
+            align-items: center;
+            @include spacing(gap, 8px);
+        }
+
+        .tooltip__icon {
+            flex-shrink: 0;
+            fill: currentColor;
+            @include spacing(width, 16px);
+            @include spacing(height, 16px);
+        }
+
+        .tooltip__title {
+            @include ui-s;
+        }
+
+        .tooltip__text {
+            color: var(--color-text-icon-gray-lighter);
+            @include ui-xs-light;
+        }
+
+        .tooltip__action {
+            display: inline-flex;
+            align-items: center;
+            align-self: flex-start;
+            color: var(--color-text-icon-color1-light);
+            text-decoration: none;
+            @include t4;
+
+            &:focus-visible {
+                outline: 2px solid var(--color-main-color1-main);
+                outline-offset: 2px;
+            }
+        }
+
+        .tooltip__action-icon {
+            fill: currentColor;
+            @include spacing(width, 16px);
+            @include spacing(height, 16px);
+        }
+
+        &.tooltip_position_top::after,
+        &.tooltip_position_bottom::after {
+            left: 0;
+            right: 0;
+            height: var(--tooltip-gap);
+        }
+
+        &.tooltip_position_top::after {
+            bottom: 100%;
+        }
+
+        &.tooltip_position_bottom::after {
+            top: 100%;
+        }
+
+        &.tooltip_position_left::after,
+        &.tooltip_position_right::after {
+            top: 0;
+            bottom: 0;
+            width: var(--tooltip-gap);
+        }
+
+        &.tooltip_position_left::after {
+            right: 100%;
+        }
+
+        &.tooltip_position_right::after {
+            left: 100%;
+        }
+
+        &.tooltip-theme_dark {
+            --tooltip-bg: var(--color-main-gray-light);
+
+            .tooltip__text {
+                color: var(--color-text-icon-gray-dark);
+            }
+        }
+    }
+
+    // поверх предка с overflow (script.js): координаты экрана, без сдвига по стороне
+    &.tooltip_fixed {
+        position: fixed;
+        right: auto;
+        bottom: auto;
+        transform: none;
+    }
+
+    /* Tooltip/rich: заголовок ui/s (с иконкой 16), описание ui/xs-light, действие — ссылка flat s со стрелкой;
+     * промежутки 12, в заголовке 8. Действие нажимается: плашка ловит курсор и прячется с задержкой 300 мс,
+     * чтобы курсор успел дойти от элемента до неё */
+    &_rich {
+        display: flex;
+        flex-direction: column;
+        pointer-events: auto;
+        transition-delay: 300ms;
+        @include spacing(gap, 12px);
+    }
+
+    &__head {
+        display: flex;
+        align-items: center;
+        @include spacing(gap, 8px);
+    }
+
+    &__icon {
+        flex-shrink: 0;
+        fill: currentColor;
+        @include icon(16px);
+    }
+
+    &__title {
+        @include ui-s;
+    }
+
+    &__description {
+        color: var(--color-text-icon-gray-lighter);
+        @include ui-xs-light;
+    }
+
+    &__action {
+        display: inline-flex;
+        align-items: center;
+        align-self: flex-start;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+        text-decoration: none;
+        color: var(--color-text-icon-color1-light);
+        @include t4;
+        @include transition((color));
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                color: var(--color-text-icon-color1-lighter);
+            }
+        }
+
+        &:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
+            border-radius: var(--radius-ui-xsmall);
+        }
+    }
+
+    &__action-icon {
+        flex-shrink: 0;
+        fill: currentColor;
+        @include icon(16px);
+    }
+
+    &-theme_dark &__description {
+        color: var(--color-text-icon-gray-dark);
+    }
+
+    // в Figma у тёмной темы ссылка color1/light на светлой плашке — плохо читается; берём тёмный тон
+    &-theme_dark &__action {
+        color: var(--color-text-icon-color1-dark);
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                color: var(--color-text-icon-color1-main);
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+/* Tooltip/info: кнопка «i» (icon-small flat), подсказка справа в 4 px от кнопки */
+.tooltip-info > .tooltip {
+    --tooltip-gap: #{vw(4px)};
+
+    @include HD {
+        --tooltip-gap: #{vwh(4px)};
+    }
+    @include Tablet {
+        --tooltip-gap: #{vwt(4px)};
+    }
+    @include Mobile {
+        --tooltip-gap: #{vwm(4px)};
+    }
+}

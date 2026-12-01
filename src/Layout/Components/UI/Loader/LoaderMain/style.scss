@@ -1,0 +1,114 @@
+/* Лоадер: Loaders/loader (кольцо и лоадер с рамкой). Точки, строка и подложка — LoaderDots, LoaderInline,
+ * LoaderOverlay (Figma, design-ui-loaders.md) */
+
+/* Кольцо svg без рамки (Layout::draw): размер и цвет задаёт родитель — кнопка в load, Marker, Stepper.
+ * Как в Figma: дуга 3/4 окружности толщиной 1/10 диаметра, вращается */
+.loader-icon {
+    --animation-speed: 1s;
+    transform-origin: center;
+    animation: loader-rotate var(--animation-speed) linear infinite;
+    will-change: transform;
+    overflow: visible;
+
+    &__track {
+        fill: none;
+        opacity: 0;
+        @include transition((stroke), var(--motion-slow));
+    }
+
+    &__car {
+        fill: none;
+        stroke-width: 4;
+        stroke-dasharray: 75 100;
+        stroke-dashoffset: 0;
+        @include transition((stroke), var(--motion-slow));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        animation-duration: 3s;
+    }
+}
+
+@keyframes loader-rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Лоадер с рамкой (drawLoaderMain, Loaders/loader): рамка xs–xl, кольцо — дуга 270° толщиной 1/10 диаметра.
+ * Кольцо рисуется маской по заливке: у primary заливка — градиент text-icon/gradient1 (обводка svg его не принимает) */
+.loader {
+    --loader-frame: #{vw(32px)};
+    --loader-ring: #{vw(24px)};
+    --loader-color: var(--color-text-icon-gradient1-dark);
+
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--loader-frame);
+    height: var(--loader-frame);
+
+    &__ring {
+        display: block;
+        width: var(--loader-ring);
+        height: var(--loader-ring);
+        border-radius: 50%;
+        background: var(--loader-color);
+        -webkit-mask: conic-gradient(black 0 75%, transparent 0), radial-gradient(farthest-side, transparent calc(80% - 0.5px), black 80%);
+        -webkit-mask-composite: source-in;
+        mask: conic-gradient(black 0 75%, transparent 0), radial-gradient(farthest-side, transparent calc(80% - 0.5px), black 80%);
+        mask-composite: intersect;
+        animation: loader-rotate 1s linear infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation-duration: 3s;
+        }
+    }
+
+    // старая разметка (svg внутри рамки) тоже работает
+    .loader-icon {
+        width: var(--loader-ring);
+        height: var(--loader-ring);
+        color: var(--color-text-icon-color1-main);
+    }
+
+    $sizes: (xs: (16px, 12px), s: (24px, 20px), m: (32px, 24px), l: (40px, 32px), xl: (48px, 40px));
+    @each $name, $size in $sizes {
+        &_size_#{$name} {
+            --loader-frame: #{vw(nth($size, 1))};
+            --loader-ring: #{vw(nth($size, 2))};
+
+            @include HD {
+                --loader-frame: #{vwh(nth($size, 1))};
+                --loader-ring: #{vwh(nth($size, 2))};
+            }
+            @include Tablet {
+                --loader-frame: #{vwt(nth($size, 1))};
+                --loader-ring: #{vwt(nth($size, 2))};
+            }
+            @include Mobile {
+                --loader-frame: #{vwm(nth($size, 1))};
+                --loader-ring: #{vwm(nth($size, 2))};
+            }
+        }
+    }
+
+    &-theme_dark {
+        --loader-color: var(--color-text-icon-gradient1-light);
+    }
+
+    &_style_monochrome {
+        --loader-color: var(--color-text-icon-gray-dark);
+
+        &.loader-theme_dark {
+            --loader-color: var(--color-text-icon-gray-lighter);
+        }
+    }
+}
+
+/* animation=off (Figma Loaders/loader): статичный кадр — кольцо стоит */
+.loader-icon_static,
+.loader_static .loader__ring {
+    animation: none;
+}

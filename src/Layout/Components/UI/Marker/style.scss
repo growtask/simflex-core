@@ -1,0 +1,153 @@
+/* Маркер состояния (Figma Marker/main): радиус ui/small у xs, ui/medium у s–l, ui/large у xl */
+.marker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: fit-content;
+    color: var(--color-text-icon-gray-white);
+    background: var(--color-main-color1-main);
+    @include transition((background-color, color, opacity));
+
+    &__icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        fill: currentColor;
+        @include transition((fill, stroke));
+    }
+
+    /*----------SIZES-----------*/
+    &-size_xl {
+        @include icon(80px);
+        border-radius: var(--radius-ui-large);
+
+        .marker__icon {
+            @include icon(40px);
+        }
+    }
+
+    &-size_l {
+        @include icon(56px);
+        border-radius: var(--radius-ui-medium);
+
+        .marker__icon {
+            @include icon(24px);
+        }
+    }
+
+    &-size_m {
+        @include icon(48px);
+        border-radius: var(--radius-ui-medium);
+
+        .marker__icon {
+            @include icon(24px);
+        }
+    }
+
+    &-size_s {
+        @include icon(40px);
+        border-radius: var(--radius-ui-medium);
+
+        .marker__icon {
+            @include icon(24px);
+        }
+    }
+
+    &-size_xs {
+        @include icon(32px);
+        border-radius: var(--radius-ui-small);
+
+        .marker__icon {
+            @include icon(16px);
+        }
+    }
+
+    /*----------STYLES (Figma Marker/main)-----------*/
+    &-main {
+        color: var(--color-text-icon-gray-white);
+        background: var(--color-main-color1-main);
+    }
+
+    &-gray {
+        color: var(--color-text-icon-gray-darker);
+        background: var(--color-main-gray-lighter);
+    }
+
+    // в Figma спиннер градиентный (text-icon/gradient1/dark, в тёмной теме light), обводка svg градиент не принимает
+    &-load {
+        color: var(--color-text-icon-color1-main);
+        background: var(--color-main-color1-lighter);
+    }
+
+    &-success {
+        color: var(--color-states-success-dark);
+        background: var(--color-states-success-light);
+    }
+
+    &-alert {
+        color: var(--color-states-alert-dark);
+        background: var(--color-states-alert-light);
+    }
+
+    &-error {
+        color: var(--color-states-error-dark);
+        background: var(--color-states-error-light);
+    }
+
+    /*----------THEME-----------*/
+    /* В тёмной теме заливка и иконка меняются местами: плотная заливка и светлая иконка */
+    &-theme_dark {
+        &.marker-gray {
+            color: var(--color-text-icon-gray-lighter);
+            background: var(--color-main-gray-dark);
+        }
+
+        &.marker-load {
+            color: var(--color-text-icon-color1-light);
+            background: var(--color-main-color1-darker);
+        }
+
+        &.marker-success {
+            color: var(--color-states-success-light);
+            background: var(--color-states-success-dark);
+        }
+
+        &.marker-alert {
+            color: var(--color-states-alert-light);
+            background: var(--color-states-alert-dark);
+        }
+
+        &.marker-error {
+            color: var(--color-states-error-light);
+            background: var(--color-states-error-dark);
+        }
+    }
+}
+
+/* Галочка стилей main и success рисуется линией при появлении (layout.tpl выводит svg.marker__check вместо иконки check) */
+.marker__check {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    path {
+        stroke-dasharray: 1 2;
+        animation: marker-check-draw var(--motion-slow) var(--ease-out) 60ms backwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        path {
+            animation: none;
+        }
+    }
+}
+
+@keyframes marker-check-draw {
+    from {
+        stroke-dashoffset: 1.05;
+    }
+}
