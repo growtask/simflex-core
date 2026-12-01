@@ -51,6 +51,17 @@
   `REMOTE_ADDR`; раньше возвращался весь заголовок как есть. Сайтам за прокси с публичным адресом — добавить его
   в `trustedProxies`. Журнал админки (`Log::a()`) тоже пишет `getIp()`. `Helpers\Ip::isInRanges()` — проверка
   адреса по подсетям IPv4 и IPv6.
+- `Request::isHttps()` за прокси, который снимает HTTPS: кроме признака веб-сервера (`HTTPS` — не пусто, не `0`
+  и не `off`), запрос считается HTTPS, если последнее значение `X-Forwarded-Proto` (без учёта регистра и пробелов)
+  равно `https` и `REMOTE_ADDR` входит в `ConfigBase::$trustedProxies`. От остальных адресов заголовок
+  игнорируется, пустой `trustedProxies` отключает его; `X-Forwarded-Ssl`, `X-Forwarded-Port`, `Front-End-Https`
+  и `Forwarded` не читаются. Заголовок только добавляет HTTPS и не отменяет признак веб-сервера. Считается при
+  каждом вызове (защищённое свойство `Request::$isHttps` удалено); `getFullUrl()` и `url()` дают `https://`
+  и за прокси. Новые `Request::isFromTrustedProxy()` (его же использует `getIp()`) и
+  `Request::FORWARDED_PROTO_HEADER`.
+- Cookie сессии (`PHPSESSID`) — `HttpOnly`, `SameSite=Lax`, на HTTPS (в том числе за доверенным прокси) — `Secure`:
+  `Session` задаёт их перед `session_start()` (`Session::getCookieParams()`, `Session::COOKIE_SAME_SITE`); срок,
+  путь и домен — из настроек PHP. После отправки заголовков (консоль, тесты) параметры не меняются.
 - Адрес возврата после входа и выхода — `Login::getSafeRedirect($target, $forbiddenPaths, $default)` (публичный,
   для сайтов): только путь от корня, не длиннее 2048 символов, без адресов другого сайта и в закодированном виде
   (`/%2F%2Fhost`, `%5C`), без управляющих символов; `$forbiddenPaths` — пути сайта, на которые не возвращать
