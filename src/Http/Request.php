@@ -2,7 +2,9 @@
 
 namespace Simflex\Core\Http;
 
+use Simflex\Core\Helpers\Ip;
 use Simflex\Core\Http\Routing\Route;
+use Simflex\Core\System\Container;
 
 /**
  * Запрос: параметры GET, POST, cookie, файлы, заголовки и данные сервера. Снимок суперглобальных массивов при
@@ -249,11 +251,21 @@ class Request implements \Simflex\Core\System\DI\Service
     }
 
     /**
-     * IP клиента: X-Forwarded-For (за прокси) или REMOTE_ADDR
+     * IP посетителя. Запрос пришёл от доверенного прокси (REMOTE_ADDR в ConfigBase::$trustedProxies) — последний
+     * адрес X-Forwarded-For: его дописал сам прокси, а начало списка браузер может подменить. Иначе, а также если
+     * заголовка нет или последний адрес неверный, — REMOTE_ADDR
      */
     public function getIp(): string
     {
-        return (string)($this->header('X-Forwarded-For') ?: $this->server('REMOTE_ADDR', ''));
+        $remote = trim((string)$this->server('REMOTE_ADDR', ''));
+        $proxies = Container::get('config')?->trustedProxies ?? [];
+        if (!is_array($proxies) || !Ip::isInRanges($remote, $proxies)) {
+            return $remote;
+        }
+        $forwarded = explode(',', (string)$this->header('X-Forwarded-For'));
+        $last = trim((string)end($forwarded));
+
+        return filter_var($last, FILTER_VALIDATE_IP) !== false ? $last : $remote;
     }
 
     public function getUserAgent(): string
