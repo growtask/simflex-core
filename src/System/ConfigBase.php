@@ -99,8 +99,9 @@ abstract class ConfigBase
 
     /**
      * @var string[] Прокси перед сайтом: IP или подсети CIDR. Только от них Request::getIp() принимает адрес
-     *      посетителя из X-Forwarded-For (последний в списке), от остальных — REMOTE_ADDR. По умолчанию — локальные
-     *      и частные сети: прокси хостинга и Docker. Пустой список — X-Forwarded-For не читается
+     *      посетителя из X-Forwarded-For (последний в списке), от остальных — REMOTE_ADDR, а Request::isHttps() —
+     *      протокол из X-Forwarded-Proto (последний в списке). По умолчанию — локальные и частные сети: прокси
+     *      хостинга и Docker. Пустой список — X-Forwarded-For и X-Forwarded-Proto не читаются
      */
     public array $trustedProxies = [
         '127.0.0.0/8',

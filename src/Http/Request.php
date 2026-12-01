@@ -13,7 +13,9 @@ use Simflex\Core\System\Container;
  */
 class Request implements \Simflex\Core\System\DI\Service
 {
-    protected bool $isHttps;
+    /** Заголовок, которым доверенный прокси сообщает протокол посетителя (isHttps()) */
+    public const FORWARDED_PROTO_HEADER = 'X-Forwarded-Proto';
+
     protected string $host;
     protected string $requestMethod;
     protected array $headers = [];
@@ -40,7 +42,6 @@ class Request implements \Simflex\Core\System\DI\Service
     {
         // кешируем значения
         $this->host = (string)($_SERVER['HTTP_HOST'] ?? '');
-        $this->isHttps = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
         $this->requestMethod = (string)($_SERVER['REQUEST_METHOD'] ?? 'GET');
         $this->getParams = $_GET;
         $this->postParams = $_POST;
@@ -79,7 +80,6 @@ class Request implements \Simflex\Core\System\DI\Service
         $request->requestBody = '';
         $server += ['REQUEST_URI' => $uri, 'REQUEST_METHOD' => $post ? 'POST' : 'GET', 'HTTP_HOST' => 'localhost'];
         $request->host = (string)$server['HTTP_HOST'];
-        $request->isHttps = !empty($server['HTTPS']) && $server['HTTPS'] !== 'off';
         $request->requestMethod = (string)$server['REQUEST_METHOD'];
         $request->setServer($server);
 
@@ -112,7 +112,7 @@ class Request implements \Simflex\Core\System\DI\Service
 
     public function getFullUrl(): string
     {
-        return ($this->isHttps ? 'https://' : 'http://') . $this->host . $this->urlPath;
+        return ($this->isHttps() ? 'https://' : 'http://') . $this->host . $this->urlPath;
     }
 
     /**
@@ -219,9 +219,38 @@ class Request implements \Simflex\Core\System\DI\Service
         return $k ? ($this->headers[strtolower($k)] ?? null) : $this->headers;
     }
 
+    /**
+     * Запрос открыт по HTTPS: так говорит сам веб-сервер (HTTPS — не пусто, не 0 и не off) или доверенный прокси,
+     * который снимает HTTPS (isFromTrustedProxy()), — последнее значение X-Forwarded-Proto равно https: его
+     * выставил ближайший прокси, начало списка мог прислать браузер. От остальных адресов заголовок не читается,
+     * другие заголовки прокси (X-Forwarded-Ssl, X-Forwarded-Port, Front-End-Https) — никогда. Заголовок может
+     * только добавить HTTPS, признак веб-сервера он не отменяет. Считается при каждом вызове, без кэша
+     */
     public function isHttps(): bool
     {
-        return $this->isHttps;
+        $https = strtolower(trim((string)$this->server('HTTPS', '')));
+        if ($https !== '' && $https !== '0' && $https !== 'off') {
+            return true;
+        }
+        $proto = $this->header(self::FORWARDED_PROTO_HEADER);
+        if (!is_string($proto) || !$this->isFromTrustedProxy()) {
+            return false;
+        }
+        $protos = explode(',', $proto);
+
+        return strtolower(trim(end($protos))) === 'https';
+    }
+
+    /**
+     * Запрос пришёл от доверенного прокси: REMOTE_ADDR входит в ConfigBase::$trustedProxies. Пустой список
+     * или нет конфигурации — доверенных нет
+     */
+    public function isFromTrustedProxy(): bool
+    {
+        $remote = trim((string)$this->server('REMOTE_ADDR', ''));
+        $proxies = Container::get('config')?->trustedProxies ?? [];
+
+        return is_array($proxies) && Ip::isInRanges($remote, $proxies);
     }
 
     public function getHost(): string
@@ -258,8 +287,7 @@ class Request implements \Simflex\Core\System\DI\Service
     public function getIp(): string
     {
         $remote = trim((string)$this->server('REMOTE_ADDR', ''));
-        $proxies = Container::get('config')?->trustedProxies ?? [];
-        if (!is_array($proxies) || !Ip::isInRanges($remote, $proxies)) {
+        if (!$this->isFromTrustedProxy()) {
             return $remote;
         }
         $forwarded = explode(',', (string)$this->header('X-Forwarded-For'));
