@@ -8,15 +8,14 @@ use Simflex\Core\Admin\Handlers\Group;
 use Simflex\Core\Http\Assets;
 use Simflex\Core\Http\View;
 use Simflex\Core\Layout\LayoutManager;
-use Simflex\Core\Layout\Components\UI\Core\Logo\Layout as LogoLayout;
-use Simflex\Core\Layout\Components\UI\Core\Logo\LogoTheme;
-use Simflex\Core\Layout\Components\UI\Core\Logo\LogoType;
-use Simflex\Core\Layout\Components\UI\Core\Buttons\Button\ButtonSize;
-use Simflex\Core\Layout\Components\UI\Core\Buttons\Button\ButtonStyle;
-use Simflex\Core\Layout\Components\UI\Core\Buttons\Button\ButtonTheme;
-use Simflex\Core\Layout\Components\UI\Core\Buttons\Button\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Core\Notice\Layout as NoticeLayout;
-use Simflex\Core\Layout\Components\UI\Core\Notice\NoticeTheme;
+use Simflex\Core\Layout\Components\Parts\Brand\BrandLogo\Layout as BrandLogoLayout;
+use Simflex\Core\Layout\Components\Parts\Brand\BrandLogo\BrandLogoTheme;
+use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
+use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
+use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
+use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\Feedback\FeedbackNotice\Layout as NoticeLayout;
+use Simflex\Core\Layout\Components\UI\Feedback\FeedbackNotice\FeedbackNoticeTheme;
 use Simflex\Core\System\Container;
 use Simflex\Core\System\ExtensionConfig;
 use Simflex\Core\Http\Html\HtmlRequest;
@@ -501,18 +500,18 @@ class Page
         $theme = $this->getTheme();
         $html = '';
         foreach (Notices::getVisible() as $notice) {
-            $buttons = $notice->linkUrl === '' ? '' : Button::drawButton(
+            $buttons = $notice->linkUrl === '' ? '' : Button::drawButtonMain(
                 text: $notice->linkText !== '' ? $notice->linkText : $notice->linkUrl,
                 link: $notice->linkUrl,
-                style: ButtonStyle::Monochrome,
-                size: ButtonSize::Small,
-                theme: ButtonTheme::from($theme),
+                style: ButtonMainStyle::Monochrome,
+                size: ButtonMainSize::Small,
+                theme: ButtonMainTheme::from($theme),
             );
-            $html .= NoticeLayout::drawNotice(
+            $html .= NoticeLayout::drawFeedbackNotice(
                 $notice->title,
                 $notice->text,
                 $notice->level->getStyle(),
-                NoticeTheme::from($theme),
+                FeedbackNoticeTheme::from($theme),
                 close: true,
                 buttons: $buttons,
                 attributes: [
@@ -562,7 +561,7 @@ class Page
 
     /**
      * Тема админки из cookie THEME_COOKIE, по умолчанию светлая. Значение совпадает со значением enum темы
-     * компонентов Layout (ButtonTheme::from($page->getTheme())) и с атрибутом data-theme на <html>
+     * компонентов Layout (ButtonMainTheme::from($page->getTheme())) и с атрибутом data-theme на <html>
      */
     public function getTheme(): string
     {
@@ -586,14 +585,13 @@ class Page
             ? asset($siteSrc, siteOnly: true)
             : asset('img/brand/logo' . ($isDark ? '-dark' : '') . '.svg');
 
-        return LogoLayout::drawLogo(
+        return BrandLogoLayout::drawBrandLogo(
             className: $className,
             href: $href,
             name: $logo['name'],
             label: $logo['name'] . ($isHomeLink ? ' — главная админки' : ''),
             src: $src,
-            type: LogoType::Static,
-            theme: $isDark ? LogoTheme::Dark : LogoTheme::Light,
+            theme: $isDark ? BrandLogoTheme::Dark : BrandLogoTheme::Light,
         );
     }
 

@@ -1,0 +1,118 @@
+/* Кнопка-иконка Buttons/icon-small: 24 px; flat — иконка 24 без плашки, secondary — плашка ui/small и иконка 16 */
+.btn-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 0 solid transparent;
+    background: transparent;
+    color: var(--color-text-icon-gray-light);
+    border-radius: var(--radius-ui-small);
+    @include spacing(width, 24px);
+    @include spacing(height, 24px);
+    @include transition((background-color, color, box-shadow));
+
+    &__icon {
+        fill: currentColor;
+        @include spacing(width, 24px);
+        @include spacing(height, 24px);
+        // отпускание — пружинный возврат
+        transition: transform calc(var(--motion-slow) * 2) var(--ease-spring);
+    }
+
+    // нажатие: иконка слегка «утапливается» (transform — без сдвига раскладки), быстро; возврат — пружиной
+    &:not(:disabled, [aria-disabled="true"]):active &__icon {
+        transform: scale(0.9);
+        transition: transform var(--motion-fast) var(--ease-out);
+    }
+
+    &-secondary &__icon {
+        @include spacing(width, 16px);
+        @include spacing(height, 16px);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-main-color1-main);
+        outline-offset: 2px;
+    }
+
+    &:disabled,
+    &[aria-disabled="true"] {
+        cursor: not-allowed;
+        color: var(--color-states-disabled-medium);
+    }
+
+    &-flat {
+        &:not(:disabled, [aria-disabled="true"]) {
+            &:hover {
+                color: var(--color-text-icon-color1-light);
+            }
+
+            &:active {
+                color: var(--color-text-icon-color1-dark);
+            }
+        }
+
+        &.btn-icon-theme_dark {
+            color: var(--color-text-icon-gray-medium);
+
+            &:not(:disabled, [aria-disabled="true"]) {
+                &:hover {
+                    color: var(--color-text-icon-color1-darker);
+                }
+
+                &:active {
+                    color: var(--color-text-icon-color1-main);
+                }
+            }
+        }
+    }
+
+    &-secondary {
+        background: var(--color-main-gray-white);
+        color: var(--color-text-icon-gray-medium);
+
+        &:not(:disabled, [aria-disabled="true"]) {
+            &:hover {
+                background: var(--color-main-gray-lighter);
+                color: var(--color-text-icon-color1-light);
+            }
+
+            &:active {
+                background: var(--color-main-color1-lighter);
+                color: var(--color-text-icon-color1-dark);
+            }
+        }
+
+        &.btn-icon-theme_dark {
+            background: var(--color-main-gray-darker);
+
+            &:not(:disabled, [aria-disabled="true"]) {
+                &:hover {
+                    background: var(--color-main-gray-dark);
+                    color: var(--color-text-icon-color1-light);
+                }
+
+                &:active {
+                    background: var(--color-main-gray-darker);
+                    // вокруг darker в тёмной теме обводка 2 px внутрь main/gray/dark (design-tokens.md)
+                    box-shadow: inset 0 0 0 2px var(--color-main-gray-dark);
+                    color: var(--color-text-icon-color1-light);
+                }
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+
+        &__icon {
+            transition: none;
+        }
+
+        &:not(:disabled, [aria-disabled="true"]):active &__icon {
+            transform: none;
+        }
+    }
+}

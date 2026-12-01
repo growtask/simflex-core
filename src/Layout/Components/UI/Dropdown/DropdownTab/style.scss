@@ -1,0 +1,223 @@
+/* Вкладка с подменю: Figma Dropdown/tab. Триггер — Tabs/main (классы tab, tab-<стиль>, tab-size_*, tab-theme_* —
+ * оформление, размеры, состояния и кольцо фокуса берутся из Tab/style.scss), панель — Dropdown/main размера s:
+ * 8 px от триггера, по центру под ним, стрелка 8×4 px, отступ и промежуток 12 px, ui/xlarge. */
+// открытое меню
+@mixin dropdown-tab-open {
+    .dropdown-tab__menu {
+        opacity: 1;
+        visibility: visible;
+        user-select: auto;
+        pointer-events: auto;
+        transform: var(--dropdown-tab-shift) translateY(0) scale(1);
+        // открытие — base, плавное торможение
+        transition: opacity var(--motion-base) var(--ease-out), visibility var(--motion-base) var(--ease-out), transform var(--motion-base) var(--ease-out);
+    }
+
+    .dropdown-tab__chevron {
+        transform: rotate(180deg);
+    }
+
+    // каскад: пункты появляются друг за другом с шагом 18 мс. Анимация назначается, когда меню начинает
+    // открываться (наведение, фокус, клик), и снимается при закрытии — поэтому играет только при открытии
+    .dropdown-tab__option,
+    .dropdown-tab__line {
+        animation: dropdown-tab-item-in var(--motion-base) var(--ease-out) backwards;
+
+        @for $i from 2 through 12 {
+            &:nth-child(#{$i}) {
+                animation-delay: ($i - 1) * 18ms;
+            }
+        }
+
+        &:nth-child(n + 13) {
+            animation-delay: 12 * 18ms;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+    }
+}
+
+@keyframes dropdown-tab-item-in {
+    from {
+        opacity: 0;
+        translate: 0 -3px;
+    }
+}
+
+.dropdown-tab {
+    --dropdown-tab-gap: #{vw(8px)};
+    --dropdown-tab-corner: #{vw(8px)};
+    --dropdown-tab-corner-offset: #{vw(24px)};
+
+    position: relative;
+    display: inline-flex;
+
+    @include Tablet {
+        --dropdown-tab-gap: #{vwt(8px)};
+    }
+    @include Mobile {
+        --dropdown-tab-gap: #{vwm(8px)};
+    }
+
+    /* Фокус с клавиатуры внутри: меню открыто, иначе ссылки в нём недоступны (visibility: hidden) */
+    &:has(:focus-visible) {
+        @include dropdown-tab-open;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            @include dropdown-tab-open;
+        }
+    }
+
+    // зафиксировано кликом (dropdown-tab_locked) или открыто скриптом (dropdown-tab__menu_active)
+    &_locked {
+        @include dropdown-tab-open;
+    }
+
+    /* Закрыто клавишей Esc: перекрывает открытие по наведению и фокусу */
+    &.dropdown-tab_dismissed .dropdown-tab__menu {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    &__chevron {
+        @include transition((transform), var(--motion-base));
+    }
+
+    &__trigger_active .dropdown-tab__chevron {
+        transform: rotate(180deg);
+    }
+
+    /*----------MENU-----------*/
+    &__menu {
+        --dropdown-tab-shift: translateX(-50%);
+        position: absolute;
+        z-index: z('dropdown');
+        top: calc(100% + var(--dropdown-tab-gap));
+        left: 50%;
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        width: max-content;
+        min-width: 100%;
+        margin: 0;
+        @include spacing(padding, 12px);
+        @include spacing(gap, 12px);
+        list-style: none;
+        opacity: 0;
+        visibility: hidden;
+        user-select: none;
+        pointer-events: none;
+        transform: var(--dropdown-tab-shift) translateY(-6px) scale(0.98);
+        transform-origin: top center;
+        background: var(--color-main-gray-white);
+        box-shadow: var(--shadow-gray-m);
+        border-radius: var(--radius-ui-xlarge);
+        // закрытие быстрее открытия; visibility меняется в конце, меню успевает погаснуть
+        transition: opacity var(--motion-fast) var(--ease-in), visibility var(--motion-fast) var(--ease-in), transform var(--motion-fast) var(--ease-in);
+
+        /* Зона прощения: курсор переходит с триггера на меню через промежуток 8 px */
+        &::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            width: 100%;
+            height: var(--dropdown-tab-gap);
+        }
+
+        /* Стрелка corner 8×4 px к триггеру */
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: calc(50% - var(--dropdown-tab-corner) / 2);
+            width: var(--dropdown-tab-corner);
+            height: calc(var(--dropdown-tab-corner) / 2);
+            background: var(--color-main-gray-white);
+            clip-path: polygon(50% 0, 100% 100%, 0 100%);
+            pointer-events: none;
+        }
+
+        // data-pointer: center — меню по центру триггера; left и right — по краю, стрелка в 24 px от края
+        &[data-pointer="left"] {
+            --dropdown-tab-shift: translateX(0);
+            left: 0;
+            transform-origin: top left;
+
+            &::after {
+                left: calc(var(--dropdown-tab-corner-offset) - var(--dropdown-tab-corner) / 2);
+            }
+        }
+
+        &[data-pointer="right"] {
+            --dropdown-tab-shift: translateX(0);
+            left: auto;
+            right: 0;
+            transform-origin: top right;
+
+            &::after {
+                left: auto;
+                right: calc(var(--dropdown-tab-corner-offset) - var(--dropdown-tab-corner) / 2);
+            }
+        }
+    }
+
+    &__menu_active {
+        opacity: 1;
+        visibility: visible;
+        user-select: auto;
+        pointer-events: auto;
+        transform: var(--dropdown-tab-shift) translateY(0) scale(1);
+        // открытие — base, плавное торможение
+        transition: opacity var(--motion-base) var(--ease-out), visibility var(--motion-base) var(--ease-out), transform var(--motion-base) var(--ease-out);
+    }
+
+    // тёмная панель: main/gray/darker, обводка 2 px внутрь main/gray/dark, без тени; стрелка и линия — gray/dark
+    &__menu_dark {
+        background: var(--color-main-gray-darker);
+        box-shadow: inset 0 0 0 2px var(--color-main-gray-dark);
+
+        &::after {
+            background: var(--color-main-gray-dark);
+        }
+    }
+
+    &__option {
+        display: block;
+    }
+
+    // разделитель групп (line): 2 px
+    &__line {
+        flex-shrink: 0;
+        @include spacing(height, 2px);
+        background: var(--color-main-gray-lighter);
+    }
+
+    &__menu_dark &__line {
+        background: var(--color-main-gray-dark);
+    }
+
+    // пункт — Tabs/main soft s на всю ширину; у выбранного галочка слева
+    & &__link {
+        width: 100%;
+        justify-content: flex-start;
+
+        .tab__text {
+            flex: 1;
+            text-align: left;
+        }
+    }
+
+
+    @media (prefers-reduced-motion: reduce) {
+        &__menu,
+        &__chevron {
+            transition: none;
+        }
+    }
+}

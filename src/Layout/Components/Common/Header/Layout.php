@@ -3,10 +3,10 @@
 namespace Simflex\Core\Layout\Components\Common\Header;
 
 use Simflex\Core\Http\Menu as SiteMenu;
-use Simflex\Core\Layout\Components\UI\Core\DropdownTab\Layout as DropdownTab;
-use Simflex\Core\Layout\Components\UI\Core\Tab\Layout as Tab;
-use Simflex\Core\Layout\Components\UI\Core\Tab\TabSize;
-use Simflex\Core\Layout\Components\UI\Core\Tab\TabStyle;
+use Simflex\Core\Layout\Components\UI\Dropdown\DropdownTab\Layout as DropdownTab;
+use Simflex\Core\Layout\Components\UI\Tab\TabMain\Layout as Tab;
+use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainSize;
+use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainStyle;
 use Simflex\Core\Layout\LayoutBase;
 use Simflex\Core\System\Container;
 
@@ -31,7 +31,7 @@ class Layout extends LayoutBase
      * @param string $logoHref Адрес главной страницы
      * @param string $phone Телефон (текст и значение для tel:); пусто - не выводится
      * @param string $email Почта; пусто - не выводится
-     * @param array<string,string> $socials Соцсети: значение SocialNetwork (telegram, vkontakte, whatsapp...) => адрес
+     * @param array<string,string> $socials Соцсети: значение ButtonSocialSmallNetwork (telegram, vkontakte, whatsapp...) => адрес
      * @param string $buttonText Текст кнопки; пусто - кнопки нет
      * @param string $buttonModal Значение data-modal кнопки: окно, которое она открывает
      * @param string $mobileMenuId Идентификатор мобильного меню (его выводит сама шапка)
@@ -107,18 +107,18 @@ class Layout extends LayoutBase
                 $html .= DropdownTab::drawDropdownTab(
                     text: htmlspecialchars((string)$item['text']),
                     link: (string)($item['link'] ?? ''),
-                    style: \Simflex\Core\Layout\Components\UI\Core\DropdownTab\DropdownTabStyle::Secondary,
-                    size: \Simflex\Core\Layout\Components\UI\Core\DropdownTab\DropdownTabSize::Small,
+                    style: \Simflex\Core\Layout\Components\UI\Dropdown\DropdownTab\DropdownTabStyle::Secondary,
+                    size: \Simflex\Core\Layout\Components\UI\Dropdown\DropdownTab\DropdownTabSize::Small,
                     options: $options,
                     active: !empty($item['active']),
                     id: $idPrefix . '-' . $i
                 );
             } else {
-                $html .= Tab::drawTab(
+                $html .= Tab::drawTabMain(
                     text: htmlspecialchars((string)$item['text']),
                     link: (string)$item['link'],
-                    style: TabStyle::Secondary,
-                    size: TabSize::Small,
+                    style: TabMainStyle::Secondary,
+                    size: TabMainSize::Small,
                     active: !empty($item['active'])
                 );
             }

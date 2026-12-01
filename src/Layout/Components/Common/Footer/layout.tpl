@@ -1,23 +1,24 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\UI\Core\Buttons\Button\ButtonSize;
-use Simflex\Core\Layout\Components\UI\Core\Buttons\Button\ButtonStyle;
-use Simflex\Core\Layout\Components\UI\Core\Buttons\Button\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Core\Contact\ContactSize;
-use Simflex\Core\Layout\Components\UI\Core\Contact\ContactType;
-use Simflex\Core\Layout\Components\UI\Core\Contact\Layout as Contact;
-use Simflex\Core\Layout\Components\UI\Core\Logo\Layout as Logo;
-use Simflex\Core\Layout\Components\UI\Core\Logo\LogoType;
-use Simflex\Core\Layout\Components\UI\Core\Separator\Layout as Separator;
-use Simflex\Core\Layout\Components\UI\Core\Separator\SeparatorOrientation;
-use Simflex\Core\Layout\Components\UI\Core\Social\Layout as Social;
-use Simflex\Core\Layout\Components\UI\Core\Social\SocialNetwork;
-use Simflex\Core\Layout\Components\UI\Core\Social\SocialSize;
-use Simflex\Core\Layout\Components\UI\Core\Social\SocialTheme;
-use Simflex\Core\Layout\Components\UI\Core\Tab\Layout as Tab;
-use Simflex\Core\Layout\Components\UI\Core\Tab\TabSize;
-use Simflex\Core\Layout\Components\UI\Core\Tab\TabStyle;
+use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
+use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
+use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\Link\LinkContact\LinkContactSize;
+use Simflex\Core\Layout\Components\UI\Link\LinkContact\LinkContactType;
+use Simflex\Core\Layout\Components\UI\Link\LinkContact\Layout as Contact;
+use Simflex\Core\Layout\Components\Parts\Brand\BrandLogo\Layout as BrandLogo;
+use Simflex\Core\Layout\Components\Parts\Brand\BrandMadeBy\Layout as BrandMadeBy;
+use Simflex\Core\Layout\Components\Parts\Brand\BrandMadeIn\Layout as BrandMadeIn;
+use Simflex\Core\Layout\Components\UI\Other\Separator\Layout as Separator;
+use Simflex\Core\Layout\Components\UI\Other\Separator\SeparatorOrientation;
+use Simflex\Core\Layout\Components\UI\Button\ButtonSocialSmall\Layout as Social;
+use Simflex\Core\Layout\Components\UI\Button\ButtonSocialSmall\ButtonSocialSmallNetwork;
+use Simflex\Core\Layout\Components\UI\Button\ButtonSocialSmall\ButtonSocialSmallSize;
+use Simflex\Core\Layout\Components\UI\Button\ButtonSocialSmall\ButtonSocialSmallTheme;
+use Simflex\Core\Layout\Components\UI\Tab\TabMain\Layout as Tab;
+use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainSize;
+use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainStyle;
 
 $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 $columns = $data['columns'];
@@ -29,17 +30,16 @@ $buttonAttrs = $data['modal'] !== '' ? ['data-modal' => $data['modal']] : [];
     <div class="footer__container">
         <div class="footer__contact-us">
             <div class="footer__callback">
-                <?= Logo::drawLogo(
+                <?= BrandLogo::drawBrandLogo(
                     className: 'footer__logo',
                     name: $data['logoName'],
-                    src: $data['logoSrc'],
-                    type: LogoType::Static
+                    src: $data['logoSrc']
                 ) ?>
-                <?= Button::drawButton(
+                <?= Button::drawButtonMain(
                     className: 'footer__button',
                     text: $data['callbackText'],
-                    style: ButtonStyle::Primary,
-                    size: ButtonSize::Medium,
+                    style: ButtonMainStyle::Primary,
+                    size: ButtonMainSize::Medium,
                     attributes: $buttonAttrs
                 ) ?>
             </div>
@@ -49,11 +49,11 @@ $buttonAttrs = $data['modal'] !== '' ? ['data-modal' => $data['modal']] : [];
                     <?php if ($data['phone'] !== ''): ?>
                         <div class="footer__phone">
                             <span class="footer__desc">Телефон:</span>
-                            <?= Contact::drawContact(
+                            <?= Contact::drawLinkContact(
                                 text: $data['phone'],
                                 value: $data['phone'],
-                                type: ContactType::Phone,
-                                size: ContactSize::Small
+                                type: LinkContactType::Phone,
+                                size: LinkContactSize::Small
                             ) ?>
                         </div>
                     <?php endif; ?>
@@ -61,11 +61,11 @@ $buttonAttrs = $data['modal'] !== '' ? ['data-modal' => $data['modal']] : [];
                     <?php if ($data['email'] !== ''): ?>
                         <div class="footer__mail">
                             <span class="footer__desc">Почта:</span>
-                            <?= Contact::drawContact(
+                            <?= Contact::drawLinkContact(
                                 text: $data['email'],
                                 value: $data['email'],
-                                type: ContactType::Email,
-                                size: ContactSize::Small
+                                type: LinkContactType::Email,
+                                size: LinkContactSize::Small
                             ) ?>
                         </div>
                     <?php endif; ?>
@@ -75,11 +75,11 @@ $buttonAttrs = $data['modal'] !== '' ? ['data-modal' => $data['modal']] : [];
                             <span class="footer__desc">Соцсети:</span>
                             <div class="footer__socials">
                                 <?php foreach ($data['socials'] as $network => $href): ?>
-                                    <?= Social::drawSocial(
-                                        network: SocialNetwork::from($network),
+                                    <?= Social::drawButtonSocialSmall(
+                                        network: ButtonSocialSmallNetwork::from($network),
                                         href: $href,
-                                        size: SocialSize::Small,
-                                        theme: SocialTheme::Dark
+                                        size: ButtonSocialSmallSize::Small,
+                                        theme: ButtonSocialSmallTheme::Dark
                                     ) ?>
                                 <?php endforeach; ?>
                             </div>
@@ -99,11 +99,11 @@ $buttonAttrs = $data['modal'] !== '' ? ['data-modal' => $data['modal']] : [];
                         <ul class="footer__tab-list">
                             <?php foreach ($column['links'] as $link): ?>
                                 <li class="footer__tab-item">
-                                    <?= Tab::drawTab(
+                                    <?= Tab::drawTabMain(
                                         text: $e($link['text']),
                                         link: $link['href'],
-                                        style: TabStyle::Flat,
-                                        size: TabSize::Small,
+                                        style: TabMainStyle::Flat,
+                                        size: TabMainSize::Small,
                                         active: !empty($link['active'])
                                     ) ?>
                                 </li>
@@ -120,21 +120,17 @@ $buttonAttrs = $data['modal'] !== '' ? ['data-modal' => $data['modal']] : [];
     <div class="footer__bottom-info">
         <p class="footer__copyright">© <?= $e($data['company']) ?> <?= (int)$data['year'] ?></p>
         <div class="footer__dev-info">
-            <?= Logo::drawLogo(
+            <?= BrandMadeIn::drawBrandMadeIn(
                 className: 'footer__made-in',
                 href: $data['madeInHref'],
                 name: $data['madeInName'],
-                label: 'Создано в студии ' . $data['madeInName'],
-                external: true,
-                type: LogoType::MadeIn
+                label: 'Создано в студии ' . $data['madeInName']
             ) ?>
-            <?= Logo::drawLogo(
+            <?= BrandMadeBy::drawBrandMadeBy(
                 className: 'footer__made-by',
                 href: $data['madeByHref'],
                 name: $data['madeByName'],
-                label: 'Сайт работает на ' . $data['madeByName'],
-                external: true,
-                type: LogoType::MadeBy
+                label: 'Сайт работает на ' . $data['madeByName']
             ) ?>
         </div>
     </div>

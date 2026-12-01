@@ -138,6 +138,234 @@
   пакета в `public/cache/assets` больше не копируются. Сайту для блоков texted нужны `dist/ted.css` и
   `dist/content.js` (шрифты, плитки и значки — в той же папке).
 
+- **Несовместимое изменение:** `UI/Other/BadgeStock` перенесён в расширение «Каталог» (в Figma это
+  `Catalog/badges/stock`): `Simflex\Catalog\Layout\Components\Catalog\Badge\BadgeStock`; текст стал первым
+  обязательным параметром, добавлены `BadgeStockStyle::Preorder` и тема (`BadgeStockTheme`). Переход: замените
+  `Core\Layout\Components\UI\Other\BadgeStock` на `Catalog\Layout\Components\Catalog\Badge\BadgeStock`.
+- `Base/Nav/NavMenu::drawNavMenu()`: параметры `before` и `after` — HTML до и после списка пунктов (пункт «Каталог»
+  и кнопки кабинета расширения).
+
+- Витрина компонентов расширений: `ExtensionConfig::$layoutSections` (разделы витрины, папка `src/Layout/Components`
+  пакета; пакет — `$package`, по умолчанию `simflex/<имя>`), `ExtensionConfig::getLayoutRoot()`,
+  `LayoutShowcase::getSections()`; у компонента в `getComponents()` — `package` и `root`; описания Figma расширения —
+  `src/Layout/figma-docs.php` пакета.
+
+- Компоненты страницы Services (`Layout/Components/Services`, раздел витрины «Услуги»): `Card/CardMain`
+  (`drawCardMain()`), `Price/PriceMain` (`drawPriceMain()`, панель Sticky на телефоне), `Tariff/TariffMain`,
+  `Tariff/TariffList` (период месяц/год, слайдер на планшете и телефоне), `Tariff/TariffTable` (тариф по селектору на
+  телефоне), `Step/StepMain` (на `ItemBenefit`, вид Scroll — на `SliderMain`), `Hero/HeroMain`, `Hero/HeroGallery`.
+- `SliderMain::useSwiper()` — подключение swiper для своих слайдеров компонентов (TariffList, HeroGallery).
+
+- Base/Slider (Figma `slider`): `SliderMain` (`drawSliderMain()` — секция с заголовком, «Показать все», стрелками или
+  индикатором шагов и рядом карточек; листает swiper 11.1.3 из `assetsGlobal/swiper`, компонент подключает его сам),
+  `SliderStepItem` (`drawSliderStepItem()` — одна полоска индикатора).
+- Base/Geo (Figma `GEO`): `GeoModal` (`drawGeoModal()` — кнопка города и окно «Ваш город»: на десктопе под кнопкой, на
+  телефоне ModalMain; поиск, выбор в `localStorage`, событие `sf-geo-change`), `GeoMain` (`drawGeoMain()` — содержимое,
+  состояния `GeoMainState` по Figma), `GeoList` (`drawGeoList()`). Логика и вёрстка — из grotesk-ui-kit.
+- Base/Player (Figma `Player`): `PlayerAudio` (`drawPlayerAudio()` — аудиоплеер с волной-перемоткой, клавиатурой и
+  временем), `PlayerWave` (`drawPlayerWave()` — волна, стили `primary`, `accent`). Из grotesk-ui-kit.
+- `ItemBenefit`: параметр `line` (линия рядом со знаком, Figma `line`), бейдж со значком часов, стили из
+  grotesk-ui-kit; `drawItemBenefitList()` берёт `line` из элемента.
+- **Несовместимое изменение:** `Common/Benefit` перенесён в `Base/Item/ItemBenefit`: `BenefitAlign`, `BenefitLayout`,
+  `BenefitSize`, `BenefitTheme`, `BenefitType` → `ItemBenefitAlign`, `ItemBenefitLayout`, `ItemBenefitSize`,
+  `ItemBenefitTheme`, `ItemBenefitType`; `drawBenefit()` → `drawItemBenefit()`, `drawBenefitList()` →
+  `drawItemBenefitList()`. Переход: замените `Components\Common\Benefit` на `Components\Base\Item\ItemBenefit` и имена.
+- **Несовместимое изменение:** `UI/Other/StepIndicator` перенесён в `Base/Slider/SliderStep` (в Figma это `slider/step`):
+  `StepIndicatorSize`, `StepIndicatorTheme` → `SliderStepSize`, `SliderStepTheme`; `drawStepIndicator()` →
+  `drawSliderStep()`. Переход: замените `Components\UI\Other\StepIndicator` на `Components\Base\Slider\SliderStep` и
+  имена; CSS-классы `step-indicator*` не менялись.
+
+- Движение и эффекты дизайн-системы: токены `--motion-fast/base/slow`, `--ease-out/in-out/in/spring`
+  (`assetsGlobal/styles/abstract/_motion.scss`, при `prefers-reduced-motion` длительности 1 мс), эффекты Figma
+  `--shadow-neon-*`, `--shadow-star-l`, `--blur-glass(-s)`, `--blur-star-l`, цвета Figma `--color-main-bg-glass*`,
+  `--color-overlay`, `--color-gradient2-sliver`, `--color-promo-site1..3-*`, `--color-social-{google,figma,ru}-brand-*`,
+  `--backdrop-theme-split`. Миксин `transition()` по умолчанию на токенах (`--motion-fast`, `--ease-in-out`; было
+  0.2s и своя кривая), новый миксин `focus-ring()`.
+- UI-компоненты слиты с grotesk-ui-kit (стили, скрипты, разметка; наши правки Figma сохранены): типографика ui/*,
+  цвета text-icon, переходы на токенах, `prefers-reduced-motion`, кольцо фокуса только с клавиатуры (у полей ввода -
+  `html.sf-kbd`), ошибки полей и чекбокса по Figma. Новое: `Accordion::drawAccordion()` - параметры `id`, `open`,
+  `multipleOpen` (связи aria, `inert` у закрытого, высота раскрытия анимируется); маркер main и success рисует
+  галочку линией; лоадер `drawLoaderMain()` - кольцо маской (`loader__ring`) вместо svg; `Badge` - точка `badge__dot`,
+  счётчик «0» выводится; `BadgeStock` - текст `badge-stock__text`; диапазон календаря - класс `calendar__day_range`.
+- Общий скрипт `assetsGlobal/script.js` (`window.SfUi`): клавиатурный режим `html.sf-kbd`, увеличение кнопок при
+  наведении и уменьшение при нажатии (`--sf-grow`, `--sf-press`), свечение нажатия у primary и accent,
+  `SfUi.buttonLoad(btn, on)` (загрузка и морф в круг), `SfUi.buttonResult(btn, 'success'|'error')`,
+  `SfUi.transition(el, name, show)` (классы появления и скрытия), `SfUi.glide()` (скользящий индикатор вкладок и
+  селектора), `SfUi.reduced()`, `SfUi.motionMs()`, `SfUi.nextFrame()`.
+- Поведение UI на ванильном JS: группа вкладок `[data-sf-tabs]` (`TabMain/script.js`: переключение, панели по
+  `aria-controls`, стрелки и Home/End при `role="tablist"`, событие `tab:change`, переезд подложки), переезд подложки
+  селектора, появление панели и каскад пунктов `DropdownMain` и подсказок `InputTags`, появление и уход тегов,
+  колода тостов (раскрытие при наведении и фокусе, появление и уход), переходы экранов и страниц календаря.
+- `SfUi.loaderOverlay(el, on)` (`LoaderOverlay/script.js`) и `SfUi.menuBadge(button, text)`
+  (`ButtonMenu/script.js`); список стран `InputPhone` появляется и уходит с переходом, тень — `--shadow-gray-m`;
+  точки `LoaderDots` — волна прозрачности (как в ките). Исправлено: новый тост (`sfToast`) вставлялся перед шаблоном
+  своего типа и мог оказаться в колоде позади старых; общий скрипт искал кнопки соцсетей и меню по неверным классам.
+- В режиме разработки адрес опубликованного файла (`Http\Assets::publish()`) получает `?v=<время изменения>`: правки
+  скриптов видны без сброса кэша браузера.
+- **Несовместимое:** `UI/Switch/SwitchSort` - стили сортировки из кита (подпись t2, зазор 8 px, без наложения
+  кнопок); скрипты `Accordion`, `InputMain`, `Textarea`, `DropdownTab` - IIFE без глобальных классов (`new Accordion()`,
+  `initTextInputs()` и т. п. больше нет); у `ButtonMain` вместо рамки снова `border` 2 px прозрачного цвета (по киту);
+  из `LoaderMain/style.scss` убраны стили точек, строки и подложки (они в `LoaderDots`, `LoaderInline`, `LoaderOverlay`).
+
+- Компонент `Layout/Components/Parts/States` (блок States в Figma): `Parts\States\Layout::drawStates()` - состояния
+  `Empty`, `Load`, `Alert`, `Success`, `Error` (маркер, заголовок, текст, кнопки; тёмная тема; на телефоне кнопки друг под
+  другом). Витрина UI получила раздел «Части страниц» (`LayoutShowcase::SECTIONS['Parts']`).
+- Компоненты `Layout/Components/Parts/System` (блок System в Figma, без captcha): `SystemCookie`, `SystemConsent`, `SystemAgeGate`,
+  `SystemBrowserSupport`, `SystemPreloader`, `SystemMaintenance` (`drawCookie()`, `drawConsent()`, `drawAgeGate()`, `drawBrowserSupport()`,
+  `drawPreloader()`, `drawMaintenance()`; светлая и тёмная тема). Логика как в grotesk-ui-kit: `script.js` у cookie
+  (событие `sf:cookie-choose`), age-gate (`sf:age-gate`, фокус внутри окна), browser-support и preloader; параметр
+  `inline` выводит закреплённые компоненты в потоке (витрина).
+- Компоненты `Layout/Components/Parts/Brand` (блок Brand в Figma): `BrandLogoAnim`, `BrandLogo`, `BrandMadeIn`,
+  `BrandMadeBy` (`drawBrandLogoAnim()`, `drawBrandLogo()`, `drawBrandMadeIn()`, `drawBrandMadeBy()`; светлая и тёмная
+  тема, у каждого своя разметка и стили: классы `brand-logo`, `brand-logo-anim`, `brand-made-in`, `brand-made-by`).
+  **Несовместимое:** компонент `UI/Other/Logo` (`Logo::drawLogo()`, классы `logo*`) удалён; шапка, мобильное меню,
+  подвал и лого админки (`Page::drawLogo()`) используют компоненты Brand. Подписи отметок в подвале теперь по Figma:
+  «Сайт сделан в студии» и «Powered by» вместо «Создано» и «На базе». Стили админки: `.logo__image` → `.brand-logo__image`.
+- Исправлено: аватар `PlaceholderAvatar` приведён к Figma (placeholders/avatar): радиус `ui-xlarge` вместо круга (у `l` и `xl` скруглённый
+  квадрат), фон `gray/lighter`, инициалы `gray/dark` размером 12, 15, 18, 24, 32 px, иконка `gray/medium`.
+- Раздел витрины «Базовые компоненты» (`LayoutShowcase::SECTIONS['Base']`, `Layout/Components/Base`, страница Base в Figma).
+  Компонент `Base/Seo` (`drawSeo()`, `SeoState`, `SeoTheme`): SEO-текст в 1–3 колонки, «Читать далее», облако запросов.
+  Новые `Base/Nav/NavMenu` и `Base/Nav/NavMenuList` (`drawNavMenu()`, `drawNavMenuList()`). `NavPagination` получил тип
+  `More` (кнопка «Показать ещё», параметры `caption`, `moreText`). У компонентов Nav появились `demo.tpl` и описания Figma.
+- Компоненты `Base/Form` и `Base/Modal`: новый `FormMailing` (`drawFormMailing()`, подписка на рассылку на основе FormCallback);
+  `FormCallback` получил параметр `emailRequired` и не требует запрос при выводе (поле `page` пустое); `ModalMain` получил
+  параметр `inline` (окно в потоке страницы для витрины). У компонентов есть `demo.tpl` и описания Figma.
+- **Несовместимое изменение:** `Common/Form/Callback`, `Common/Form/Result` и `Common/Modal` перенесены в
+  `Base/Form/FormCallback`, `Base/Form/FormResult` и `Base/Modal/ModalMain`: `CallbackLayout`, `CallbackState`,
+  `CallbackTheme` → `FormCallbackLayout`, `FormCallbackState`, `FormCallbackTheme`; `ResultStyle`, `ResultType`,
+  `ResultTheme` → `FormResultStyle`, `FormResultType`, `FormResultTheme`; `ModalSize`, `ModalTheme` → `ModalMainSize`,
+  `ModalMainTheme`; `drawCallback()` → `drawFormCallback()`, `drawResult()` → `drawFormResult()`, `drawModal()` →
+  `drawModalMain()`. Переход: замените `Components\Common\Form\Callback`, `Components\Common\Form\Result`,
+  `Components\Common\Modal` на `Components\Base\Form\FormCallback`, `Components\Base\Form\FormResult`,
+  `Components\Base\Modal\ModalMain` и перечисленные имена; css-классы не менялись.
+- **Несовместимое изменение:** `Common/Breadcrumbs` и `Common/Pagination` перенесены в `Base/Nav/NavBreadcrumbs` и
+  `Base/Nav/NavPagination`; `BreadcrumbsTheme` → `NavBreadcrumbsTheme`, `drawBreadcrumbs()` → `drawNavBreadcrumbs()`,
+  `PaginationTheme` → `NavPaginationTheme`, `PaginationType` → `NavPaginationType`, `drawPagination()` → `drawNavPagination()`.
+  Переход: замените `Components\Common\Breadcrumbs` на `Components\Base\Nav\NavBreadcrumbs`, `Components\Common\Pagination`
+  на `Components\Base\Nav\NavPagination` и перечисленные имена; css-классы не менялись.
+- **Несовместимое изменение:** имена enum и draw-методов компонентов `Layout/Components/Parts` и `UI` приведены к имени
+  директории компонента: enum — `<ИмяДиректории><Суффикс>`, метод — `draw<ИмяДиректории>[Вид]`
+  (группа в имя не добавляется: `UI/Other/Separator` остался `Separator`). Файлы enum переименованы вместе с классами.
+  Примеры: `ButtonSize` → `ButtonMainSize`, `drawButton()` → `drawButtonMain()`, `TextInputTheme` → `InputMainTheme`,
+  `drawInput()` → `drawInputMain()`, `CookieState` → `SystemCookieState`, `drawCookie()` → `drawSystemCookie()`,
+  `AvatarSize` → `PlaceholderAvatarSize`, `drawAvatar()` → `drawPlaceholderAvatar()`, `drawNoImage()` →
+  `drawPlaceholderAvatarNoImage()`, `ImgMissing` → `PlaceholderImgMissing`, `drawBadge()` в `UI/Other/BadgeStock` →
+  `drawBadgeStock()` (`UI/Badge` не менялся), `drawStack()` → `drawFeedbackToastStack()`, `drawControl()` →
+  `drawSwitchTreeControl()`, `drawSelect()`/`drawMenu()` → `drawDropdownMainSelect()`/`drawDropdownMainMenu()`.
+  Переход: в `use` и вызовах замените старые имена на новые по правилу выше (например, `use ...\ButtonMain\ButtonSize` →
+  `use ...\ButtonMain\ButtonMainSize`); значения case и css-классы не менялись.
+- **Несовместимое изменение:** компонент `UI/Other/Placeholder` (аватар и «нет картинки») перенесён в
+  `Parts/Placeholder/PlaceholderAvatar`, namespace `Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderAvatar`;
+  `PlaceholderTheme` переименован в `AvatarTheme`. Методы `drawAvatar()` и `drawNoImage()` и css-классы не менялись.
+  Переход: замените `Components\UI\Other\Placeholder` на `Components\Parts\Placeholder\PlaceholderAvatar`,
+  `PlaceholderTheme` на `AvatarTheme`.
+- Компонент `Layout/Components/Parts/Placeholder/PlaceholderImg` (`drawPlaceholderImg()`) переписан: через него выводятся
+  все картинки компонентов и страниц (Brand, Payment, Delivery, Banner, TabImage). Возвращает HTML (раньше ничего не
+  возвращал), проверяет файл (путь от корня сайта проверяется в `public/`, `http(s)://` и `data:` считаются
+  существующими), без файла выводит заглушку темы `images/placeholders/fallback-img.webp` или ничего
+  (`missing: ImgMissing::Hide`), `srcMobile` задаёт картинку для телефона (`size` - граница в px), по умолчанию
+  `loading="lazy"` и `decoding="async"`, есть `width`, `height`, `imgClass`, `placeholder`, `deferred`
+  (`sfPlaceholderImg.reveal()`). Классы `placeholder-img*` вместо `img`; корень `picture` с `display: contents`,
+  оформлять нужно `img` через `imgClass`. Новая функция `assetExists()` - есть ли файл статики темы.
+  **Несовместимое:** у компонентов с картинками (`BrandLogo*`, `BrandMade*`, `TabImage`, `Banner`) свой `src` и
+  `image`, которых нет в `public/`, заменяются заглушкой; у `Brand*` `img` теперь внутри `picture`.
+- Компоненты `Layout/Components/Parts/Payment` и `Parts/Delivery` (блоки Payment и Delivery в Figma): `PaymentLogo`,
+  `PaymentList`, `DeliveryLogo`, `DeliveryList` (`drawPaymentLogo()`, `drawPaymentList()`, `drawDeliveryLogo()`,
+  `drawDeliveryList()`). Знак выбирается перечислением (`PaymentSystem`: Google Pay, Maestro, Mastercard, Мир, PayPal,
+  QIWI, Visa, Яндекс Пэй; `DeliveryService`: 5Post, СДЭК, Ozon, Почта России, Яндекс Доставка) и вариантом
+  (`PaymentStyle`/`DeliveryStyle`: `Color`, `Monochrome`, `MonochromeDark`); список выводит все знаки или выбранные.
+  Знаки лежат в шаблоне: `public/assets/<тема>/images/payment` и `images/delivery`.
+- Исправлено: `UI/Button/ButtonMain` приведён к Figma (Buttons/main и alt): текст кнопок `ui/m` (l, m: 16 px) и `ui/s`
+  (s, xs: 14 px), вес 600, межстрочный 140%; обводка рисуется внутри (`box-shadow: inset`), ширина кнопки больше не
+  растёт на 4 px; у `Monochrome` в светлой теме рамка `gray/light`; у `load` фон как у hover; у disabled текст и иконка
+  `gray/medium` в обеих темах.
+- Исправлено: у `MarkerStyle::Alert` иконка `notify-alert` вместо `alert` (иконки `alert` в спрайте нет, маркер был пустым).
+- `LayoutFoundations::getIconGroups()` — иконки спрайта по группам страницы Icons в Figma (раздел и подгруппы,
+  `slim` отдельно); страница UI «Иконки» разбита на разделы и подгруппы.
+- Скругления: все скругления компонентов ядра (`Layout/Components`, тема админки) заданы переменными `--radius-*`
+  из Figma (Corner radius) вместо чисел в `border-r(12px)`: 4 → `ui-xsmall`, 8 → `ui-small`, 12 → `ui-medium`,
+  16 → `ui-large`, 24 → `ui-xlarge`, 32 → `blocks`. Токены считаются как остальные размеры: на сайте в vw
+  (FullHD `vw`, HD `vwh`, планшет `vwt`, телефон `vwm`) миксином `radius-mode()`, в админке тем же файлом в px.
+  Значения вне шкалы взяты из Figma: Accordion и Skeleton (`rect`) - `ui-large`, `Accordion__badge` и Skeleton `text` -
+  `--radius-pill`; у `WelcomeScreen` 32/24/24/12 → `blocks`/`ui-xlarge`/`ui-xlarge`/`ui-medium`. Чекбокс размера m (6 px),
+  меню админки (10 px) и логотип (2 px) остались числами; круги `50%` не менялись. Режимы `data-radius`
+  (`none`, `s`, `m`, `l`, `full`). Добавлена `--radius-pill` (полная таблетка, одна на все режимы). На странице UI
+  «Скругления» - таблица как в Figma: шесть групп × пять режимов (`LayoutFoundations::getRadiusScale()`).
+- **Несовместимое изменение:** компоненты `Layout/Components/UI` сгруппированы по блокам страницы UI в Figma:
+  `UI/<Блок>/<Блок><Набор>` (namespace `Simflex\Core\Layout\Components\UI\<Блок>\<Блок><Набор>`), блоки из одного
+  набора — без папки блока (`UI/Badge`, `UI/Tag`, `UI/Accordion`, `UI/Textarea`, `UI/Marker`), компоненты без Figma —
+  `UI/Other`. Старые пути удалены без алиасов. Переход: замените namespace в `use` и вызовах, а переопределённые
+  компоненты сайта переложите по новым путям. Карта (старый → новый, от `UI/`): Buttons/Button → Button/ButtonMain;
+  Buttons/ButtonFeedback → Button/ButtonFeedback; Buttons/ButtonIcon → Button/ButtonIconSmall; Buttons/ButtonMenu →
+  Button/ButtonMenu; Buttons/ButtonSocial → Button/ButtonSocial; Social → Button/ButtonSocialSmall; Checkbox →
+  Switch/SwitchCheckbox; ToggleSwitch → Switch/SwitchToggle; RadioOption → Switch/SwitchRadio; RadioColor →
+  Switch/SwitchRadioColor; Tree → Switch/SwitchTree; SortButton → Switch/SwitchSortButton; Selector →
+  Selector/SelectorMain; Tab, TabMarker, TabHeading, TabImage → Tab/TabMain, TabMarker, TabHeading, TabImage;
+  Link → Link/LinkMain; Contact → Link/LinkContact; TextInput → Input/InputMain; TagsInput, LoginInput, PhoneInput,
+  SearchInput, CodeInput → Input/InputTags, InputLogin, InputPhone, InputSearch, InputCode; Dropdown, DropdownTab →
+  Dropdown/DropdownMain, DropdownTab; LoaderIcon → Loader/LoaderMain; LoaderDots, LoaderInline, LoaderOverlay →
+  Loader/LoaderDots, LoaderInline, LoaderOverlay; Progress → Loader/LoaderProgress; Skeleton → Loader/LoaderSkeleton;
+  Tooltip → Tooltip/TooltipMain; Notice, Toast → Feedback/FeedbackNotice, FeedbackToast; Range → Range/RangeMain;
+  Stepper → Stepper/StepperMain; Calendar → Calendar/CalendarMain; Scrollbar → Scrollbar/ScrollbarMain; BadgeStock,
+  Logo, Separator, StepIndicator, Placeholder → Other/<то же имя>. `Accordion`, `Badge`, `Marker`, `Tag`, `Textarea` не
+  перемещены.
+- **Несовместимое изменение:** наборы Figma, которые были режимами других компонентов, стали отдельными компонентами:
+  `ButtonStyle::Success` и `Error` убраны — успех и ошибка кнопки (`Buttons/states`) задаются параметром
+  `state: ButtonState::Success|Error` у `Button\ButtonMain\Layout::drawButton()` (классы `.btn-state_*`), недоступная — `disabled: true`;
+  отдельного компонента `ButtonStates` нет; `Skeleton::drawCard()` → `Loader\LoaderSkeletonCard\Layout::drawSkeletonCard()`;
+  `Progress::drawProgressLabel()`, `drawRing()`, `drawSteps()` → `LoaderProgressLabel::drawProgressLabel()`,
+  `LoaderRing::drawRing()`, `LoaderSteps::drawSteps()` (`ProgressLabelStyle` — в `LoaderProgressLabel`);
+  `Tooltip::drawInfo()` и `drawRich()` → `Tooltip\TooltipInfo\Layout::drawInfo()` и `Tooltip\TooltipRich\Layout::drawRich()`;
+  `SortButton::drawSort()` и `SortDirection` → `Switch\SwitchSort\Layout::drawSort()` и `SwitchSort\SortDirection`.
+- Добавлены компоненты-части и надстройки наборов Figma (отдельный `demo.tpl`, разметка и стили общие с основным
+  компонентом блока): `SelectorItem`, `RangeDot`, `CalendarDay`, `CalendarItem`, `ScrollbarArrow`, `SwitchTreeItem`,
+  `TabDisabled`, `StepperQuantity`, `DropdownInput`, `InputPassword`, `InputEye`, `InputEmail`, `InputDate`,
+  `InputCalendar`, `InputFlag`, `InputCountry`, `InputCountryItem`.
+- Витрина UI: компоненты идут в порядке страницы UI в Figma, у группы (блока) своя страница `/ui?block=<Блок>`
+  со списком наборов, в таблице полноты — колонка «Блок»; `LayoutShowcase::GROUP_TITLES` задаёт названия групп.
+- **Несовместимое изменение:** компоненты `Layout/Components/UI/Core/*` перенесены на уровень выше —
+  `Layout/Components/UI/*` (namespace `Simflex\Core\Layout\Components\UI\<Компонент>` вместо
+  `...\UI\Core\<Компонент>`). Переход: в сайтах, шаблонах и расширениях замените `Components\UI\Core\` на
+  `Components\UI\` в `use` и вызовах, а переопределённые компоненты сайта `Layout/Components/UI/Core/<Компонент>`
+  переложите в `Layout/Components/UI/<Компонент>`.
+- **Несовместимое изменение:** папка `Layout/Components/UI/Other` убрана — `LoaderIcon` и `Placeholder` перенесены
+  в `Layout/Components/UI/` (namespace `Simflex\Core\Layout\Components\UI\LoaderIcon` и `...\UI\Placeholder`
+  вместо `...\UI\Other\LoaderIcon` и `...\UI\Other\Placeholder`). Переход: замените `Components\UI\Other\` на
+  `Components\UI\` в `use` и вызовах, а переопределённые компоненты сайта `Layout/Components/UI/Other/<Компонент>`
+  переложите в `Layout/Components/UI/<Компонент>`.
+- **Несовместимое изменение:** из `BadgeStyle` убраны товарные метки `Sale`, `New`, `NoStock`, `Hit`, `Info`,
+  `Preorder`, `Video`, `ThreeD` (их нет в дизайн-системе, страница UI) и их стили `badge-sale`, `badge-new`,
+  `badge-no-stock`, `badge-hit`, `badge-info`, `badge-preorder`, `badge-video`, `badge-3d`. Остались 13 стилей
+  Figma. Переход: для остатка на складе — `BadgeStock`; остальные метки сайт оформляет своим стилем.
+- UI по Figma (страница UI): `ButtonMenu` — расположение `direction` (`ButtonMenuDirection::Vertical`,
+  `Horizontal`: иконка, подпись и счётчик в строку); `Stepper` — стиль `StepperStyle::Among` (стрелки и счётчик
+  «текущее/всего»); `Tooltip` — расширенная подсказка `drawRich()` (заголовок, текст, действие, иконка). В демо
+  `Button` добавлены кнопки только с иконкой. `TextInput` — подпись внутри поля `TextInputLabelPos::Inside`
+  (поднимается при вводе и фокусе). Новые компоненты: `LoginInput` и `SearchInput` (поле с иконкой и очисткой),
+  `CodeInput` (поле одноразового кода на 4–6 цифр: переход между полями, вставка, состояния Error и Success,
+  событие `sf-code-complete`), `PhoneInput` (поле телефона с выбором страны и флагами). `Calendar` — выбор периода
+  `CalendarSelection::Range` (и `None`), 12-часовой формат `CalendarFormat::H12`; `Dropdown::drawSelect()` —
+  параметр `scroll`. Новые табы: `TabMarker` (слот, заголовок и описание), `TabImage` (картинка, размеры до XL),
+  `TabHeading` (заголовок раздела: underline и filled).
+  Простые компоненты: `ButtonSocial` (кнопка соцсети: 3 нейтральных стиля и 11 брендов, квадрат или строка),
+  `ButtonFeedback` («нравится»/«не нравится» со счётчиком), `RadioColor` (выбор цвета), `Skeleton` (заглушка
+  и карточка), `Progress` (полоса, полоса с процентами, кольцо, шаги), загрузчики `LoaderDots`, `LoaderInline`,
+  `LoaderOverlay`; `LoaderIcon::drawLoader()` — параметр `animation`.
+  Компоненты с поведением: `Selector` (сегментный выбор, три стиля и четыре размера), `Tree` (дерево с чекбоксами:
+  partial у родителя, раскрытие веток), `Range` (ползунок «от–до» и одиночный, синхрон с полями), `Scrollbar`
+  (своя полоса прокрутки, classic и overlay, стрелки).
+- Витрина UI-компонентов: `Layout\LayoutShowcase` находит компоненты раздела (`LayoutShowcase::SECTIONS`, сейчас `UI`)
+  с файлом витрины в папке компонента — `demo.tpl` (все варианты в теме `$theme`), в `Layout/Components` ядра
+  и сайта; рисует его в светлой и тёмной темах (`renderDemo()`). Компонент сайта
+  с тем же путём переопределяет компонент ядра: его `demo.tpl` заменяет ядровый, в разделе «Переопределение»
+  видно, что заменено (`getFiles()`); ошибка отрисовки выводится в панели. Демо добавлено всем компонентам `UI`; страница витрины
+  живёт в шаблоне сайта (`Extensions/Content/tpl/ui.tpl`).
+- Витрина UI: разделы «Начало» (введение, полнота по Figma) и «Основы» (цвета, типографика, тени, скругления, движение,
+  иконки) по образцу UI-кита; значения читает `Layout\LayoutFoundations` из SCSS ядра и спрайта иконок. На странице
+  компонента — «Описание из Figma» (Зачем / Как работать / Ограничения): данные в `Layout/figma-docs.php`,
+  доступ `LayoutShowcase::getFigmaDocs()` и `getAllFigmaDocs()`.
+- Выпадающий список `Dropdown` с поиском: у поля поиска `id` вида `<id списка>-search` вместо общего для всех
+  списков с одинаковыми параметрами (повторяющиеся `id` на странице).
 - Уведомления админки: расширение объявляет источник в `ExtensionConfig::$adminNoticeSources` (класс
   `Simflex\Core\Admin\NoticeSource`, метод `getNotices()` возвращает `Simflex\Core\Admin\Notice` с ключом, уровнем
   `NoticeLevel` info/warning/error, заголовком, текстом и необязательной кнопкой-ссылкой). Уведомления выводятся
@@ -336,8 +564,8 @@
   группы меню — карточки подпунктов, виджеты — карточки (обёртка `widgets` перенесена в шаблон); страница «нет доступа»
   в стиле входа. Удалены окна `help`, `context`, `account`, `sidebar`, `mobilebar`.
 
-- Компоненты Layout: `UI/Core/Calendar` (виды дни, месяцы, годы, время, клавиатура, `min`/`max`, событие
-  `calendar:select`), `UI/Core/TagsInput` (поле тегов с подсказками и поиском на сервере), `Common/Uploader`
+- Компоненты Layout: `UI/Calendar/CalendarMain` (виды дни, месяцы, годы, время, клавиатура, `min`/`max`, событие
+  `calendar:select`), `UI/Input/InputTags` (поле тегов с подсказками и поиском на сервере), `Common/Uploader`
   (загрузка одного файла: перетаскивание, прогресс, «Из библиотеки», удаление). `TextInputKind::Date`, `DateTime`,
   `Time` — поле с маской и календарём.
 - Поля админки на новых компонентах: `FieldDate`, `FieldDateTime`, `FieldTime` — маска и календарь (значение
@@ -660,7 +888,7 @@
   `--color-text-icon-*`, `--backdrop-fade-*`, оттенки и новые сервисы `--socials-*`, `--delivery-*`, тени
   `--shadow-gray-*` и `--shadow-primary-*`, скругления `--radius-ui-*` и `--radius-blocks` (режим на `:root` через
   `data-radius`), `--font-main`, `--font-mono`; sass-алиасы и миксины `ui-*`, `code`.
-- Сверка UI `Components/UI/Core` с Figma (старые css-классы сохранены): `Button` — `iconLeft`/`iconRight`, `load`
+- Сверка UI `Components/UI` с Figma (старые css-классы сохранены): `Button` — `iconLeft`/`iconRight`, `load`
   (спиннер вместо содержимого, ширина сохраняется, `aria-busy`), `disabled` (у ссылки `aria-disabled` без `href`),
   `type` не дублируется; `Tab` и `DropdownTab` — стили `filled`/`soft` (названия Figma для `primary`/`secondary`),
   `active` (`aria-current`, `aria-selected`), `disabled`, вкладка только с иконкой, `DropdownTab` — шаблон disclosure

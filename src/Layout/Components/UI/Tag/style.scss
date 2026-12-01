@@ -1,0 +1,268 @@
+/* Тег: Figma Tags/main (design-ui-tags.md). Стили accent, primary, gray, secondary (цвета как у кнопок), размеры
+ * xs, s, m, l; ведущая иконка (по умолчанию check) и крестик close. Текст во фрейме с отступом, который компенсирует
+ * разницу между отступом от текста и от иконки (tag__text margin-inline). */
+.tag {
+    /*----------CORE STYLE-----------*/
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    cursor: pointer;
+    border: transparent solid;
+    width: fit-content;
+    touch-action: manipulation;
+    @include transition((border-color, background-color, color, opacity));
+    @include border-w(2px);
+
+    // кольцо фокуса с клавиатуры, как у кнопок: 2 px, зазор 2 px
+    &:focus-visible {
+        outline: 2px solid var(--color-main-color1-main);
+        outline-offset: 2px;
+    }
+
+    /*----------ACTIVE STATE-----------*/
+    &.active {
+        .tag__icon {
+            display: flex;
+            // крестик активного фильтра появляется масштабом и прозрачностью, а не возникает разом
+            animation: tag-icon-in var(--motion-base) var(--ease-out);
+        }
+    }
+
+    &__text {
+        @include truncate();
+    }
+
+    &__icon-left {
+        flex-shrink: 0;
+        fill: currentColor;
+    }
+
+    // удаляемый тег: крестик — отдельная кнопка, виден всегда
+    &_removable {
+        cursor: default;
+
+        .tag__icon {
+            display: flex;
+        }
+    }
+
+    // тег-метка без действия (span без действия): не реагирует на курсор
+    &_static {
+        cursor: default;
+        pointer-events: none;
+    }
+
+    &__close {
+        display: inline-flex;
+        flex-shrink: 0;
+        padding: 0;
+        cursor: pointer;
+        border: 0;
+        background: none;
+        color: inherit;
+        border-radius: var(--radius-ui-xsmall);
+
+        &:focus-visible {
+            outline: 2px solid var(--color-main-color1-main);
+            outline-offset: 2px;
+        }
+    }
+
+    &__icon {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        fill: currentColor;
+        @include transition((fill, stroke));
+    }
+
+    /*----------SIZES-----------*/
+    // (высота, отступ, промежуток, отступ текста, иконка); xs и s — ui/small, m и l — ui/medium
+    $sizes: (
+        xs: (24px, 4px, 0px, 4px, 16px),
+        s: (32px, 6px, 0px, 6px, 16px),
+        m: (40px, 8px, 2px, 4px, 24px),
+        l: (48px, 12px, 4px, 4px, 24px),
+    );
+    @each $name, $size in $sizes {
+        &-size_#{$name} {
+            @include spacing(height, nth($size, 1));
+            @include spacing(padding-inline, nth($size, 2));
+            @include spacing(gap, nth($size, 3));
+
+            .tag__text {
+                @include spacing(margin-inline, nth($size, 4));
+            }
+
+            .tag__icon,
+            .tag__icon-left {
+                @include icon(nth($size, 5));
+            }
+        }
+    }
+
+    &-size_xs {
+        border-radius: var(--radius-ui-small);
+        @include ui-xs;
+    }
+
+    &-size_s {
+        border-radius: var(--radius-ui-small);
+        @include ui-s;
+    }
+
+    &-size_m,
+    &-size_l {
+        border-radius: var(--radius-ui-medium);
+        @include ui-m;
+    }
+
+    /*----------STYLES-----------*/
+    &-primary {
+        background: var(--color-main-color1-main);
+        color: var(--color-text-icon-gray-white);
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: var(--color-main-color1-light);
+            }
+        }
+
+        &:active {
+            background: var(--color-main-color1-dark);
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            background: var(--color-main-gray-medium);
+        }
+    }
+
+    &-secondary {
+        background: var(--color-main-gray-lighter);
+        color: var(--color-text-icon-gray-darker);
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: var(--color-main-color1-lighter);
+            }
+        }
+
+        &:active {
+            background: var(--color-main-color1-light);
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            background: var(--color-main-gray-medium);
+            color: var(--color-text-icon-gray-white);
+        }
+    }
+
+    &-accent {
+        background: var(--color-main-color2-dark);
+        color: var(--color-text-icon-gray-white);
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: var(--color-main-color2-main);
+            }
+        }
+
+        &:active {
+            background: var(--color-main-color2-darker);
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            background: var(--color-main-gray-medium);
+        }
+    }
+
+    &-gray {
+        background: var(--color-main-gray-black);
+        color: var(--color-text-icon-gray-white);
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: var(--color-main-gray-dark);
+            }
+        }
+
+        &:active {
+            background: var(--color-main-gray-darker);
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            background: var(--color-main-gray-medium);
+        }
+    }
+
+    /*----------THEME-----------*/
+    &-theme_dark {
+        &.tag-secondary {
+            background: var(--color-main-gray-dark);
+            color: var(--color-text-icon-gray-white);
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    background: var(--color-main-gray-medium);
+                }
+            }
+
+            &:active {
+                background: var(--color-main-gray-darker);
+                border-color: var(--color-main-gray-dark);
+            }
+
+            &:disabled {
+                cursor: not-allowed;
+                background: var(--color-main-gray-medium);
+                color: var(--color-text-icon-gray-dark);
+            }
+        }
+
+        &.tag-gray {
+            background: var(--color-main-gray-white);
+            color: var(--color-text-icon-gray-darker);
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    background: var(--color-main-gray-light);
+                }
+            }
+
+            &:active {
+                background: var(--color-main-gray-medium);
+            }
+
+            &:disabled {
+                cursor: not-allowed;
+                background: var(--color-main-gray-medium);
+                color: var(--color-text-icon-gray-dark);
+            }
+        }
+
+        &.tag-primary:disabled,
+        &.tag-accent:disabled {
+            background: var(--color-main-gray-dark);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &,
+        &__icon {
+            transition: none;
+        }
+    }
+}
+
+@keyframes tag-icon-in {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+}

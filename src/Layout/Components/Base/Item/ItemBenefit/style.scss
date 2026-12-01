@@ -1,0 +1,170 @@
+/*
+ * Преимущество benefit (Figma 9562:7052, 72 варианта). Слои Figma и классы: benefit — .benefit, head — .benefit__head
+ * (marker или number — .benefit__sign, line — .benefit__line), text — .benefit__body, title — .benefit__title,
+ * text — .benefit__text, link — .benefit__link, badge — .benefit__badge. Расстановка в сетке — css страницы.
+ * vertical: head (знак и линия через 12; у align=center линии с обеих сторон) над текстом через 20, справа отступ 20;
+ * horizontal: head столбцом (знак, под ним вертикальная линия до низа) слева от текста через 16.
+ * Линия 1 px text-icon/gray/medium. Размеры s/m/l: заголовок h6/h5/h4, текст t3/t2/t2, число h5/h4/h3
+ * (text-icon/color1/main, в тёмной теме color1/light). card: фон main/gray/lighter (тёмная — main/gray/darker),
+ * отступ 20, скругление ui/large.
+ */
+.benefit {
+    /*----------CORE STYLE-----------*/
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    box-sizing: border-box;
+    min-width: 0;
+    list-style: none;
+    @include spacing(gap, 20px);
+    @include spacing(padding-right, 20px);
+
+    &__head {
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        @include spacing(gap, 12px);
+    }
+
+    &__sign {
+        flex-shrink: 0;
+    }
+
+    &__line {
+        flex: 1 1 0;
+        min-width: 0;
+        height: 1px;
+        background: var(--color-text-icon-gray-medium);
+    }
+
+    &__number {
+        margin: 0;
+        color: var(--color-text-icon-color1-main);
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 0;
+        @include spacing(gap, 12px);
+    }
+
+    &__title {
+        margin: 0;
+        color: var(--color-text-icon-gray-darker);
+    }
+
+    &__text {
+        margin: 0;
+        color: var(--color-text-icon-gray-dark);
+    }
+
+    /*----------SIZES-----------*/
+    &-size_s {
+        .benefit__title {
+            @include h6;
+        }
+
+        .benefit__text {
+            @include t3;
+        }
+
+        .benefit__number {
+            @include h5;
+        }
+    }
+
+    &-size_m {
+        .benefit__title {
+            @include h5;
+        }
+
+        .benefit__text {
+            @include t2;
+        }
+
+        .benefit__number {
+            @include h4;
+        }
+    }
+
+    &-size_l {
+        .benefit__title {
+            @include h4;
+        }
+
+        .benefit__text {
+            @include t2;
+        }
+
+        .benefit__number {
+            @include h3;
+        }
+    }
+
+    /*----------LAYOUT-----------*/
+    /* Знак слева от текста, под знаком вертикальная линия до низа блока, зазор 16 */
+    &-layout_horizontal {
+        flex-direction: row;
+        @include spacing(gap, 16px);
+
+        .benefit__head {
+            flex-direction: column;
+            align-self: stretch;
+        }
+
+        .benefit__line {
+            width: 1px;
+            height: auto;
+        }
+
+        .benefit__body {
+            flex: 1 1 0;
+        }
+    }
+
+    /*----------ALIGN-----------*/
+    /* Центрирование (только vertical): знак между двумя линиями, текст по центру, отступа справа нет */
+    &-align_center {
+        text-align: center;
+        padding-right: 0;
+
+        .benefit__body {
+            align-items: center;
+        }
+    }
+
+    /*----------CARD-----------*/
+    &-card {
+        background: var(--color-main-gray-lighter);
+        border-radius: var(--radius-ui-large);
+        @include spacing(padding, 20px);
+    }
+
+    /*----------THEME-----------*/
+    &-theme_dark {
+        .benefit__title {
+            color: var(--color-text-icon-gray-white);
+        }
+
+        .benefit__text {
+            color: var(--color-text-icon-gray-lighter);
+        }
+
+        .benefit__number {
+            color: var(--color-text-icon-color1-light);
+        }
+
+        &.benefit-card {
+            background: var(--color-main-gray-darker);
+        }
+    }
+}
+
+/* Список: ul без маркеров, колонки задаёт страница */
+.benefit-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
