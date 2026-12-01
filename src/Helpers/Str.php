@@ -23,8 +23,13 @@ class Str
     public static function translite($str): string
     {
         $str = strtr(mb_strtolower((string)$str), static::CYRILLIC);
-        // прочие алфавиты и диакритика
-        $str = \Transliterator::create('Any-Latin; Latin-ASCII; Lower()')->transliterate($str);
+        // прочие алфавиты и диакритика — через ICU, только если они остались: создание транслитератора — около
+        // полумиллисекунды, поэтому он один на процесс (слаги сотни статей меню строились бы сотни миллисекунд)
+        if (preg_match('/[^\x00-\x7F]/', $str)) {
+            static $latin = null;
+            $latin ??= \Transliterator::create('Any-Latin; Latin-ASCII; Lower()');
+            $str = (string)$latin->transliterate($str);
+        }
         $str = preg_replace('/[^a-z0-9\\- ]/', '', $str);
         return trim(preg_replace('/[ -]+/', '-', $str), '-');
     }
