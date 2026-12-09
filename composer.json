@@ -33,7 +33,7 @@
     "psr/log": "*",
     "php-debugbar/php-debugbar": "^2.0",
     "filp/whoops": "^2.15",
-    "phpmailer/phpmailer": "^6.0",
+    "phpmailer/phpmailer": "^7.4",
     "curl/curl": "^2.0",
     "scssphp/scssphp": "^1.11",
     "tubalmartin/cssmin": "^4.1",
