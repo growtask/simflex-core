@@ -1,0 +1,120 @@
+/*
+ * Модуль подписки (Figma: Promo/Offers/subscribe): state default | error | sending | success, style desktop (420) | mobile (302),
+ * theme light | dark. Слои Figma: subscribe - .offer-subscribe (зазор 16), img-block - __img (420x160, радиус ui/medium),
+ * text - __text (зазор 8; заголовок heading/h4, описание text/t3), form - __form (зазор 12; поле e-mail, согласие, кнопка,
+ * примечание text/t5), success - __result (по центру; маркер xl, текст, карточка промокода).
+ */
+.offer-subscribe {
+    --offer-subscribe-title: var(--color-main-gray-darker);
+    --offer-subscribe-text: var(--color-main-gray-dark);
+    --offer-subscribe-note: var(--color-text-icon-gray-medium);
+    --offer-subscribe-error: var(--color-states-error-dark);
+
+    display: block;
+    box-sizing: border-box;
+    width: 420px;
+    max-width: 100%;
+    color: var(--offer-subscribe-text);
+
+    &-style_mobile {
+        width: 302px;
+
+        .offer-subscribe__img {
+            aspect-ratio: 302 / 120;
+        }
+    }
+
+    &-theme_dark {
+        --offer-subscribe-title: var(--color-text-icon-gray-white);
+        --offer-subscribe-text: var(--color-main-gray-light);
+        --offer-subscribe-error: var(--color-states-error-medium);
+    }
+
+    &__view,
+    &__result {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__result {
+        align-items: center;
+    }
+
+    &__img {
+        overflow: hidden;
+        aspect-ratio: 420 / 160;
+        width: 100%;
+        border-radius: var(--radius-ui-medium);
+    }
+
+    &__pic {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &__text {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+        word-break: break-word;
+
+        &_center {
+            text-align: center;
+        }
+    }
+
+    &__title,
+    &__desc,
+    &__note,
+    &__consent-error {
+        margin: 0;
+    }
+
+    &__title {
+        color: var(--offer-subscribe-title);
+        @include h4;
+        line-height: 1;
+    }
+
+    &__desc {
+        @include t3;
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 0;
+    }
+
+    .btn.offer-subscribe__submit {
+        justify-content: center;
+        width: 100%;
+    }
+
+    &__note {
+        color: var(--offer-subscribe-note);
+        @include t5;
+    }
+
+    &__consent-error {
+        color: var(--offer-subscribe-error);
+        @include t5;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__coupon {
+        width: 100%;
+    }
+}

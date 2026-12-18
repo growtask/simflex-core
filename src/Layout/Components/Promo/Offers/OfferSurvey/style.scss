@@ -1,0 +1,152 @@
+/*
+ * Модуль опроса (Figma: Promo/Offers/survey): state default | rated | sent | error, style desktop (420) | mobile (302),
+ * theme light | dark. Слои Figma: survey - .offer-survey (зазор 16), text - __text (зазор 8; heading/h4, text/t3),
+ * stars - __stars (зазор 4; rating 32x32, отступ 4, иконка 24), form - __form (зазор 12; комментарий, actions),
+ * actions - __actions (зазор 8; send, skip), sent - __done (по центру; маркер xl, текст).
+ */
+.offer-survey {
+    --offer-survey-title: var(--color-main-gray-darker);
+    --offer-survey-text: var(--color-main-gray-dark);
+    --offer-survey-star: var(--color-text-icon-gray-light);
+    --offer-survey-star-on: var(--color-uniq-gold);
+
+    display: block;
+    box-sizing: border-box;
+    width: 420px;
+    max-width: 100%;
+    color: var(--offer-survey-text);
+
+    &-style_mobile {
+        width: 302px;
+
+        .offer-survey__actions {
+            flex-direction: column;
+        }
+
+        .offer-survey__send,
+        .offer-survey__skip {
+            width: 100%;
+        }
+    }
+
+    &-theme_dark {
+        --offer-survey-title: var(--color-text-icon-gray-white);
+        --offer-survey-text: var(--color-main-gray-light);
+        --offer-survey-star: var(--color-text-icon-gray-white);
+    }
+
+    &__view,
+    &__done {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__done {
+        align-items: center;
+    }
+
+    &__text {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+        word-break: break-word;
+
+        &_center {
+            text-align: center;
+        }
+    }
+
+    &__title,
+    &__desc {
+        margin: 0;
+    }
+
+    &__title {
+        color: var(--offer-survey-title);
+        @include h4;
+        line-height: 1;
+    }
+
+    &__desc {
+        @include t3;
+    }
+
+    &__stars {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    &__star {
+        position: relative;
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        color: var(--offer-survey-star);
+        cursor: pointer;
+        background: none;
+        border: 0;
+        border-radius: var(--radius-ui-xsmall);
+
+        &-line,
+        &-fill {
+            @include icon(24px);
+            fill: currentColor;
+        }
+
+        &-fill {
+            position: absolute;
+            color: var(--offer-survey-star-on);
+            opacity: 0;
+        }
+
+        &_on &-fill {
+            opacity: 1;
+        }
+
+        &_on &-line {
+            opacity: 0;
+        }
+
+        &:focus-visible {
+            @include focus-ring;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover &-fill {
+                opacity: 1;
+            }
+
+            &:hover &-line {
+                opacity: 0;
+            }
+        }
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 0;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        gap: 8px;
+    }
+}
