@@ -1,0 +1,187 @@
+/*
+ * Карточка промокода (Figma: Promo/Offers/coupon): state default | copied | expired, theme light | dark. Слои Figma:
+ * coupon - .offer-coupon (364, штриховая рамка 2 px, радиус ui/large, отступы 16, зазор 12), top - __top (зазор 12),
+ * marker - __marker (40, радиус ui/medium, иконка 24), text - __text (зазор 8; предложение ui/m, условия text/t5),
+ * code - __code (радиус ui/medium, отступы 8 12, зазор 8; код heading/h6, подпись ui/s, иконка 24).
+ */
+.offer-coupon {
+    --offer-coupon-bg: var(--color-main-gray-lighter);
+    --offer-coupon-border: var(--color-main-color1-main);
+    --offer-coupon-title: var(--color-main-gray-darker);
+    --offer-coupon-terms: var(--color-main-gray-dark);
+    --offer-coupon-marker: var(--color-main-color1-main);
+    --offer-coupon-code-bg: var(--color-main-gray-white);
+    --offer-coupon-code-color: var(--color-main-gray-darker);
+    --offer-coupon-icon: var(--color-main-gray-light);
+    --offer-coupon-ok: var(--color-states-success-dark);
+
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    gap: 12px;
+    width: 364px;
+    max-width: 100%;
+    padding: 16px;
+    background: var(--offer-coupon-bg);
+    border: 2px dashed var(--offer-coupon-border);
+    border-radius: var(--radius-ui-large);
+
+    &__top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    &__marker {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        color: var(--color-text-icon-gray-white);
+        background: var(--offer-coupon-marker);
+        border-radius: var(--radius-ui-medium);
+    }
+
+    &__marker-icon {
+        @include icon(24px);
+        fill: currentColor;
+    }
+
+    &__text {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+        word-break: break-word;
+    }
+
+    &__title,
+    &__terms {
+        margin: 0;
+    }
+
+    &__title {
+        color: var(--offer-coupon-title);
+        @include ui-m;
+        line-height: 1.1;
+    }
+
+    &__terms {
+        color: var(--offer-coupon-terms);
+        @include t5;
+    }
+
+    &__code {
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
+        gap: 8px;
+        width: 100%;
+        min-height: 40px;
+        margin: 0;
+        padding: 8px 12px;
+        color: var(--offer-coupon-code-color);
+        text-align: left;
+        background: var(--offer-coupon-code-bg);
+        border: 0;
+        border-radius: var(--radius-ui-medium);
+        @include transition((background-color));
+    }
+
+    button.offer-coupon__code {
+        cursor: pointer;
+
+        &:focus-visible {
+            @include focus-ring;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover .offer-coupon__icon {
+                color: var(--color-main-color1-main);
+            }
+        }
+    }
+
+    &__value {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        @include h6;
+        line-height: 1;
+    }
+
+    &__status {
+        flex-shrink: 0;
+        color: var(--offer-coupon-ok);
+        white-space: nowrap;
+        @include ui-s;
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    &__icon {
+        @include icon(24px);
+        flex-shrink: 0;
+        color: var(--offer-coupon-icon);
+        fill: currentColor;
+        @include transition((color));
+
+        &_check {
+            display: none;
+        }
+    }
+
+    /*----------STATE-----------*/
+    &-state_copied {
+        .offer-coupon__icon_copy {
+            display: none;
+        }
+
+        .offer-coupon__icon_check {
+            display: block;
+        }
+    }
+
+    &-state_expired {
+        --offer-coupon-border: var(--color-main-gray-light);
+        --offer-coupon-marker: var(--color-main-gray-medium);
+        --offer-coupon-title: var(--color-main-gray-medium);
+        --offer-coupon-terms: var(--color-main-gray-medium);
+        --offer-coupon-code-color: var(--color-main-gray-medium);
+
+        .offer-coupon__code {
+            min-height: 36px;
+            padding-block: 4px;
+        }
+
+        .offer-coupon__value {
+            font-weight: 400;
+            text-decoration: line-through;
+            line-height: 1.4;
+        }
+    }
+
+    /*----------THEME-----------*/
+    &-theme_dark {
+        --offer-coupon-bg: var(--color-main-gray-dark);
+        --offer-coupon-title: var(--color-main-gray-white);
+        --offer-coupon-terms: var(--color-main-gray-light);
+        --offer-coupon-code-bg: var(--color-main-gray-darker);
+        --offer-coupon-code-color: var(--color-main-gray-white);
+        --offer-coupon-icon: var(--color-main-gray-lighter);
+        --offer-coupon-ok: var(--color-states-success-medium);
+
+        &.offer-coupon-state_expired {
+            --offer-coupon-border: var(--color-main-gray-medium);
+            --offer-coupon-marker: var(--color-main-gray-medium);
+            --offer-coupon-title: var(--color-main-gray-medium);
+            --offer-coupon-terms: var(--color-main-gray-medium);
+            --offer-coupon-code-color: var(--color-main-gray-medium);
+        }
+    }
+}

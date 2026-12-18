@@ -1,0 +1,100 @@
+/*
+ * Карточка запроса push (Figma: Promo/Offers/push): state default | allowed | blocked, theme light | dark. Слои Figma: push -
+ * .offer-push (364, радиус ui/xlarge, рамка 2 px, отступы 16, зазор 20, тень xl), top - __top (зазор 12), marker - __marker
+ * (40, радиус ui/medium, иконка 24), text - __text (зазор 8; заголовок heading/h6, описание text/t3), close - __close (24),
+ * actions - __actions (зазор 8).
+ */
+.offer-push {
+    --offer-push-bg: var(--color-main-gray-white);
+    --offer-push-border: var(--color-main-gray-lighter);
+    --offer-push-title: var(--color-main-gray-darker);
+    --offer-push-text: var(--color-main-gray-dark);
+    --offer-push-marker: var(--color-main-color1-main);
+
+    box-sizing: border-box;
+    width: 364px;
+    max-width: 100%;
+    padding: 16px;
+    background: var(--offer-push-bg);
+    border: 2px solid var(--offer-push-border);
+    border-radius: var(--radius-ui-xlarge);
+    box-shadow: var(--shadow-gray-xl);
+
+    &[hidden] {
+        display: none;
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    &__top {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    &__marker {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        color: var(--color-text-icon-gray-white);
+        background: var(--offer-push-marker);
+        border-radius: var(--radius-ui-medium);
+    }
+
+    &__icon {
+        @include icon(24px);
+        fill: currentColor;
+    }
+
+    &__text {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+        word-break: break-word;
+    }
+
+    &__title,
+    &__desc {
+        margin: 0;
+    }
+
+    &__title {
+        color: var(--offer-push-title);
+        @include h6;
+        line-height: 1;
+    }
+
+    &__desc {
+        color: var(--offer-push-text);
+        @include t3;
+    }
+
+    &__actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    &-state_allowed {
+        --offer-push-marker: var(--color-states-success-dark);
+    }
+
+    &-state_blocked {
+        --offer-push-marker: var(--color-states-error-dark);
+    }
+
+    &-theme_dark {
+        --offer-push-bg: var(--color-main-gray-darker);
+        --offer-push-border: var(--color-main-gray-dark);
+        --offer-push-title: var(--color-main-gray-white);
+        --offer-push-text: var(--color-main-gray-lighter);
+    }
+}

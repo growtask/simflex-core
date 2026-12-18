@@ -1,0 +1,104 @@
+/*
+ * Плавающие кнопки (Figma: Promo/Offers/float): theme light | dark; переключатели chat, call, top. Слои Figma: float -
+ * .offer-float (радиус ui/xlarge, рамка 2 px, отступы 8 с рамкой, зазор 12, тень xl), кнопки __button (56, радиус ui/medium,
+ * иконка 24): чат - цвет бренда, звонок и «наверх» - светло-серые. Закрепление - right/bottom 24 (16 на телефоне).
+ */
+.offer-float {
+    --offer-float-bg: var(--color-main-gray-white);
+    --offer-float-border: var(--color-main-gray-lighter);
+    --offer-float-button-bg: var(--color-main-gray-lighter);
+    --offer-float-button-color: var(--color-text-icon-gray-darker);
+
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    gap: 12px;
+    padding: 6px;
+    background: var(--offer-float-bg);
+    border: 2px solid var(--offer-float-border);
+    border-radius: var(--radius-ui-xlarge);
+    box-shadow: var(--shadow-gray-xl);
+
+    @include Mobile {
+        right: 16px;
+        bottom: 16px;
+    }
+
+    &_inline {
+        position: static;
+        display: inline-flex;
+    }
+
+    &__button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: 56px;
+        height: 56px;
+        padding: 0;
+        color: var(--offer-float-button-color);
+        background: var(--offer-float-button-bg);
+        border: 0;
+        border-radius: var(--radius-ui-medium);
+        cursor: pointer;
+        @include transition((background-color, color));
+
+        &[hidden] {
+            display: none;
+        }
+
+        &:focus-visible {
+            @include focus-ring;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                color: var(--color-text-icon-color1-main);
+            }
+        }
+
+        &:active {
+            color: var(--color-text-icon-color1-dark);
+        }
+
+        &_chat {
+            --offer-float-button-bg: var(--color-main-color1-main);
+            --offer-float-button-color: var(--color-text-icon-gray-white);
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    color: var(--color-text-icon-gray-white);
+                    background: var(--color-main-color1-dark);
+                }
+            }
+
+            &:active {
+                color: var(--color-text-icon-gray-white);
+                background: var(--color-main-color1-darker);
+            }
+        }
+    }
+
+    &__icon {
+        @include icon(24px);
+        fill: currentColor;
+    }
+
+    &-theme_dark {
+        --offer-float-bg: var(--color-main-gray-darker);
+        --offer-float-border: var(--color-main-gray-dark);
+        --offer-float-button-bg: var(--color-main-gray-dark);
+        --offer-float-button-color: var(--color-text-icon-gray-white);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .offer-float__button {
+        transition: none;
+    }
+}

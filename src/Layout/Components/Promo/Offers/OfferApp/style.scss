@@ -1,0 +1,178 @@
+/*
+ * Баннер приложения (Figma: Promo/Offers/app): style bar | card, theme light | dark. Bar - полоса 414 x 64 (отступы 8 16,
+ * зазор 12): значок 40, название ui/m и строка text/t5, «Установить» (Small), крестик 24. Card - карточка 364 (радиус
+ * ui/xlarge, рамка 2 px, отступы 16, зазор 16, тень xl): значок 56, название heading/h6, описание text/t3, QR 96 с подписью,
+ * кнопка Medium на всю ширину. Значок - градиент бренда с радиусом 18,75% стороны (как в макете).
+ */
+.offer-app {
+    --offer-app-bg: var(--color-main-gray-white);
+    --offer-app-border: var(--color-main-gray-lighter);
+    --offer-app-title: var(--color-main-gray-darker);
+    --offer-app-text: var(--color-main-gray-dark);
+
+    box-sizing: border-box;
+    max-width: 100%;
+    color: var(--offer-app-title);
+    background: var(--offer-app-bg);
+
+    &[hidden] {
+        display: none;
+    }
+
+    &__icon {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-text-icon-gray-white);
+        background: var(--color-main-gradient1-main);
+        border-radius: 18.75%;
+    }
+
+    &__icon-img {
+        display: block;
+        object-fit: contain;
+        fill: currentColor;
+    }
+
+    &__text {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-width: 0;
+        word-break: break-word;
+    }
+
+    &__title,
+    &__sub,
+    &__desc,
+    &__qr-text {
+        margin: 0;
+    }
+
+    &__title {
+        color: var(--offer-app-title);
+    }
+
+    &__sub,
+    &__desc,
+    &__qr-text {
+        color: var(--offer-app-text);
+    }
+
+    /*----------BAR-----------*/
+    &-style_bar {
+        --offer-app-bg: var(--color-main-gray-lighter);
+
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 414px;
+        height: 64px;
+        padding: 8px 16px;
+
+        .offer-app__icon {
+            width: 40px;
+            height: 40px;
+        }
+
+        .offer-app__icon-img {
+            width: 25px;
+            height: 25px;
+        }
+
+        .offer-app__text {
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .offer-app__title {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            @include ui-m;
+        }
+
+        .offer-app__sub {
+            @include t5;
+        }
+
+        .offer-app__install {
+            flex-shrink: 0;
+        }
+    }
+
+    /*----------CARD-----------*/
+    &-style_card {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 364px;
+        padding: 16px;
+        border: 2px solid var(--offer-app-border);
+        border-radius: var(--radius-ui-xlarge);
+        box-shadow: var(--shadow-gray-xl);
+
+        .offer-app__top {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .offer-app__icon {
+            width: 56px;
+            height: 56px;
+        }
+
+        .offer-app__icon-img {
+            width: 35px;
+            height: 35px;
+        }
+
+        .offer-app__text {
+            gap: 4px;
+        }
+
+        .offer-app__title {
+            @include h6;
+            line-height: 1;
+        }
+
+        .offer-app__desc,
+        .offer-app__qr-text {
+            @include t3;
+        }
+
+        .offer-app__qr {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .offer-app__qr-code {
+            display: flex;
+            flex-shrink: 0;
+            width: 96px;
+            height: 96px;
+            overflow: hidden;
+            border-radius: var(--radius-ui-medium);
+        }
+
+        .offer-app__qr-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .offer-app__install {
+            width: 100%;
+        }
+    }
+
+    /*----------THEME-----------*/
+    &-theme_dark {
+        --offer-app-bg: var(--color-main-gray-darker);
+        --offer-app-border: var(--color-main-gray-dark);
+        --offer-app-title: var(--color-main-gray-white);
+        --offer-app-text: var(--color-main-gray-lighter);
+    }
+}
