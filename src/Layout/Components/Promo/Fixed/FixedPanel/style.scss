@@ -1,0 +1,312 @@
+/*
+ * Закреплённая панель (Figma: Promo/Fixed/fixed): state closed | open | empty | loading | error, theme light | dark.
+ * Слои Figma: fixed - .fixed-panel; closed - __button (72, радиус ui/large 20, рамка 2 px, тень), trigger - __trigger (56,
+ * радиус ui/medium), counter - __counter; открытая - __panel (388, радиус ui/xlarge, отступы 12, зазор 12, рамка 2 px, тень xl),
+ * title - __head (заголовок heading/h5, «Прочитать все» ui/s, крестик 24), filters - __filters (зазор 8) и __chip, line - __line (2 px),
+ * content - __scroll (высота 320, маска затухания 48), cta - __ctas (зазор 8). Только десктоп: на tablet и mobile не выводится.
+ * Закрепление - right/bottom 24 (inline - в потоке страницы).
+ */
+.fixed-panel {
+    --fixed-panel-bg: var(--color-main-gray-white);
+    --fixed-panel-border: var(--color-main-gray-lighter);
+    --fixed-panel-title: var(--color-main-gray-darker);
+    --fixed-panel-text: var(--color-main-gray-dark);
+    --fixed-panel-chip-bg: var(--color-main-gray-lighter);
+    --fixed-panel-chip-color: var(--color-main-gray-darker);
+    --fixed-panel-mask: var(--color-main-gray-white);
+
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 90;
+
+    @include Tablet {
+        display: none;
+    }
+
+    &_inline {
+        position: static;
+
+        @include Tablet {
+            display: block;
+        }
+    }
+
+    /*----------CLOSED-----------*/
+    &__button {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: 72px;
+        height: 72px;
+        background: var(--fixed-panel-bg);
+        border: 2px solid var(--fixed-panel-border);
+        border-radius: 20px;
+        box-shadow: var(--shadow-gray-m);
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__trigger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 56px;
+        height: 56px;
+        padding: 0;
+        color: var(--color-text-icon-gray-white);
+        background: var(--color-main-color1-main);
+        border: 0;
+        border-radius: var(--radius-ui-medium);
+        cursor: pointer;
+        @include transition((background-color));
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: var(--color-main-color1-dark);
+            }
+        }
+
+        &:active {
+            background: var(--color-main-color1-darker);
+        }
+
+        &:focus-visible {
+            @include focus-ring;
+        }
+    }
+
+    &__trigger-icon {
+        @include icon(24px);
+        fill: currentColor;
+    }
+
+    &__counter {
+        position: absolute;
+
+        &[hidden] {
+            display: none;
+        }
+
+        top: 2px;
+        left: 42px;
+    }
+
+    /*----------PANEL-----------*/
+    &__panel {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        box-sizing: border-box;
+        width: 388px;
+        max-width: calc(100vw - 48px);
+        padding: 12px;
+        background: var(--fixed-panel-bg);
+        border: 2px solid var(--fixed-panel-border);
+        border-radius: var(--radius-ui-xlarge);
+        box-shadow: var(--shadow-gray-xl);
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 32px;
+    }
+
+    &__title {
+        flex: 1;
+        min-width: 0;
+        margin: 0;
+        color: var(--fixed-panel-title);
+        @include h5;
+    }
+
+    /* Высота 32: в макете у текста обрезаны поля сверху и снизу */
+    &__read {
+        box-sizing: border-box;
+        height: 32px;
+        padding: 0 10px;
+        color: var(--fixed-panel-title);
+        background: transparent;
+        border: 2px solid transparent;
+        border-radius: var(--radius-ui-small);
+        cursor: pointer;
+        @include ui-s;
+        @include transition((color, background-color));
+
+        &[hidden] {
+            display: none;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                color: var(--color-text-icon-color1-main);
+            }
+        }
+
+        &:active {
+            color: var(--color-text-icon-color1-dark);
+        }
+
+        &:focus-visible {
+            @include focus-ring;
+        }
+    }
+
+    &__filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    &__chip {
+        box-sizing: border-box;
+        height: 32px;
+        padding: 0 12px;
+        color: var(--fixed-panel-chip-color);
+        background: var(--fixed-panel-chip-bg);
+        border: 0;
+        border-radius: var(--radius-ui-small);
+        cursor: pointer;
+        @include ui-s;
+        @include transition((color, background-color));
+
+        &_active {
+            color: var(--color-text-icon-gray-white);
+            background: var(--color-main-color1-main);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:not(&_active):hover {
+                color: var(--color-text-icon-color1-main);
+            }
+        }
+
+        &:focus-visible {
+            @include focus-ring;
+        }
+    }
+
+    &__line {
+        flex-shrink: 0;
+        height: 2px;
+        background: var(--fixed-panel-border);
+    }
+
+    /* Лента: высота 320, снизу маска затухания 48 */
+    &__scroll {
+        position: relative;
+        height: 320px;
+        overflow: hidden;
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        height: 100%;
+        padding-bottom: 36px;
+        overflow-y: auto;
+        scrollbar-width: thin;
+
+        .fixed-event {
+            width: 100%;
+            flex-shrink: 0;
+        }
+    }
+
+    &__mask {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 48px;
+        pointer-events: none;
+        background: linear-gradient(to bottom, transparent, var(--fixed-panel-mask));
+    }
+
+    &__ctas {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    &__cta {
+        width: 100%;
+    }
+
+    /*----------EMPTY, ERROR-----------*/
+    &__state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        padding-block: 16px;
+        text-align: center;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__state[role="alert"] {
+        padding-block: 12px;
+    }
+
+    &__state-text {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    &__state-title,
+    &__state-desc {
+        margin: 0;
+    }
+
+    &__state-title {
+        color: var(--fixed-panel-title);
+        @include h5;
+    }
+
+    &__state-desc {
+        color: var(--fixed-panel-text);
+        @include t2;
+    }
+
+    &__retry {
+        align-self: stretch;
+    }
+
+    /*----------LOADING-----------*/
+    &__skeleton {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-block: 2px;
+
+        .skeleton {
+            max-width: 100%;
+        }
+    }
+
+    /*----------THEME-----------*/
+    &-theme_dark {
+        --fixed-panel-bg: var(--color-main-gray-darker);
+        --fixed-panel-border: var(--color-main-gray-dark);
+        --fixed-panel-title: var(--color-main-gray-white);
+        --fixed-panel-text: var(--color-main-gray-lighter);
+        --fixed-panel-chip-bg: var(--color-main-gray-dark);
+        --fixed-panel-chip-color: var(--color-main-gray-lighter);
+        --fixed-panel-mask: var(--color-main-gray-darker);
+    }
+}

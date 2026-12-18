@@ -1,0 +1,175 @@
+/*
+ * Карточка события (Figma: Promo/Fixed/event): kind news | sale | order | price | bonus, state static | hover | press,
+ * theme light | dark. Слои Figma: event - .fixed-event (ширина 364, радиус ui/large, отступы 12, зазор 12, рамка 2 px),
+ * img-block - __img (радиус ui/medium, 336 x 160), head - __head (зазор 8), marker - __marker (32, радиус ui/small, иконка 16),
+ * meta - __meta (название ui/s и время text/t5), unread - __unread (8), close - __close, title - __title (heading/h6),
+ * description - __text (text/t3), actions - __actions (зазор 8).
+ * Цвет маркера задаёт вид: news и bonus - бренд, sale - alert, price - success, order - без заливки.
+ * hover и press: рамка цвета бренда (в макете у них одинаковая рамка).
+ */
+.fixed-event {
+    --fixed-event-bg: var(--color-main-gray-lighter);
+    --fixed-event-title: var(--color-main-gray-darker);
+    --fixed-event-text: var(--color-main-gray-dark);
+    --fixed-event-time: var(--color-main-gray-medium);
+    --fixed-event-marker-bg: var(--color-main-color1-main);
+    --fixed-event-marker-color: var(--color-text-icon-gray-white);
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    box-sizing: border-box;
+    gap: 12px;
+    width: 364px;
+    max-width: 100%;
+    padding: 12px;
+    background: var(--fixed-event-bg);
+    border: 2px solid var(--fixed-event-bg);
+    border-radius: var(--radius-ui-large);
+    @include transition((border-color, background-color));
+
+    &[hidden] {
+        display: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            border-color: var(--color-main-color1-main);
+        }
+    }
+
+    &:focus-within,
+    &:active {
+        border-color: var(--color-main-color1-main);
+    }
+
+    &__img {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border-radius: var(--radius-ui-medium);
+        aspect-ratio: 336 / 160;
+    }
+
+    &__pic {
+        flex: 1;
+        width: 100%;
+        min-height: 0;
+        object-fit: cover;
+    }
+
+    &__head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    &__marker {
+        display: flex;
+        flex-shrink: 0;
+        padding: 8px;
+        color: var(--fixed-event-marker-color);
+        background: var(--fixed-event-marker-bg);
+        border-radius: var(--radius-ui-small);
+    }
+
+    &__icon {
+        @include icon(16px);
+        fill: currentColor;
+    }
+
+    &__meta {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+        white-space: nowrap;
+    }
+
+    &__label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: var(--fixed-event-title);
+        @include ui-s;
+        line-height: 1;
+    }
+
+    &__time {
+        color: var(--fixed-event-time);
+        @include t5;
+    }
+
+    &__unread {
+        flex-shrink: 0;
+        width: 8px;
+        height: 8px;
+        background: var(--color-main-color1-main);
+        border-radius: 50%;
+    }
+
+    &__title {
+        margin: 0;
+        color: var(--fixed-event-title);
+        @include h6;
+        line-height: 1;
+    }
+
+    &__link {
+        color: inherit;
+        text-decoration: none;
+
+        &:focus-visible {
+            @include focus-ring;
+            border-radius: var(--radius-ui-xsmall);
+        }
+    }
+
+    &__text {
+        margin: 0;
+        color: var(--fixed-event-text);
+        @include t3;
+    }
+
+    &__actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    /*----------KIND-----------*/
+    &-kind_sale {
+        --fixed-event-marker-bg: var(--color-states-alert-light);
+        --fixed-event-marker-color: var(--color-states-alert-dark);
+    }
+
+    &-kind_order {
+        --fixed-event-marker-bg: transparent;
+        --fixed-event-marker-color: var(--color-main-gray-dark);
+    }
+
+    &-kind_price {
+        --fixed-event-marker-bg: var(--color-states-success-light);
+        --fixed-event-marker-color: var(--color-states-success-dark);
+    }
+
+    /*----------THEME-----------*/
+    &-theme_dark {
+        --fixed-event-bg: var(--color-main-gray-dark);
+        --fixed-event-title: var(--color-main-gray-white);
+        --fixed-event-text: var(--color-main-gray-lighter);
+
+        &.fixed-event-kind_sale {
+            --fixed-event-marker-bg: var(--color-states-alert-dark);
+            --fixed-event-marker-color: var(--color-states-alert-light);
+        }
+
+        &.fixed-event-kind_order {
+            --fixed-event-marker-color: var(--color-main-gray-lighter);
+        }
+
+        &.fixed-event-kind_price {
+            --fixed-event-marker-bg: var(--color-states-success-dark);
+            --fixed-event-marker-color: var(--color-states-success-light);
+        }
+    }
+}
