@@ -1,0 +1,42 @@
+/*
+ * Содержимое окна баннера (Figma: Promo/Header/modal): theme light | dark. Модуль для Base/Modal/ModalMain, своей заливки,
+ * шапки и скругления нет. Слои Figma: modal - .header-modal (колонка, зазор 20), text - __text (зазор 12),
+ * title - __title (heading/h5), desc - __desc (text/t2, main/gray/dark), main - __button (primary, размер m).
+ */
+.header-modal {
+    --header-modal-title: var(--color-main-gray-darker);
+    --header-modal-text: var(--color-main-gray-dark);
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    @include spacing(gap, 20px);
+
+    &__text {
+        display: flex;
+        flex-direction: column;
+        align-self: stretch;
+        @include spacing(gap, 12px);
+    }
+
+    &__title,
+    &__desc {
+        margin: 0;
+    }
+
+    &__title {
+        color: var(--header-modal-title);
+        @include h5;
+    }
+
+    &__desc {
+        color: var(--header-modal-text);
+        @include t2;
+    }
+
+    /*----------THEME-----------*/
+    &-theme_dark {
+        --header-modal-title: var(--color-main-gray-white);
+        --header-modal-text: var(--color-main-gray-lighter);
+    }
+}

@@ -1,0 +1,111 @@
+/*
+ * Баннер с обратным отсчётом (Figma: Promo/Header/timer): style fullhd | hd | tablet | mobile, theme light | dark.
+ * Собран из static: те же отступы 250 / 45 / 16, градиент и высота 56. Слои Figma: title - __text (heading/h5),
+ * timer - __units, unit - __unit (белая ячейка, радиус ui/small, отступы 8 и 4, зазор 2; число ui/m, подпись ui/xs),
+ * buttons - __buttons (main - __button, alt - __close). Зазор между ячейками 6.
+ * На mobile две строки: сверху заголовок и крестик, снизу отсчёт и кнопка (отступы слева 16, справа 8, зазор строк 8).
+ */
+.header-timer {
+    background: var(--color-main-gradient1-main);
+    color: var(--color-main-gray-white);
+
+    &[hidden] {
+        display: none;
+    }
+
+    &__container {
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
+        @include spacing(min-height, 56px);
+        @include spacing(gap, 20px, 20px, 12px, 12px);
+        @include spacing(padding-block, 8px);
+        @include spacing(padding-left, 250px, 45px, 16px, 16px);
+        @include spacing(padding-right, 250px, 45px, 8px, 8px);
+
+        @include Mobile {
+            display: grid;
+            position: relative;
+            grid-template-areas: 'text text' 'units button';
+            grid-template-columns: 1fr auto;
+            @include spacing(row-gap, 8px, 8px, 8px, 8px);
+            @include spacing(column-gap, 12px, 12px, 12px, 12px);
+        }
+    }
+
+    &__text {
+        flex: 1;
+        min-width: 0;
+        margin: 0;
+        text-align: left;
+        color: var(--color-main-gray-white);
+        @include spacing(padding-block, 10px);
+        @include h5;
+
+        @include Mobile {
+            grid-area: text;
+            /* справа место под крестик (он стоит в углу: колонки сетки делят с кнопкой второй строки) */
+            @include spacing(padding-right, 52px, 52px, 52px, 52px);
+        }
+    }
+
+    &__units {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        @include spacing(gap, 6px);
+
+        @include Mobile {
+            grid-area: units;
+            flex-shrink: 1;
+            overflow: hidden;
+        }
+    }
+
+    &__unit {
+        display: flex;
+        align-items: flex-end;
+        background: var(--color-main-gray-white);
+        border-radius: var(--radius-ui-small);
+        @include spacing(gap, 2px);
+        @include spacing(padding-block, 4px);
+        @include spacing(padding-inline, 8px);
+    }
+
+    &__value {
+        color: var(--color-main-gray-darker);
+        font-variant-numeric: tabular-nums;
+        @include ui-m;
+    }
+
+    &__caption {
+        color: var(--color-main-gray-dark);
+        @include ui-xs;
+    }
+
+    &__buttons {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        @include spacing(gap, 8px);
+
+        @include Mobile {
+            display: contents;
+        }
+    }
+
+
+    &__button {
+        @include Mobile {
+            grid-area: button;
+        }
+    }
+
+    &__close {
+        @include Mobile {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+        }
+    }
+}

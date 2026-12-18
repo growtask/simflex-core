@@ -23,7 +23,7 @@ class Layout extends LayoutBase
 {
     /**
      * @param string $className Дополнительные CSS-классы
-     * @param string $banner Готовый HTML строки над шапкой (Common/HeaderBanner), пусто - строки нет
+     * @param string $banner Готовый HTML строки над шапкой (Promo/Header/HeaderStatic), пусто - строки нет
      * @param string $geo Слот под выбор города (пакет GeoIP): выводится в bottom слева от пунктов меню
      * @param array<int,array<string,mixed>> $items Пункты меню
      * @param string $logoName Название сайта: слово рядом со знаком и доступное имя логотипа

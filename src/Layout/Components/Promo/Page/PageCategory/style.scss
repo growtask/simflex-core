@@ -1,0 +1,22 @@
+/*
+ * Баннер категории (Figma: Promo/Page/category) - вариант PageMain (.page-main.page-category): баннер ниже
+ * (высота 296 / 280 / 240 / 240), заголовок heading/h2 (42, на tablet и mobile 28), описание text/t2, ширина текста
+ * 700 / 700 / 480 / 302, без кнопки по центру. Остальные слои как у PageMain.
+ */
+.page-main.page-category {
+    .page-main__viewport {
+        @include spacing(height, 296px, 280px, 240px, 240px);
+    }
+
+    .page-main__content {
+        gap: 0;
+    }
+
+    .page-main__title {
+        @include h2;
+    }
+
+    .page-main__text {
+        @include t2;
+    }
+}

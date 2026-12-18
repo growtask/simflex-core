@@ -20,7 +20,9 @@
 
     function init(banner) {
         var key = banner.getAttribute('data-header-banner');
-        if (read() === key) {
+        // data-remember="0": закрытие не запоминается (витрина)
+        var remember = banner.getAttribute('data-remember') !== '0';
+        if (remember && read() === key) {
             banner.hidden = true;
             return;
         }
@@ -30,7 +32,9 @@
         }
         close.addEventListener('click', function () {
             banner.hidden = true;
-            write(key);
+            if (remember) {
+                write(key);
+            }
             document.dispatchEvent(new CustomEvent('header-banner:close'));
         });
     }

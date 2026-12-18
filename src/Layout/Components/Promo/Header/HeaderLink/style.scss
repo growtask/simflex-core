@@ -1,0 +1,58 @@
+/*
+ * Текстовая ссылка в баннере шапки (Figma: Promo/Header/link): state static | hover | press, theme light | dark.
+ * Текст ui bold 16 (text/t2 bold), отступы сверху и снизу 8, внизу линия 2 px.
+ * static: белый текст без линии; hover: линия белая (в тёмной теме main/gray/darker); press: текст и линия main/gray/light
+ * (в тёмной теме линия main/gray/dark). Фокус с клавиатуры: белое кольцо (ссылка стоит на градиенте, кольцо цвета
+ * бренда на нём не видно).
+ */
+.header-link {
+    --header-link-color: var(--color-main-gray-white);
+    --header-link-line: transparent;
+    --header-link-line-hover: var(--color-main-gray-white);
+    --header-link-line-press: var(--color-main-gray-light);
+
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    color: var(--header-link-color);
+    text-decoration: none;
+    border-bottom: 2px solid var(--header-link-line);
+    cursor: pointer;
+    @include spacing(padding-top, 8px);
+    /* высота 40: линия 2 px входит в нижний отступ 8 (Figma: link) */
+    @include spacing(padding-bottom, 6px);
+    @include transition((color, border-color), var(--motion-fast));
+
+    &__text {
+        @include t2-b;
+        line-height: 1.5;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-main-gray-white);
+        outline-offset: 2px;
+        border-radius: var(--radius-ui-xsmall);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            --header-link-line: var(--header-link-line-hover);
+        }
+    }
+
+    &_hover {
+        --header-link-line: var(--header-link-line-hover);
+    }
+
+    &:active,
+    &_press {
+        --header-link-color: var(--color-main-gray-light);
+        --header-link-line: var(--header-link-line-press);
+    }
+
+    /*----------THEME-----------*/
+    &-theme_dark {
+        --header-link-line-hover: var(--color-main-gray-darker);
+        --header-link-line-press: var(--color-main-gray-dark);
+    }
+}

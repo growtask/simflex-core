@@ -1,10 +1,10 @@
 /**
- * Слайдер баннера (.banner[data-banner]): стрелки, свайп, клавиши, автопрокрутка. Без библиотек.
+ * Слайдер баннера (.page-main[data-page-main]): стрелки, свайп, клавиши, автопрокрутка. Без библиотек.
  * Атрибуты корня: data-autoplay (1|0), data-interval (мс).
  * Доступность: неактивные слайды aria-hidden + inert, крайние стрелки disabled + aria-disabled,
  * автопрокрутка стоит при наведении, фокусе внутри баннера, скрытой вкладке и prefers-reduced-motion.
  */
-class BannerSlider {
+class PageMainSlider {
     /** Порог свайпа, px */
     static SWIPE_THRESHOLD = 50;
 
@@ -13,12 +13,12 @@ class BannerSlider {
      */
     constructor(root) {
         this.root = root;
-        this.track = root.querySelector('[data-banner-track]');
-        this.slides = Array.from(root.querySelectorAll('.banner__slide'));
-        this.prev = root.querySelector('[data-banner-prev]');
-        this.next = root.querySelector('[data-banner-next]');
-        this.steps = root.querySelector('[data-banner-steps]');
-        this.viewport = root.querySelector('.banner__viewport');
+        this.track = root.querySelector('[data-page-main-track]');
+        this.slides = Array.from(root.querySelectorAll('.page-main__slide'));
+        this.prev = root.querySelector('[data-page-main-prev]');
+        this.next = root.querySelector('[data-page-main-next]');
+        this.steps = root.querySelector('[data-page-main-steps]');
+        this.viewport = root.querySelector('.page-main__viewport');
         this.index = 0;
         this.timer = null;
         this.paused = false;
@@ -56,6 +56,14 @@ class BannerSlider {
             } else if (e.key === 'End') {
                 e.preventDefault();
                 this.go(this.slides.length - 1, true);
+            }
+        });
+
+        // Нажатие на полосу индикатора листает к её слайду
+        this.steps?.addEventListener('click', (e) => {
+            const item = e.target.closest('.step-indicator__item');
+            if (item) {
+                this.go(Array.from(this.steps.querySelectorAll('.step-indicator__item')).indexOf(item), true);
             }
         });
 
@@ -101,7 +109,7 @@ class BannerSlider {
             active = false;
             const dx = e.clientX - startX;
             const dy = e.clientY - startY;
-            if (Math.abs(dx) >= BannerSlider.SWIPE_THRESHOLD && Math.abs(dx) > Math.abs(dy)) {
+            if (Math.abs(dx) >= PageMainSlider.SWIPE_THRESHOLD && Math.abs(dx) > Math.abs(dy)) {
                 this.go(this.index + (dx < 0 ? 1 : -1), true);
             }
         };
@@ -201,16 +209,16 @@ class BannerSlider {
     }
 }
 
-function initBannerSliders() {
-    document.querySelectorAll('.banner[data-banner]').forEach((root) => {
-        if (!root.__bannerSlider) {
-            root.__bannerSlider = new BannerSlider(root);
+function initPageMainSliders() {
+    document.querySelectorAll('.page-main[data-page-main]').forEach((root) => {
+        if (!root.__pageMainSlider) {
+            root.__pageMainSlider = new PageMainSlider(root);
         }
     });
 }
 
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initBannerSliders);
+    document.addEventListener('DOMContentLoaded', initPageMainSliders);
 } else {
-    initBannerSliders();
+    initPageMainSliders();
 }

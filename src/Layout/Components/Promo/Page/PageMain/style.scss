@@ -1,10 +1,12 @@
 /*
- * Баннер-слайдер (Figma: Promo/Page/main). Соответствие слоёв Figma и классов:
- * main - .banner, img - .banner__img, content - .banner__content, title_h1 - .banner__title,
- * desc - .banner__text, buttons-slide - .banner__arrows, steps - .banner__steps.
+ * Баннер главной страницы (Figma: Promo/Page/main): style fullhd | hd | tablet | mobile, theme light | dark.
+ * Слои Figma: main - .page-main, banner-block - __viewport (радиус blocks 32, высота 480 / 432 / 280 / 280), img - __img,
+ * content - __content (ширина 700 / 700 / 480 / 302; title_h1 + desc зазор 12, кнопка через 40), main слева - __left
+ * (низ и лево 24), buttons-slide - __arrows (низ и право 24, на tablet и mobile 20; кнопки 48, зазор 12), steps - __steps
+ * (ширина 320, зазор от баннера 20 / 20 / 12 / 12). Кнопки по центру и слева на tablet и mobile скрыты (в макете их нет).
  * Расстановка баннера на странице (поля, отступы fs) - css сайта.
  */
-.banner {
+.page-main {
     /*----------CORE STYLE-----------*/
     display: flex;
     flex-direction: column;
@@ -14,10 +16,12 @@
 
     &__viewport {
         position: relative;
+        box-sizing: border-box;
         width: 100%;
         overflow: hidden;
         background: var(--color-main-gray-lighter);
         border-radius: var(--radius-blocks);
+        @include spacing(height, 480px, 432px, 280px, 280px);
         /* Горизонтальный свайп обрабатывает скрипт, вертикальная прокрутка страницы остаётся */
         touch-action: pan-y;
     }
@@ -25,6 +29,7 @@
     &__track {
         display: flex;
         align-items: stretch;
+        height: 100%;
         @include transition((transform), var(--motion-slow), var(--ease-in-out));
     }
 
@@ -36,8 +41,6 @@
         align-items: center;
         justify-content: center;
         box-sizing: border-box;
-        @include spacing(min-height, 480px, 432px, 272px, 272px);
-        @include spacing(padding, 40px, 40px, 24px, 24px);
     }
 
     &__img {
@@ -58,6 +61,13 @@
         text-align: center;
         max-width: 100%;
         @include spacing(width, 700px, 700px, 480px, 302px);
+        @include spacing(gap, 40px);
+    }
+
+    &__heading {
+        display: flex;
+        flex-direction: column;
+        align-self: stretch;
         @include spacing(gap, 12px);
     }
 
@@ -78,17 +88,27 @@
         }
     }
 
-    &__button {
-        @include spacing(margin-top, 28px, 28px, 20px, 12px);
+    /* Кнопка по центру и кнопка слева: на tablet и mobile их нет */
+    &__left.btn {
+        position: absolute;
+        @include spacing(left, 24px);
+        @include spacing(bottom, 24px);
+    }
+
+    &__button.btn,
+    &__left.btn {
+        @include Tablet {
+            display: none;
+        }
     }
 
     /*----------ARROWS-----------*/
     &__arrows {
         position: absolute;
         display: flex;
-        @include spacing(gap, 12px, 12px, 12px, 12px);
-        @include spacing(right, 24px, 24px, 16px, 16px);
-        @include spacing(bottom, 24px, 24px, 16px, 16px);
+        @include spacing(gap, 12px);
+        @include spacing(right, 24px, 24px, 20px, 20px);
+        @include spacing(bottom, 24px, 24px, 20px, 20px);
 
         /* Кнопка 48 x 48 (Figma: buttons-slide): обводка кнопки не прибавляется к ширине */
         .btn {
@@ -96,24 +116,33 @@
             padding-inline: 0;
             @include spacing(width, 48px);
         }
+    }
 
-        /* На tablet и mobile стрелок нет (в макете buttons-slide скрыт), только шаги и свайп */
-        @include Tablet {
-            display: none;
+    /*----------STEPS-----------*/
+    /* Ширина 320, активная полоса 48, остальные делят остаток поровну (Figma: slider/step) */
+    &__steps {
+        width: 320px;
+        max-width: 100%;
+
+        .step-indicator__item:not(.step-indicator__item_active) {
+            flex: 1 1 0;
+            width: auto;
+            min-width: 0;
+        }
+
+        @include Mobile {
+            width: 100%;
         }
     }
 
     /*----------THEME-----------*/
     &-theme_dark {
-        .banner__viewport {
-            background: var(--color-main-gray-darker);
-        }
-
-        .banner__title {
+        /* Картинка в макете одинакова в обеих темах, меняются текст, стрелки и шаги */
+        .page-main__title {
             color: var(--color-main-gray-white);
         }
 
-        .banner__text {
+        .page-main__text {
             color: var(--color-main-gray-lighter);
         }
     }

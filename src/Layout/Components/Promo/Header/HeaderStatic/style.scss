@@ -1,0 +1,49 @@
+/*
+ * Баннер над шапкой без движения (Figma: Promo/Header/static): style fullhd | hd | tablet | mobile, theme light | dark.
+ * Слои Figma: static - .header-static, title - __text (heading/h5), buttons - __buttons, main - __button, alt - __close.
+ * Отступы по бокам 250 / 45, на tablet и mobile слева 16 и справа 8 (у крестика свой отступ 8); кнопки на tablet и mobile нет.
+ * Градиент main/gradient1/main одинаков в обеих темах.
+ */
+.header-static {
+    background: var(--color-main-gradient1-main);
+    color: var(--color-main-gray-white);
+
+    &[hidden] {
+        display: none;
+    }
+
+    &__container {
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
+        @include spacing(min-height, 56px);
+        @include spacing(gap, 20px, 20px, 12px, 12px);
+        @include spacing(padding-block, 8px);
+        @include spacing(padding-left, 250px, 45px, 16px, 16px);
+        @include spacing(padding-right, 250px, 45px, 8px, 8px);
+    }
+
+    &__text {
+        flex: 1;
+        min-width: 0;
+        margin: 0;
+        text-align: left;
+        color: var(--color-main-gray-white);
+        @include spacing(padding-block, 10px);
+        @include h5;
+    }
+
+    &__buttons {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        @include spacing(gap, 8px);
+    }
+
+    /* На tablet и mobile в макете только текст и крестик */
+    @include Tablet {
+        &__button {
+            display: none;
+        }
+    }
+}

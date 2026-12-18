@@ -1,15 +1,19 @@
 <?php
 
-namespace Simflex\Core\Layout\Components\Common\HeaderBanner;
+namespace Simflex\Core\Layout\Components\Promo\Header\HeaderStatic;
 
 use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
 use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
 use Simflex\Core\Layout\LayoutBase;
 
 /**
- * Строка над шапкой (Figma: Promo/Header/static): текст, кнопка и закрытие. Закрытие запоминается в браузере
+ * Баннер над шапкой без движения (Figma: Promo/Header/static): текст, кнопка и закрытие. Закрытие запоминается в браузере
  * (localStorage, ключ simflex:header-banner): пока текст, текст кнопки и ссылка не изменились, строка не показывается.
- * Без текста компонент ничего не выводит.
+ * Без текста компонент ничего не выводит. На tablet и mobile кнопки нет (как в макете).
+ *
+ * Классы-связи с Figma: .header-static (static), __text (title), __buttons (buttons), __button (main), __close (alt).
+ * Закрытие обрабатывает script.js по атрибутам data-header-banner и data-header-banner-close; их же используют
+ * HeaderTimer и другие баннеры шапки.
  */
 class Layout extends LayoutBase
 {
@@ -20,16 +24,19 @@ class Layout extends LayoutBase
      * @param string $buttonLink Адрес кнопки
      * @param string $label Доступное имя региона
      * @param string $closeLabel Доступное имя кнопки закрытия
+     * @param bool $remember Запоминать закрытие в браузере; false - строка закрывается до перезагрузки (витрина)
      * @param array<string,mixed> $attributes Дополнительные HTML-атрибуты региона
      */
-    public static function drawHeaderBanner(
-        string $className = '',
-        string $text = '',
-        string $buttonText = '',
-        string $buttonLink = '',
-        string $label = 'Спецпредложение',
-        string $closeLabel = 'Закрыть',
-        array  $attributes = []
+    public static function drawHeaderStatic(
+        string            $className = '',
+        string            $text = '',
+        string            $buttonText = '',
+        string            $buttonLink = '',
+        string            $label = 'Спецпредложение',
+        string            $closeLabel = 'Закрыть',
+        HeaderStaticTheme $theme = HeaderStaticTheme::Light,
+        bool              $remember = true,
+        array             $attributes = []
     ): string {
         if (trim($text) === '') {
             return '';
@@ -38,6 +45,7 @@ class Layout extends LayoutBase
         return static::draw(
             compact(
                 'className',
+                'remember',
                 'text',
                 'buttonText',
                 'buttonLink',
@@ -46,6 +54,7 @@ class Layout extends LayoutBase
                 'attributes'
             ) + [
                 'key' => static::getKey($text, $buttonText, $buttonLink),
+                'theme' => $theme->value,
                 'buttonStyle' => ButtonMainStyle::Gray,
                 'closeTheme' => ButtonMainTheme::Dark,
             ]

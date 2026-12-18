@@ -1,21 +1,23 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderImg\Layout as PlaceholderImg;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
 use Simflex\Core\Layout\Components\Base\Slider\SliderStep\Layout as StepIndicator;
 use Simflex\Core\Layout\Components\Base\Slider\SliderStep\SliderStepSize;
 use Simflex\Core\Layout\Components\Base\Slider\SliderStep\SliderStepTheme;
+use Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderImg\Layout as PlaceholderImg;
+use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
+use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
+use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
+use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
 
 $slides = $data['slides'];
 $total = count($slides);
 $multiple = $total > 1;
 $h = 'h' . (int)$data['headingLevel'];
 $esc = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+$buttonTheme = $data['theme'] === 'dark' ? ButtonMainTheme::Dark : ButtonMainTheme::Light;
 
-$classes = ['banner', "banner-theme_{$data['theme']}", $multiple ? 'banner_multiple' : '', $data['className'] ?? ''];
+$classes = ['page-main', "page-main-theme_{$data['theme']}", $multiple ? 'page-main_multiple' : '', $data['className'] ?? ''];
 $attrs = ($data['attributes'] ?? []) + [
     'role' => 'region',
     'aria-roledescription' => 'carousel',
@@ -23,16 +25,27 @@ $attrs = ($data['attributes'] ?? []) + [
 ];
 if ($multiple) {
     $attrs += [
-        'data-banner' => '',
+        'data-page-main' => '',
         'data-autoplay' => $data['autoplay'] ? '1' : '0',
         'data-interval' => (string)(int)$data['interval'],
     ];
 }
+$button = static fn(string $class, array $slide, string $textKey, string $linkKey): string => (($slide[$textKey] ?? '') !== '' && ($slide[$linkKey] ?? '') !== '')
+    ? Button::drawButtonMain(
+        className: $class,
+        text: htmlspecialchars((string)$slide[$textKey]),
+        link: (string)$slide[$linkKey],
+        style: ButtonMainStyle::Primary,
+        size: ButtonMainSize::Medium,
+        theme: ButtonMainTheme::Light,
+        iconRight: 'arrow-up-right'
+    )
+    : '';
 ?>
 
 <section class="<?= $esc(implode(' ', array_filter($classes))) ?>" <?= buildAttrs($attrs) ?>>
-    <div class="banner__viewport">
-        <div class="banner__track" <?= $multiple ? 'data-banner-track' : '' ?>>
+    <div class="page-main__viewport">
+        <div class="page-main__track" <?= $multiple ? 'data-page-main-track' : '' ?>>
             <?php foreach ($slides as $i => $slide): ?>
                 <?php
                 $slideAttrs = [
@@ -48,67 +61,65 @@ if ($multiple) {
                     $slideAttrs['inert'] = '';
                 }
                 ?>
-                <div class="banner__slide" <?= buildAttrs($slideAttrs) ?>>
+                <div class="page-main__slide" <?= buildAttrs($slideAttrs) ?>>
                     <?php if (($slide['image'] ?? '') !== ''): ?>
                         <?= PlaceholderImg::drawPlaceholderImg(
                             src: $slide['image'],
                             alt: $slide['alt'] ?? '',
-                            imgClass: 'banner__img',
+                            imgClass: 'page-main__img',
                             attributes: ['loading' => $i === 0 ? 'eager' : 'lazy', 'draggable' => 'false']
                         ) ?>
                     <?php endif; ?>
-                    <div class="banner__content">
-                        <?php if (($slide['title'] ?? '') !== ''): ?>
-                            <<?= $h ?> class="banner__title"><?= $esc($slide['title']) ?></<?= $h ?>>
+                    <div class="page-main__content">
+                        <?php if (($slide['title'] ?? '') !== '' || ($slide['text'] ?? '') !== ''): ?>
+                            <div class="page-main__heading">
+                                <?php if (($slide['title'] ?? '') !== ''): ?>
+                                    <<?= $h ?> class="page-main__title"><?= $esc($slide['title']) ?></<?= $h ?>>
+                                <?php endif; ?>
+                                <?php if (($slide['text'] ?? '') !== ''): ?>
+                                    <p class="page-main__text"><?= $esc($slide['text']) ?></p>
+                                <?php endif; ?>
+                            </div>
                         <?php endif; ?>
-                        <?php if (($slide['text'] ?? '') !== ''): ?>
-                            <p class="banner__text"><?= $esc($slide['text']) ?></p>
-                        <?php endif; ?>
-                        <?php if (($slide['buttonText'] ?? '') !== '' && ($slide['buttonLink'] ?? '') !== ''): ?>
-                            <?= Button::drawButtonMain(
-                                className: 'banner__button',
-                                text: $esc($slide['buttonText']),
-                                link: (string)$slide['buttonLink'],
-                                style: ButtonMainStyle::Primary,
-                                size: ButtonMainSize::Medium,
-                                iconRight: 'arrow-up-right'
-                            ) ?>
-                        <?php endif; ?>
+                        <?= $data['centerButton'] ? $button('page-main__button', $slide, 'buttonText', 'buttonLink') : '' ?>
                     </div>
+                    <?= $button('page-main__left', $slide, 'leftText', 'leftLink') ?>
                 </div>
             <?php endforeach; ?>
         </div>
 
-        <?php if ($multiple): ?>
-            <div class="banner__arrows">
+        <?php if ($multiple && $data['arrows']): ?>
+            <div class="page-main__arrows">
                 <?= Button::drawButtonMain(
-                    className: 'banner__arrow banner__arrow_prev',
+                    className: 'page-main__arrow page-main__arrow_prev',
                     style: ButtonMainStyle::Secondary,
                     size: ButtonMainSize::Medium,
+                    theme: $buttonTheme,
                     iconLeft: 'arrow-left',
                     disabled: true,
-                    attributes: ['aria-label' => $data['prevLabel'], 'data-banner-prev' => '']
+                    attributes: ['aria-label' => $data['prevLabel'], 'data-page-main-prev' => '']
                 ) ?>
                 <?= Button::drawButtonMain(
-                    className: 'banner__arrow banner__arrow_next',
+                    className: 'page-main__arrow page-main__arrow_next',
                     style: ButtonMainStyle::Secondary,
                     size: ButtonMainSize::Medium,
+                    theme: $buttonTheme,
                     iconLeft: 'arrow-right',
-                    attributes: ['aria-label' => $data['nextLabel'], 'data-banner-next' => '']
+                    attributes: ['aria-label' => $data['nextLabel'], 'data-page-main-next' => '']
                 ) ?>
             </div>
         <?php endif; ?>
     </div>
 
-    <?php if ($multiple): ?>
+    <?php if ($multiple && $data['steps']): ?>
         <?= StepIndicator::drawSliderStep(
-            className: 'banner__steps',
+            className: 'page-main__steps',
             count: $total,
             active: 0,
             label: $data['label'],
             size: SliderStepSize::Medium,
             theme: $data['theme'] === 'dark' ? SliderStepTheme::Dark : SliderStepTheme::Light,
-            attributes: ['data-banner-steps' => '']
+            attributes: ['data-page-main-steps' => '']
         ) ?>
     <?php endif; ?>
 </section>

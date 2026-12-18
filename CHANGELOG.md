@@ -6,6 +6,14 @@
 
 ## [4.0.0] — не выпущена
 
+- **Несовместимо.** Баннеры перенесены в раздел `Promo` по макету Figma. `Common\HeaderBanner\Layout::drawHeaderBanner()`
+  стал `Promo\Header\HeaderStatic\Layout::drawHeaderStatic()`, у строки появились тема `HeaderStaticTheme`, параметр
+  `remember` и классы `header-static*`. `Common\Banner\Layout::drawBanner()` и `BannerTheme` стали
+  `Promo\Page\PageMain\Layout::drawPageMain()` и `PageMainTheme` (классы `page-main*`, атрибуты `data-page-main*`);
+  у слайда добавились кнопка слева (`leftText`, `leftLink`), стрелки видны на всех ширинах, на tablet и mobile нет кнопок по
+  центру и слева. Исправьте `use`, вызовы и свои стили.
+- Добавлены компоненты `Promo\Header` (`HeaderTicker`, `HeaderTimer`, `HeaderLink`, `HeaderModal`) и `Promo\Page\PageCategory`,
+  в витрине появился раздел «Промо».
 - Зависимость `phpmailer/phpmailer` поднята до `^7.4`. Версии 6.x содержат уязвимости, исправленные в 7.4.0
   (например, подстановка заголовков через `Priority`), и Composer не устанавливает их по умолчанию. Транспорт
   `PhpMailer` использует API, которое в 7.x не изменилось. Сайту, который сам требует PHPMailer 6, поднимите

@@ -1,0 +1,87 @@
+/*
+ * Баннер с бегущей строкой (Figma: Promo/Header/ticker): style fullhd | hd | tablet | mobile, theme light | dark.
+ * Слои Figma: ticker - .header-ticker, content - __list, text/link - __item, Ellipse - точка 8 px (__item::after).
+ * Текст text/t2 bold 16, отступы пункта сверху и снизу 8, зазор до точки 20, высота строки 56.
+ * Строка идёт справа налево по кругу (два одинаковых списка, сдвиг на половину трека); при наведении и фокусе стоит,
+ * при prefers-reduced-motion не движется (виден первый список).
+ */
+.header-ticker {
+    --header-ticker-dot: var(--color-main-gray-white);
+
+    overflow: hidden;
+    background: var(--color-main-gradient1-main);
+    color: var(--color-main-gray-white);
+    @include spacing(padding-block, 8px);
+
+    &__track {
+        display: flex;
+        width: max-content;
+        animation: header-ticker-run var(--header-ticker-duration, 40s) linear infinite;
+    }
+
+    &:hover &__track,
+    &:focus-within &__track {
+        animation-play-state: paused;
+    }
+
+    &__list {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__item {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        white-space: nowrap;
+        @include spacing(gap, 20px, 20px, 12px, 12px);
+        @include spacing(padding-right, 20px, 20px, 12px, 12px);
+
+        &::after {
+            content: '';
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: var(--header-ticker-dot);
+            @include spacing(width, 8px);
+            @include spacing(height, 8px);
+        }
+    }
+
+    &__text {
+        color: var(--color-main-gray-white);
+        @include spacing(padding-block, 8px);
+        @include t2-b;
+        line-height: 1.5;
+    }
+
+    /*----------THEME-----------*/
+    /* В тёмной теме макета точки тёмные */
+    &-theme_dark {
+        --header-ticker-dot: var(--color-main-gray-black);
+    }
+
+    @keyframes header-ticker-run {
+        from {
+            transform: translateX(0);
+        }
+
+        to {
+            transform: translateX(-50%);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &__track {
+            animation: none;
+        }
+
+        /* Повтор для круга нужен только при движении */
+        &__list[aria-hidden='true'] {
+            display: none;
+        }
+    }
+}
