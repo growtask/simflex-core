@@ -14,6 +14,7 @@
  * @var string $title
  * @var bool $isGroup Групповое редактирование (?ids=1,2,3)
  * @var string|null $ids
+ * @var string $version Версия записи (Table::getVersion) — сверяется при сохранении; пусто — новая запись
  */
 
 use Simflex\Core\Admin\Fields\Field;
@@ -167,6 +168,9 @@ $save = fn(string $class) => Button::drawButtonMain(
     <input type="hidden" id="info-key-name" value="<?= @$this->pk->name ?>"/>
     <input type="hidden" id="info-key-value" value="<?= (int)@$row[$this->pk->name] ?>"/>
     <input type="hidden" id="group-ids" name="group_ids" value="<?= htmlspecialchars($ids ?? '') ?>"/>
+    <?php if ($version !== ''): ?>
+        <input type="hidden" name="<?= $this::VERSION_FIELD ?>" value="<?= $version ?>"/>
+    <?php endif; ?>
     <?php foreach ($this->fields as $field): ?>
         <?php if ($field->hidden): ?>
             <?= $field->inputHidden($row[$field->name] ?? '') ?>
@@ -174,6 +178,31 @@ $save = fn(string $class) => Button::drawButtonMain(
     <?php endforeach; ?>
 
     <?= Page::get()->drawPageHead(strip_tags(html_entity_decode($title)), $save('page-head__save')) ?>
+
+    <?php if ($this->conflict): ?>
+        <?= Notice::drawFeedbackNotice(
+            'Запись уже изменили',
+            'Пока запись была открыта у тебя, её сохранил кто-то другой. Твои правки не сохранены — они остались в форме:'
+            . ' сохрани их поверх или открой их версию в новой вкладке, чтобы перенести нужное.',
+            FeedbackNoticeStyle::Alert,
+            FeedbackNoticeTheme::from($theme),
+            buttons: Button::drawButtonMain(
+                text: 'Сохранить поверх',
+                size: ButtonMainSize::Small,
+                theme: $buttonTheme,
+                attributes: ['type' => 'submit', 'name' => $this::OVERWRITE_FIELD, 'value' => '1'],
+            ) . Button::drawButtonMain(
+                text: 'Открыть их версию',
+                link: '?action=form&' . $this->pk->name . '=' . (int)($row[$this->pk->name] ?? 0),
+                style: ButtonMainStyle::Secondary,
+                size: ButtonMainSize::Small,
+                theme: $buttonTheme,
+                attributes: ['target' => '_blank', 'rel' => 'noopener'],
+            ),
+            className: 'edit-form__errors',
+            attributes: ['data-sf-conflict' => ''],
+        ) ?>
+    <?php endif; ?>
 
     <?php if ($errorTexts): ?>
         <?= Notice::drawFeedbackNotice(

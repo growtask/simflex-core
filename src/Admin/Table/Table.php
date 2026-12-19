@@ -87,6 +87,11 @@ abstract class Table extends Handler
     protected bool $isHierarchy = false;
     protected array $params = ['left' => [], 'right' => []];
     protected array $errors = [];
+    /** Запись изменили, пока форма была открыта (save() не сохранил): форма показывает выбор — form.tpl */
+    protected bool $conflict = false;
+    /** Версия записи в форме и «сохранить поверх» — поля формы (одновременная правка) */
+    public const VERSION_FIELD = 'sf_version';
+    public const OVERWRITE_FIELD = 'sf_overwrite';
     /** По какому-то полю есть фильтр (FieldDefinition::$filter): список показывает панель фильтров */
     protected bool $isFilter = false;
     /** Методы обработчика, которые вызываются только по POST. Действия виртуальных таблиц тоже требуют POST. */
@@ -472,7 +477,9 @@ abstract class Table extends Handler
         if ($action === 'save') {
             // запись, её связи и то, что дописывают наследники в save(), сохраняются вместе или не сохраняются
             if ($keyValue = DB::transaction(fn() => $this->save())) {
-                if ($this->request->request('submit_apply') !== null) {
+                if ($this->request->request('submit_apply') !== null
+                    || $this->request->request(static::OVERWRITE_FIELD) !== null
+                ) {
                     $href = Page::get()->getPath() . '?action=form&' . $this->pk->name . '=' . $keyValue;
                     header('location: ' . $href);
                 } elseif ($this->request->request('submit_save_add') !== null) {
@@ -1136,6 +1143,7 @@ abstract class Table extends Handler
         }
 
         $row = [];
+        $version = '';
         foreach ($this->fields as $index => $field) {
             if ($field instanceof FieldVirtual) {
                 unset($this->fields[$index]);
@@ -1164,6 +1172,19 @@ abstract class Table extends Handler
             $where[$this->pk->name] = $pk;
             if ($rrow = $this->getQuery()->where($where)->fetchOne()) {
                 $row = $rrow;
+                $version = $this->getVersion($rrow);
+                if ($this->conflict) {
+                    // не сохранили из-за чужой правки — в форме остаются отправленные значения, не затёртые записью
+                    foreach ($this->fields as $field) {
+                        $posted = $this->request->post($field->name);
+                        if (is_string($posted)) {
+                            $row[$field->name] = $posted;
+                        }
+                    }
+                    if (array_key_exists('params', $row) && is_array($this->request->post('params'))) {
+                        $row['params'] = serialize($this->getPostedParams());
+                    }
+                }
                 if ($this->title) {
                     $title = $this->title;
                 } else {
@@ -1485,6 +1506,10 @@ abstract class Table extends Handler
             $this->denySave();
             return false;
         }
+        if (!$isInsert && $this->isChangedSinceOpened()) {
+            $this->conflict = true;
+            return false;
+        }
         $pkValue = null;
         if ($this->isValid()) {
             foreach ($this->fields as $index => $field) {
@@ -1578,6 +1603,40 @@ abstract class Table extends Handler
 
         // при ошибках content() снова показывает форму с ошибками и отправленными значениями
         return count($this->errors) ? false : $pkValue;
+    }
+
+    /**
+     * Версия записи для проверки одновременной правки: значения колонок, которые сохраняет форма (без виртуальных
+     * и только для чтения) — счётчики и служебные колонки, которые форма не трогает, конфликта не дают
+     */
+    protected function getVersion(array $row): string
+    {
+        $values = [];
+        foreach ($this->fields as $field) {
+            if (!$field instanceof FieldVirtual && !$field->isVirtual && !$field->readonly
+                && array_key_exists($field->name, $row)
+            ) {
+                $values[$field->name] = (string)$row[$field->name];
+            }
+        }
+        ksort($values);
+        return md5(serialize($values));
+    }
+
+    /**
+     * Запись сохранил кто-то другой, пока форма была открыта: версия из формы не совпадает с текущей. Без версии
+     * (старая форма, свой вызов save) и с «Сохранить поверх» — не проверяется
+     */
+    protected function isChangedSinceOpened(): bool
+    {
+        $version = (string)$this->request->post(static::VERSION_FIELD);
+        if ($version === '' || $this->request->post(static::OVERWRITE_FIELD) !== null) {
+            return false;
+        }
+        $where = $this->getScope();
+        $where[$this->pk->name] = (int)$this->request->post($this->pk->name);
+        $row = $this->getQuery()->where($where)->fetchOne();
+        return $row && !hash_equals($this->getVersion($row), $version);
     }
 
     private function denySave(): void
