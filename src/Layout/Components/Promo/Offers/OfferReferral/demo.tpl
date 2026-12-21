@@ -20,7 +20,7 @@ $args = [
 
 ?>
 <div class="ui-showcase__row">
-    <?= OfferReferral::drawOfferReferral(...$args) ?>
+    <?= OfferReferral::drawOfferReferral(...$args, state: OfferReferralState::Default, style: OfferReferralStyle::Desktop) ?>
     <?= OfferReferral::drawOfferReferral(...$args, state: OfferReferralState::Copied) ?>
 </div>
 <div class="ui-showcase__row">

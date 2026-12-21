@@ -22,7 +22,7 @@ $args = [
 ?>
 <p class="ui-showcase__subtitle ui-m">Desktop: default, error, sending, success</p>
 <div class="ui-showcase__row">
-    <?= OfferSubscribe::drawOfferSubscribe(...$args) ?>
+    <?= OfferSubscribe::drawOfferSubscribe(...$args, state: OfferSubscribeState::Default, style: OfferSubscribeStyle::Desktop) ?>
     <?= OfferSubscribe::drawOfferSubscribe(...$args, state: OfferSubscribeState::Error, email: 'name@') ?>
     <?= OfferSubscribe::drawOfferSubscribe(...$args, state: OfferSubscribeState::Sending, email: 'name@example.com') ?>
     <?= OfferSubscribe::drawOfferSubscribe(...$args, state: OfferSubscribeState::Success, email: 'name@example.com') ?>

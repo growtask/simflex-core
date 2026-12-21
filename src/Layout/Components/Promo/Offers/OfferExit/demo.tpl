@@ -18,6 +18,6 @@ $args = [
 
 ?>
 <div class="ui-showcase__row">
-    <?= OfferExit::drawOfferExit(...$args) ?>
+    <?= OfferExit::drawOfferExit(...$args, style: OfferExitStyle::Desktop) ?>
     <?= OfferExit::drawOfferExit(...$args, style: OfferExitStyle::Mobile) ?>
 </div>

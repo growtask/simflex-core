@@ -19,7 +19,7 @@ $args = [
 ?>
 <p class="ui-showcase__subtitle ui-m">Desktop: default, rated, sent, error</p>
 <div class="ui-showcase__row">
-    <?= OfferSurvey::drawOfferSurvey(...$args) ?>
+    <?= OfferSurvey::drawOfferSurvey(...$args, state: OfferSurveyState::Default, style: OfferSurveyStyle::Desktop) ?>
     <?= OfferSurvey::drawOfferSurvey(...$args, state: OfferSurveyState::Rated) ?>
     <?= OfferSurvey::drawOfferSurvey(...$args, state: OfferSurveyState::Sent) ?>
     <?= OfferSurvey::drawOfferSurvey(...$args, state: OfferSurveyState::Error, comment: 'Text') ?>

@@ -43,7 +43,7 @@
         height: 72px;
         background: var(--fixed-panel-bg);
         border: 2px solid var(--fixed-panel-border);
-        border-radius: 20px;
+        border-radius: var(--radius-ui-large);
         box-shadow: var(--shadow-gray-m);
 
         &[hidden] {

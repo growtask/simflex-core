@@ -1,0 +1,25 @@
+/*
+ * Секция событий (Figma: Promo/Events/feed): state default | error, theme light | dark. Слои Figma: feed - .event-feed,
+ * error - __box (Parts/States error по центру на всю ширину секции; ширину 700, 628, 480 и на весь экран задаёт States).
+ */
+.event-feed {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+
+    &__content[hidden],
+    &__box[hidden] {
+        display: none;
+    }
+
+    &__box {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    &[aria-busy="true"] &__box {
+        opacity: .6;
+        pointer-events: none;
+    }
+}
