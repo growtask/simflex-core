@@ -1,0 +1,82 @@
+/*
+ * Навигация по статье (Figma Interactive/navigation): блок gray/lighter, радиус ui/xlarge, отступы 20 20 12 (tablet и mobile: радиус ui/medium, отступы 12 12 8, зазор 4),
+ * заголовок h4 24 через 8, ссылки Link flat через 4, кнопка «Скрыть» / «Показать» с шевроном по центру,
+ * снизу отступ 20 (tablet и mobile 16).
+ */
+.navigation-contents {
+    --bn-bg: var(--color-main-gray-lighter);
+    --bn-title: var(--color-text-icon-gray-darker);
+
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: 0 0 20px;
+
+    @include Tablet {
+        padding-bottom: 16px;
+    }
+
+    &-theme_dark {
+        --bn-bg: var(--color-main-gray-dark);
+        --bn-title: var(--color-text-icon-gray-white);
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 20px 20px 12px;
+        border-radius: var(--radius-ui-xlarge);
+        background: var(--bn-bg);
+
+        // tablet и mobile: радиус ui/medium, отступы 12 12 8, зазор 4
+        @include Tablet {
+            gap: 4px;
+            padding: 12px 12px 8px;
+            border-radius: var(--radius-ui-medium);
+        }
+    }
+
+    &__title {
+        @include h4;
+        margin: 0;
+        padding-bottom: 8px;
+        color: var(--bn-title);
+    }
+
+    &__links {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin: 0;
+        padding: 0 0 8px;
+        list-style: none;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__item {
+        display: flex;
+        margin: 0;
+    }
+
+    // раздел, который сейчас на экране
+    &__item [aria-current='location'] {
+        text-decoration: underline;
+    }
+
+    & &__toggle {
+        align-self: center;
+        width: 100%;
+    }
+
+    & &__toggle .btn__icon {
+        @include transition((transform));
+    }
+
+    &_open &__toggle .btn__icon {
+        transform: rotate(180deg);
+    }
+}

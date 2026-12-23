@@ -44,7 +44,7 @@ if (!empty($data['multipleOpen'])) {
             <button type="button" class="accordion__button<?= $isOpen ? ' active' : '' ?>"
                     aria-expanded="<?= $isOpen ? 'true' : 'false' ?>" aria-controls="<?= htmlspecialchars($id) ?>-content"
                     aria-labelledby="<?= htmlspecialchars($id) ?>-title">
-                <?= renderIcon('chevron-down', 'accordion__chevron') ?>
+                <?= renderIcon('chevron-m-down', 'accordion__chevron') ?>
             </button>
         </div>
     </div>

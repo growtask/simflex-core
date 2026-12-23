@@ -1,0 +1,36 @@
+/* Меню информационных страниц: Figma Nav/list. Вкладки — Tabs/main soft s, здесь только колонка на всю ширину
+ * с текстом по левому краю; зазор 8, линия — Separator. */
+
+.info-nav {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    @include spacing(gap, 8px);
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        @include spacing(gap, 8px);
+    }
+
+    &__item {
+        display: flex;
+        min-width: 0;
+    }
+
+    &__link.tab {
+        width: 100%;
+        min-width: 0;
+
+        .tab__text {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-align: left;
+            text-overflow: ellipsis;
+        }
+    }
+}

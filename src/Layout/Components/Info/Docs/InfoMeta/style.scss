@@ -1,0 +1,75 @@
+/* Шапка документа: Figma Docs/meta. Между частями 16; факты — в обводке 2 px, ui/large, отступ 16, зазор 12 × 24. */
+
+.info-meta {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    @include spacing(gap, 16px);
+
+    &__facts {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0;
+        border: 2px solid var(--color-main-gray-lighter);
+        border-radius: var(--radius-ui-large);
+        @include spacing(padding, 16px);
+        @include spacing(row-gap, 12px);
+        @include spacing(column-gap, 24px);
+    }
+
+    &__fact {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        @include spacing(gap, 2px);
+    }
+
+    &__label {
+        @include t5;
+        color: var(--color-text-icon-gray-dark);
+    }
+
+    &__value {
+        @include ui-m;
+        margin: 0;
+        color: var(--color-text-icon-gray-darker);
+        overflow-wrap: anywhere;
+    }
+
+    &__actions {
+        display: flex;
+        @include spacing(gap, 8px);
+    }
+
+    // телефон: у «Скачать PDF» только иконка, имя остаётся в aria-label
+    @include Mobile {
+        & &__download .btn__text {
+            display: none;
+        }
+
+        & &__download {
+            @include spacing(padding-inline, 8px);
+        }
+    }
+
+    &-theme_dark {
+        .info-meta__facts {
+            border-color: var(--color-main-gray-dark);
+        }
+
+        .info-meta__label {
+            color: var(--color-text-icon-gray-lighter);
+        }
+
+        .info-meta__value {
+            color: var(--color-text-icon-gray-white);
+        }
+    }
+
+    @media print {
+        .info-meta__progress,
+        &__actions {
+            display: none;
+        }
+    }
+}

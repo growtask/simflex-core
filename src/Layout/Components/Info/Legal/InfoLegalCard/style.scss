@@ -1,0 +1,167 @@
+/* Карточка юридического документа: Figma Legal/card. Отступ 20 (телефон 12), зазор 12, ui/xlarge; обводка 2 px —
+ * тенью внутрь, чтобы не менять размеры. Маркер — Marker/main m, цвета в карточке свои. */
+
+.info-legal-card {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    text-decoration: none;
+    border-radius: var(--radius-ui-xlarge);
+    touch-action: manipulation;
+    @include spacing(gap, 12px);
+    @include spacing(padding, 20px, 20px, 20px, 12px);
+    @include transition((background-color, box-shadow));
+
+    &:focus-visible {
+        outline: 2px solid var(--color-main-color1-main);
+        outline-offset: 2px;
+    }
+
+    &__marker.marker {
+        @include transition((background-color, color));
+    }
+
+    &__text {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        @include spacing(gap, 8px);
+    }
+
+    &__title {
+        @include t2;
+        @include transition((color));
+    }
+
+    &__description {
+        @include t3;
+    }
+
+    &__date {
+        @include t5;
+    }
+
+    // две стрелки в одной клетке: при наведении одна сменяет другую
+    &__arrow {
+        display: grid;
+        flex-shrink: 0;
+
+        > svg {
+            // не grid-area: 1 / 1 — Sass посчитает это делением
+            grid-row: 1;
+            grid-column: 1;
+            fill: currentColor;
+            @include icon(24px);
+            @include transition((opacity, transform));
+        }
+    }
+
+    &__arrow-active {
+        opacity: 0;
+        transform: translateX(-4px);
+    }
+
+    &:active &__arrow-static {
+        opacity: 0;
+    }
+
+    &:active &__arrow-active {
+        opacity: 1;
+        transform: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover &__arrow-static {
+            opacity: 0;
+        }
+
+        &:hover &__arrow-active {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    /*----------THEME-----------*/
+    &-theme_light {
+        background: var(--color-main-gray-lighter);
+        color: var(--color-text-icon-gray-darker);
+
+        .info-legal-card__marker.marker {
+            background: var(--color-main-color1-lighter);
+            color: var(--color-text-icon-color1-main);
+        }
+
+        .info-legal-card__description,
+        .info-legal-card__date {
+            color: var(--color-text-icon-gray-dark);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                box-shadow: inset 0 0 0 2px var(--color-main-color1-lighter);
+
+                .info-legal-card__title,
+                .info-legal-card__arrow {
+                    color: var(--color-text-icon-color1-dark);
+                }
+            }
+        }
+
+        // нажатие: фон и маркер меняются цветами
+        &:active {
+            background: var(--color-main-color1-lighter);
+
+            .info-legal-card__marker.marker {
+                background: var(--color-main-gray-lighter);
+            }
+
+            .info-legal-card__title,
+            .info-legal-card__arrow {
+                color: var(--color-text-icon-color1-dark);
+            }
+        }
+    }
+
+    &-theme_dark {
+        background: var(--color-main-gray-dark);
+        color: var(--color-text-icon-gray-white);
+
+        .info-legal-card__marker.marker {
+            background: var(--color-main-gray-darker);
+            color: var(--color-text-icon-color1-light);
+        }
+
+        .info-legal-card__description,
+        .info-legal-card__date {
+            color: var(--color-text-icon-gray-lighter);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                .info-legal-card__title,
+                .info-legal-card__arrow {
+                    color: var(--color-text-icon-color1-light);
+                }
+            }
+        }
+
+        &:active {
+            .info-legal-card__title,
+            .info-legal-card__arrow {
+                color: var(--color-text-icon-color1-light);
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &,
+        &__marker.marker,
+        &__title,
+        &__arrow > svg {
+            transition: none;
+        }
+    }
+}

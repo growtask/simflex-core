@@ -1,0 +1,87 @@
+/* Вопросы и ответы: Figma FAQ/main. Пункты — Accordion/main filled; здесь только раскладка: группы через линию
+ * (зазор 40, на планшете и телефоне 32), заголовок h3, колонки вопросов с зазором 12. */
+
+.info-faq {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    @include spacing(gap, 40px);
+
+    &__chapter {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 20px);
+    }
+
+    &__title {
+        margin: 0;
+        color: var(--color-text-icon-gray-darker);
+        @include h3;
+    }
+
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        @include spacing(gap, 12px);
+    }
+
+    &__column {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        @include spacing(gap, 12px);
+
+        // зазор задаёт колонка, а не отступ соседних аккордеонов
+        > .accordion + .accordion {
+            margin-top: 0;
+        }
+    }
+
+    &-theme_dark &__title {
+        color: var(--color-text-icon-gray-white);
+    }
+
+    // на узких экранах — одна колонка и размер s у аккордеона (как в макете tablet и mobile)
+    @include Tablet {
+        @include spacing(gap, 32px);
+
+        .info-faq__chapter {
+            @include spacing(gap, 16px);
+        }
+
+        .info-faq__list {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .accordion.accordion-size_m {
+            --accordion-padding: #{vwt(16px)};
+
+            .accordion__title {
+                @include t2-b;
+            }
+        }
+    }
+
+    @include Mobile {
+        @include spacing(gap, 32px);
+
+        .info-faq__chapter {
+            @include spacing(gap, 16px);
+        }
+
+        .info-faq__list {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .accordion.accordion-size_m {
+            --accordion-padding: #{vwm(16px)};
+
+            .accordion__title {
+                @include t2-b;
+            }
+        }
+    }
+}

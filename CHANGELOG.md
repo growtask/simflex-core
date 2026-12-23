@@ -6,6 +6,12 @@
 
 ## [4.0.0] — не выпущена
 
+- Исправлен шеврон `UI\Accordion`: значка `chevron-down` в спрайте нет, теперь `chevron-m-down`.
+- Добавлены компоненты `Info`: `InfoNav` (меню информационных страниц), `InfoFaq` (вопросы и ответы группами),
+  `InfoLegalCard` (карточка документа), `InfoStatus` (пустой список и ошибка), `InfoMeta` (шапка документа),
+  `InfoUpdate` (новая версия документа) и `InfoRequisites` (реквизиты), в витрине появился раздел «Информация».
+- Добавлены `UI\Navigation\NavigationContents` (оглавление с подсветкой раздела) и `NavigationProgress` (прогресс
+  чтения). Раньше это были `BlogNavigation` и `BlogProgress` расширения «Блог».
 - У `UI\Button\ButtonFeedback` появился параметр `icon` (своя иконка вместо пальца), у `Parts\States` — параметры
   `icon` и `markerStyle` (свой значок состояния).
 - У `UI\Tag` появился параметр `link`: тег без крестика выводится ссылкой `<a>`.

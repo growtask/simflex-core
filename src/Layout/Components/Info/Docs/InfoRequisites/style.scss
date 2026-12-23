@@ -1,0 +1,95 @@
+/* Реквизиты: Figma Docs/requisites. Обводка 2 px, ui/large, отступ 8 × 16; строка 12 сверху и снизу, зазор 16,
+ * название шириной 150; на телефоне название над значением. */
+
+.info-requisites {
+    width: 100%;
+    margin: 0;
+    list-style: none;
+    border: 2px solid var(--color-main-gray-lighter);
+    border-radius: var(--radius-ui-large);
+    @include spacing(padding, 8px, 16px);
+
+    &__item {
+        margin: 0;
+    }
+
+    &__row {
+        display: flex;
+        align-items: center;
+        @include spacing(gap, 16px);
+        @include spacing(padding-block, 12px);
+
+        @include Mobile {
+            flex-direction: column;
+            align-items: stretch;
+            @include spacing(gap, 4px);
+        }
+    }
+
+    &__label {
+        flex-shrink: 0;
+        @include t3;
+        @include spacing(width, 150px);
+
+        @include Mobile {
+            width: auto;
+        }
+    }
+
+    &__data {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        min-width: 0;
+        @include spacing(gap, 8px);
+    }
+
+    &__value {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        @include ui-m;
+    }
+
+    &__copy {
+        flex-shrink: 0;
+    }
+
+    // только для программ чтения с экрана
+    &__status {
+        position: absolute;
+        overflow: hidden;
+        width: 1px;
+        height: 1px;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    &-theme_light {
+        .info-requisites__label {
+            color: var(--color-text-icon-gray-dark);
+        }
+
+        .info-requisites__value {
+            color: var(--color-text-icon-gray-darker);
+        }
+    }
+
+    &-theme_dark {
+        border-color: var(--color-main-gray-dark);
+
+        .info-requisites__label {
+            color: var(--color-text-icon-gray-lighter);
+        }
+
+        .info-requisites__value {
+            color: var(--color-text-icon-gray-white);
+        }
+    }
+
+    @media print {
+        .info-requisites__copy {
+            display: none;
+        }
+    }
+}

@@ -1,0 +1,13 @@
+/* Состояния списка документов: Figma Docs/status. Всё — Parts/States; у пустого состояния маркер цвета disabled. */
+
+.info-status {
+    &.states-empty .states__marker.marker {
+        background: var(--color-states-disabled-light);
+        color: var(--color-states-disabled-dark);
+    }
+
+    &.states-empty.states-theme_dark .states__marker.marker {
+        background: var(--color-states-disabled-dark);
+        color: var(--color-states-disabled-light);
+    }
+}
