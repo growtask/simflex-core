@@ -22,6 +22,7 @@ if ($data['style'] === 'load') {
     <div class="states__container">
         <?= Marker::drawMarker(
             className: 'states__marker',
+            icon: $data['icon'] ?? '',
             size: MarkerSize::ExtraLarge,
             style: $data['markerStyle'],
             theme: MarkerTheme::from($data['theme']),

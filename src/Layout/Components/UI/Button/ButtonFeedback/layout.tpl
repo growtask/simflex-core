@@ -14,7 +14,7 @@ $attributes = $data['attributes'] + [
 ];
 ?>
 <button type="button" class="<?= htmlspecialchars(implode(' ', array_filter($classes))) ?>" <?= buildAttrs($attributes) ?>>
-    <?= renderIcon($data['type'], 'btn-feedback__icon') ?>
+    <?= renderIcon(($data['icon'] ?? '') ?: $data['type'], 'btn-feedback__icon') ?>
     <?php if ($data['count'] !== ''): ?>
         <span class="btn-feedback__count"><?= htmlspecialchars($data['count']) ?></span>
     <?php endif; ?>

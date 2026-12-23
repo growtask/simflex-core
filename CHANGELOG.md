@@ -6,6 +6,8 @@
 
 ## [4.0.0] — не выпущена
 
+- У `UI\Button\ButtonFeedback` появился параметр `icon` (своя иконка вместо пальца), у `Parts\States` — параметры
+  `icon` и `markerStyle` (свой значок состояния).
 - У `UI\Tag` появился параметр `link`: тег без крестика выводится ссылкой `<a>`.
 - **Несовместимо.** Баннеры перенесены в раздел `Promo` по макету Figma. `Common\HeaderBanner\Layout::drawHeaderBanner()`
   стал `Promo\Header\HeaderStatic\Layout::drawHeaderStatic()`, у строки появились тема `HeaderStaticTheme`, параметр

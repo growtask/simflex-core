@@ -2,6 +2,7 @@
 
 namespace Simflex\Core\Layout\Components\Parts\States;
 
+use Simflex\Core\Layout\Components\UI\Marker\MarkerStyle;
 use Simflex\Core\Layout\LayoutBase;
 
 /**
@@ -40,14 +41,17 @@ class Layout extends LayoutBase
         array       $secondaryAttributes = [],
         string      $titleTag = 'h2',
         string      $className = '',
-        array       $attributes = []
+        array       $attributes = [],
+        string      $icon = '',
+        ?MarkerStyle $markerStyle = null
     ): string {
         $titleTag = in_array($titleTag, ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'], true) ? $titleTag : 'h2';
 
         return static::draw([
             'style' => $style->value,
             'theme' => $theme->value,
-            'markerStyle' => $style->getMarkerStyle(),
+            'markerStyle' => $markerStyle ?? $style->getMarkerStyle(),
+            'icon' => $icon,
             'title' => $title !== '' ? $title : $style->getTitle(),
             'text' => $text !== '' ? $text : $style->getText(),
             'buttons' => $buttons ?? $style->hasButtons(),
