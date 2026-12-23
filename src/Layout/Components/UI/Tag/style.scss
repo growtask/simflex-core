@@ -14,6 +14,9 @@
     @include transition((border-color, background-color, color, opacity));
     @include border-w(2px);
 
+    // тег-ссылка (link)
+    text-decoration: none;
+
     // кольцо фокуса с клавиатуры, как у кнопок: 2 px, зазор 2 px
     &:focus-visible {
         outline: 2px solid var(--color-main-color1-main);

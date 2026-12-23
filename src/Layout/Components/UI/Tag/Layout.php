@@ -15,6 +15,7 @@ class Layout extends LayoutBase
      * @param bool|null $close true — тег с отдельной кнопкой удаления (кнопке — data-sf-tag-remove), false — без
      *        крестика, null — тег-кнопка, крестик виден у активного (.active)
      * @param string $closeLabel Доступное имя кнопки удаления, по умолчанию «Удалить <текст>»
+     * @param string $link Адрес: тег без крестика становится ссылкой (<a>)
      */
     public static function drawTag(
         string      $className = '',
@@ -26,6 +27,7 @@ class Layout extends LayoutBase
         string      $icon = '',
         ?bool       $close = null,
         string      $closeLabel = '',
+        string      $link = '',
     ): string {
         $closeLabel = $closeLabel !== '' ? $closeLabel : 'Удалить ' . strip_tags($text);
         return static::draw(
@@ -35,7 +37,8 @@ class Layout extends LayoutBase
                 'attributes',
                 'icon',
                 'close',
-                'closeLabel'
+                'closeLabel',
+                'link'
             ) + [
                 'style' => $style->value,
                 'size' => $size->value,

@@ -21,6 +21,13 @@ $class = trim(implode(' ', array_filter($tagClasses)));
             <?= renderIcon('close', 'tag__icon') ?>
         </button>
     </span>
+<?php elseif (($data['link'] ?? '') !== ''): ?>
+    <a href="<?= htmlspecialchars($data['link'], ENT_QUOTES, 'UTF-8') ?>" class="<?= $class ?>" <?= buildAttrs($data['attributes'] ?? []) ?>>
+        <?php if ($data['icon']): ?>
+            <?= renderIcon($data['icon'], 'tag__icon-left') ?>
+        <?php endif; ?>
+        <span class="tag__text"><?= $data['text'] ?></span>
+    </a>
 <?php else: ?>
     <button type="button" class="<?= $class ?>" <?= buildAttrs($data['attributes'] ?? []) ?>>
         <?php if ($data['icon']): ?>
