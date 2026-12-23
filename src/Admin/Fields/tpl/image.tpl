@@ -11,9 +11,9 @@
  */
 
 use Simflex\Core\Admin\Page;
-use Simflex\Core\Layout\Components\Common\Uploader\Layout as Uploader;
-use Simflex\Core\Layout\Components\Common\Uploader\UploaderKind;
-use Simflex\Core\Layout\Components\Common\Uploader\UploaderTheme;
+use Simflex\Core\Layout\Components\Common\CommonUploader\Layout as CommonUploader;
+use Simflex\Core\Layout\Components\Common\CommonUploader\CommonUploaderKind;
+use Simflex\Core\Layout\Components\Common\CommonUploader\CommonUploaderTheme;
 
 $prefix = '/uf/images/' . $path . 'source/';
 $recordId = $this->getRecordId();
@@ -21,10 +21,10 @@ $deleteUrl = $recordId && !$this->required
     ? '?action=delete_field&field_name=' . rawurlencode($name) . '&' . rawurlencode($this->tablePk) . '=' . $recordId
     : '';
 ?>
-<?= Uploader::drawUploader(
+<?= CommonUploader::drawCommonUploader(
     name: $name,
     value: $value !== '' ? $prefix . $value : '',
-    kind: UploaderKind::Image,
+    kind: CommonUploaderKind::Image,
     previewUrl: $value !== '' ? '/uf/images/' . $path . 'preview/' . $value : '',
     fileName: $value,
     accept: 'image/*',
@@ -36,7 +36,7 @@ $deleteUrl = $recordId && !$this->required
     library: true,
     // сохранённый файл: «Удалить» удаляет его и очищает поле в записи (Table::deleteField())
     deleteUrl: $deleteUrl,
-    theme: UploaderTheme::from(Page::get()->getTheme()),
+    theme: CommonUploaderTheme::from(Page::get()->getTheme()),
     disabled: $this->readonly,
     label: strip_tags((string)$this->label),
     className: 'form-input__uploader',

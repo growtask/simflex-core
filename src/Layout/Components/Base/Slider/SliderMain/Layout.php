@@ -32,7 +32,7 @@ class Layout extends LayoutBase
     }
 
     /**
-     * Подключает swiper (css и js раньше скриптов компонентов): для своих слайдеров компонентов (TariffList и др.)
+     * Подключает swiper (css и js раньше скриптов компонентов): для своих слайдеров компонентов (ServicesTariffList и др.)
      */
     public static function useSwiper(): void
     {
