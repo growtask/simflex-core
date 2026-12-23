@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Демо SearchInput: размеры × стили, подпись, значение, отключённое поле (витрина Layout\LayoutShowcase)
+ * Демо InputSearch: размеры × стили, подпись, значение, отключённое поле (витрина Layout\LayoutShowcase)
  * @var string $theme Тема витрины: light или dark
  */
 

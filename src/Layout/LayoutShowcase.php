@@ -13,7 +13,7 @@ use Simflex\Core\System\ExtensionConfig;
  * - demo.tpl - все варианты компонента (стили, размеры, состояния) в теме $theme ('light' или 'dark').
  * Компоненты ищутся в Layout/Components ядра, в src/Layout/Components расширений (разделы, которые расширение
  * объявило в ExtensionConfig::$layoutSections, например Catalog) и в Layout/Components сайта. Компонент сайта с тем
- * же путём (UI/Badge, Catalog/Search/SearchMain) переопределяет компонент ядра или расширения: его demo.tpl заменяет ядровый. Если у сайта
+ * же путём (UI/Badge, Catalog/CatalogSearch/CatalogSearchMain) переопределяет компонент ядра или расширения: его demo.tpl заменяет ядровый. Если у сайта
  * его нет, берётся файл ядра, но он рисует класс ядра: чтобы показать сайтовую версию, добавьте в сайт свой demo.tpl.
  * Витрина (страница) живёт в шаблоне сайта и работает только в режиме разработки.
  */

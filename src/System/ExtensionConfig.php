@@ -45,7 +45,7 @@ abstract class ExtensionConfig
 
     /**
      * @var array<string, string> разделы витрины компонентов Layout: папка в `src/Layout/Components` пакета => название
-     *      (компоненты Catalog/Search/SearchMain - `Simflex\Catalog\Layout\Components\Catalog\Search\SearchMain`)
+     *      (компоненты Catalog/CatalogSearch/CatalogSearchMain - `Simflex\Catalog\Layout\Components\Catalog\CatalogSearch\CatalogSearchMain`)
      */
     protected array $layoutSections = [];
 
