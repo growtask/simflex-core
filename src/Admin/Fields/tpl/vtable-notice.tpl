@@ -6,13 +6,13 @@
  */
 
 use Simflex\Core\Admin\Page;
-use Simflex\Core\Layout\Components\UI\Feedback\FeedbackNotice\Layout as Notice;
-use Simflex\Core\Layout\Components\UI\Feedback\FeedbackNotice\FeedbackNoticeTheme;
+use Simflex\Core\Layout\Components\UI\UIFeedback\UIFeedbackNotice\Layout as Notice;
+use Simflex\Core\Layout\Components\UI\UIFeedback\UIFeedbackNotice\UIFeedbackNoticeTheme;
 
 ?>
-<?= Notice::drawFeedbackNotice(
+<?= Notice::drawUIFeedbackNotice(
     title: strip_tags((string)$this->label),
     text: 'Строки можно будет добавить после сохранения записи.',
-    theme: FeedbackNoticeTheme::from(Page::get()->getTheme()),
+    theme: UIFeedbackNoticeTheme::from(Page::get()->getTheme()),
     className: 'edit-table-notice',
 ) ?>

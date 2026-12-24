@@ -2,20 +2,20 @@
 /** @var array $data */
 
 use Simflex\Core\Layout\Components\Common\CommonMobileMenu\Layout as CommonMobileMenu;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Link\LinkContact\LinkContactSize;
-use Simflex\Core\Layout\Components\UI\Link\LinkContact\LinkContactType;
-use Simflex\Core\Layout\Components\UI\Link\LinkContact\Layout as Contact;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksContact\UILinksContactSize;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksContact\UILinksContactType;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksContact\Layout as Contact;
 use Simflex\Core\Layout\Components\Parts\PartsBrand\PartsBrandLogoAnim\Layout as PartsBrandLogoAnim;
-use Simflex\Core\Layout\Components\UI\Other\Separator\Layout as Separator;
-use Simflex\Core\Layout\Components\UI\Button\ButtonSocialSmall\Layout as Social;
-use Simflex\Core\Layout\Components\UI\Button\ButtonSocialSmall\ButtonSocialSmallNetwork;
-use Simflex\Core\Layout\Components\UI\Button\ButtonSocialSmall\ButtonSocialSmallSize;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\Layout as Tab;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainSize;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainStyle;
+use Simflex\Core\Layout\Components\UI\UISeparator\Layout as UISeparator;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsSocialSmall\Layout as Social;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsSocialSmall\UIButtonsSocialSmallNetwork;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsSocialSmall\UIButtonsSocialSmallSize;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\Layout as Tab;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainSize;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainStyle;
 
 $id = htmlspecialchars($data['id']);
 $items = CommonMobileMenu::getListItems($data['items']);
@@ -31,15 +31,15 @@ $items = CommonMobileMenu::getListItems($data['items']);
                 name: $data['logoName'],
                 src: $data['logoSrc']
             ) ?>
-            <?= Button::drawButtonMain(
+            <?= Button::drawUIButtonsMain(
                 className: 'mobile-menu__close',
                 iconLeft: 'close',
-                style: ButtonMainStyle::Secondary,
-                size: ButtonMainSize::Medium,
+                style: UIButtonsMainStyle::Secondary,
+                size: UIButtonsMainSize::Medium,
                 attributes: ['aria-label' => $data['closeLabel'], 'data-mobile-menu-close' => '']
             ) ?>
         </div>
-        <?= Separator::drawSeparator() ?>
+        <?= UISeparator::drawUISeparator() ?>
 
         <div class="mobile-menu__body">
             <?php if ($data['geo'] !== ''): ?>
@@ -53,12 +53,12 @@ $items = CommonMobileMenu::getListItems($data['items']);
                             <li class="mobile-menu__item">
                                 <?php if ($item['children']): ?>
                                     <?php $subId = $id . '-sub-' . $i; ?>
-                                    <?= Tab::drawTabMain(
+                                    <?= Tab::drawUITabsMain(
                                         className: 'mobile-menu__toggle',
                                         text: htmlspecialchars((string)$item['text']),
                                         iconRight: 'chevron-down-sm',
-                                        style: TabMainStyle::Secondary,
-                                        size: TabMainSize::Small,
+                                        style: UITabsMainStyle::Secondary,
+                                        size: UITabsMainSize::Small,
                                         attributes: [
                                             'aria-expanded' => 'false',
                                             'aria-controls' => $subId,
@@ -69,22 +69,22 @@ $items = CommonMobileMenu::getListItems($data['items']);
                                     <ul class="mobile-menu__sublist" id="<?= $subId ?>" hidden>
                                         <?php foreach ($item['children'] as $child): ?>
                                             <li class="mobile-menu__item">
-                                                <?= Tab::drawTabMain(
+                                                <?= Tab::drawUITabsMain(
                                                     text: htmlspecialchars((string)$child['text']),
                                                     link: (string)$child['link'],
-                                                    style: TabMainStyle::Secondary,
-                                                    size: TabMainSize::Small,
+                                                    style: UITabsMainStyle::Secondary,
+                                                    size: UITabsMainSize::Small,
                                                     active: !empty($child['active'])
                                                 ) ?>
                                             </li>
                                         <?php endforeach; ?>
                                     </ul>
                                 <?php else: ?>
-                                    <?= Tab::drawTabMain(
+                                    <?= Tab::drawUITabsMain(
                                         text: htmlspecialchars((string)$item['text']),
                                         link: (string)$item['link'],
-                                        style: TabMainStyle::Secondary,
-                                        size: TabMainSize::Small,
+                                        style: UITabsMainStyle::Secondary,
+                                        size: UITabsMainSize::Small,
                                         active: !empty($item['active'])
                                     ) ?>
                                 <?php endif; ?>
@@ -97,26 +97,26 @@ $items = CommonMobileMenu::getListItems($data['items']);
 
         <div class="mobile-menu__footer">
             <?php if ($data['phone'] !== ''): ?>
-                <?= Contact::drawLinkContact(text: $data['phone'], value: $data['phone'], type: LinkContactType::Phone, size: LinkContactSize::Small) ?>
+                <?= Contact::drawUILinksContact(text: $data['phone'], value: $data['phone'], type: UILinksContactType::Phone, size: UILinksContactSize::Small) ?>
             <?php endif; ?>
             <?php if ($data['email'] !== ''): ?>
-                <?= Contact::drawLinkContact(text: $data['email'], value: $data['email'], type: LinkContactType::Email, size: LinkContactSize::Small) ?>
+                <?= Contact::drawUILinksContact(text: $data['email'], value: $data['email'], type: UILinksContactType::Email, size: UILinksContactSize::Small) ?>
             <?php endif; ?>
             <?php if ($data['socials']): ?>
                 <div class="mobile-menu__socials">
                     <?php foreach ($data['socials'] as $network => $href): ?>
-                        <?php if ($href !== '' && ButtonSocialSmallNetwork::tryFrom((string)$network)): ?>
-                            <?= Social::drawButtonSocialSmall(network: ButtonSocialSmallNetwork::from((string)$network), href: $href, size: ButtonSocialSmallSize::Small) ?>
+                        <?php if ($href !== '' && UIButtonsSocialSmallNetwork::tryFrom((string)$network)): ?>
+                            <?= Social::drawUIButtonsSocialSmall(network: UIButtonsSocialSmallNetwork::from((string)$network), href: $href, size: UIButtonsSocialSmallSize::Small) ?>
                         <?php endif; ?>
                     <?php endforeach; ?>
                 </div>
             <?php endif; ?>
             <?php if ($data['buttonText'] !== ''): ?>
-                <?= Button::drawButtonMain(
+                <?= Button::drawUIButtonsMain(
                     className: 'mobile-menu__cta',
                     text: htmlspecialchars($data['buttonText']),
-                    style: ButtonMainStyle::Secondary,
-                    size: ButtonMainSize::Medium,
+                    style: UIButtonsMainStyle::Secondary,
+                    size: UIButtonsMainSize::Medium,
                     attributes: $data['buttonModal'] !== '' ? ['data-modal' => $data['buttonModal']] : []
                 ) ?>
             <?php endif; ?>

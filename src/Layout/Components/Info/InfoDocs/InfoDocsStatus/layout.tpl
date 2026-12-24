@@ -4,7 +4,7 @@
 use Simflex\Core\Layout\Components\Parts\PartsStates\Layout as PartsStates;
 use Simflex\Core\Layout\Components\Parts\PartsStates\PartsStatesStyle;
 use Simflex\Core\Layout\Components\Parts\PartsStates\PartsStatesTheme;
-use Simflex\Core\Layout\Components\UI\Marker\MarkerStyle;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\UIMarkerMainStyle;
 
 $error = $data['style'] === 'error';
 ?>
@@ -22,5 +22,5 @@ $error = $data['style'] === 'error';
     className: trim('info-status ' . $data['className']),
     attributes: $data['attributes'],
     icon: $error ? '' : 'file-search',
-    markerStyle: $error ? null : MarkerStyle::Gray
+    markerStyle: $error ? null : UIMarkerMainStyle::Gray
 ) ?>

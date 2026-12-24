@@ -2,13 +2,13 @@
 
 namespace Simflex\Core\Layout\Components\Common\CommonUploader;
 
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\ButtonIconSmallStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\ButtonIconSmallTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\Layout as ButtonIcon;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\UIButtonsIconSmallStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\UIButtonsIconSmallTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\Layout as ButtonIcon;
 use Simflex\Core\Layout\LayoutBase;
 
 /**
@@ -62,37 +62,37 @@ class Layout extends LayoutBase
         array               $attributes = [],
     ): string {
         $id = $id !== '' ? $id : 'sf-uploader-' . ++self::$counter;
-        $buttonTheme = ButtonMainTheme::from($theme->value);
-        $iconTheme = ButtonIconSmallTheme::from($theme->value);
-        $pick = Button::drawButtonMain(
+        $buttonTheme = UIButtonsMainTheme::from($theme->value);
+        $iconTheme = UIButtonsIconSmallTheme::from($theme->value);
+        $pick = Button::drawUIButtonsMain(
             text: 'Выбрать файл',
-            size: ButtonMainSize::Small,
+            size: UIButtonsMainSize::Small,
             theme: $buttonTheme,
             attributes: ['data-sf-uploader-pick' => ''],
             iconLeft: 'upload',
             disabled: $disabled,
         );
-        $fromLibrary = $library ? Button::drawButtonMain(
+        $fromLibrary = $library ? Button::drawUIButtonsMain(
             text: 'Из библиотеки',
-            style: ButtonMainStyle::Secondary,
-            size: ButtonMainSize::Small,
+            style: UIButtonsMainStyle::Secondary,
+            size: UIButtonsMainSize::Small,
             theme: $buttonTheme,
             attributes: ['data-sf-uploader-library' => ''],
             iconLeft: 'folder',
             disabled: $disabled,
         ) : '';
-        $replace = ButtonIcon::drawButtonIconSmall(
+        $replace = ButtonIcon::drawUIButtonsIconSmall(
             icon: 'refresh-1',
             label: 'Заменить',
-            style: ButtonIconSmallStyle::Secondary,
+            style: UIButtonsIconSmallStyle::Secondary,
             theme: $iconTheme,
             attributes: ['data-sf-uploader-pick' => ''],
             disabled: $disabled,
         );
-        $remove = ButtonIcon::drawButtonIconSmall(
+        $remove = ButtonIcon::drawUIButtonsIconSmall(
             icon: 'trash',
             label: 'Удалить',
-            style: ButtonIconSmallStyle::Secondary,
+            style: UIButtonsIconSmallStyle::Secondary,
             theme: $iconTheme,
             attributes: ['data-sf-uploader-remove' => ''],
             disabled: $disabled,

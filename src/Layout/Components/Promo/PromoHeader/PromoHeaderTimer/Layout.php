@@ -3,8 +3,8 @@
 namespace Simflex\Core\Layout\Components\Promo\PromoHeader\PromoHeaderTimer;
 
 use Simflex\Core\Layout\Components\Promo\PromoHeader\PromoHeaderStatic\Layout as PromoHeaderStatic;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
 use Simflex\Core\Layout\LayoutBase;
 use Simflex\Core\Layout\LayoutManager;
 
@@ -77,8 +77,8 @@ class Layout extends LayoutBase
                 'units' => array_slice($units, 0, 4),
                 'timeLabel' => $timeLabel,
                 'theme' => $theme->value,
-                'buttonStyle' => ButtonMainStyle::Gray,
-                'closeTheme' => ButtonMainTheme::Dark,
+                'buttonStyle' => UIButtonsMainStyle::Gray,
+                'closeTheme' => UIButtonsMainTheme::Dark,
             ]
         );
     }

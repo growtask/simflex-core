@@ -8,11 +8,11 @@ use Simflex\Core\Layout\Components\Base\BaseItems\BaseItemsBenefit\Layout as Ben
 use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersImg\Layout as Img;
 use Simflex\Core\Layout\Components\Services\ServicesPrice\ServicesPriceMain\Layout as Price;
 use Simflex\Core\Layout\Components\Services\ServicesPrice\ServicesPriceMain\ServicesPriceMainTheme;
-use Simflex\Core\Layout\Components\UI\Badge\BadgeStyle;
-use Simflex\Core\Layout\Components\UI\Badge\Layout as Badge;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIBadges\UIBadgesMain\UIBadgesMainStyle;
+use Simflex\Core\Layout\Components\UI\UIBadges\UIBadgesMain\Layout as UIBadgesMain;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
 
 $esc = static fn($value): string => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 $cover = $data['layout'] === 'cover';
@@ -46,7 +46,7 @@ $classes = ['hero', "hero_layout_{$data['layout']}", "hero-theme_{$data['theme']
             <?php if ($data['badges']): ?>
                 <div class="hero__badges">
                     <?php foreach (array_values($data['badges']) as $i => $badge): ?>
-                        <?= Badge::drawBadge(text: $esc($badge), style: $i === 0 ? BadgeStyle::PrimaryLight : BadgeStyle::Secondary) ?>
+                        <?= UIBadgesMain::drawUIBadgesMain(text: $esc($badge), style: $i === 0 ? UIBadgesMainStyle::PrimaryLight : UIBadgesMainStyle::Secondary) ?>
                     <?php endforeach; ?>
                 </div>
             <?php endif; ?>
@@ -62,8 +62,8 @@ $classes = ['hero', "hero_layout_{$data['layout']}", "hero-theme_{$data['theme']
             <?= Price::drawServicesPriceMain(...$data['price'] + ['theme' => ServicesPriceMainTheme::from($inner), 'className' => 'hero__price']) ?>
         <?php endif; ?>
         <?php if ($data['portfolioText'] !== '' && $data['portfolioLink'] !== ''): ?>
-            <?= Button::drawButtonMain(className: 'hero__portfolio', text: $esc($data['portfolioText']), link: $data['portfolioLink'],
-                style: ButtonMainStyle::Secondary, theme: ButtonMainTheme::from($inner)) ?>
+            <?= Button::drawUIButtonsMain(className: 'hero__portfolio', text: $esc($data['portfolioText']), link: $data['portfolioLink'],
+                style: UIButtonsMainStyle::Secondary, theme: UIButtonsMainTheme::from($inner)) ?>
         <?php endif; ?>
     </div>
     <?php if (!$cover && $media !== '' && $data['layout'] !== 'center'): ?>

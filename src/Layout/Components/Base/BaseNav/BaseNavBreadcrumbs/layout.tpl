@@ -2,14 +2,14 @@
 
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\Layout as Tab;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainSize;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainStyle;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\Layout as Tab;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainSize;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainStyle;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainTheme;
 
 $theme = $data['theme'];
 $items = $data['items'];
@@ -22,12 +22,12 @@ $isCollapsible = $last >= 2;
     <ol class="breadcrumbs__list">
         <?php if ($data['homeLink'] !== ''): ?>
             <li class="breadcrumbs__home">
-                <?= Button::drawButtonMain(
+                <?= Button::drawUIButtonsMain(
                     link: $data['homeLink'],
                     icon: 'home',
-                    style: ButtonMainStyle::Secondary,
-                    size: ButtonMainSize::ExtraSmall,
-                    theme: ButtonMainTheme::from($theme),
+                    style: UIButtonsMainStyle::Secondary,
+                    size: UIButtonsMainSize::ExtraSmall,
+                    theme: UIButtonsMainTheme::from($theme),
                     attributes: ['aria-label' => $data['homeLabel']],
                 ) ?>
             </li>
@@ -35,11 +35,11 @@ $isCollapsible = $last >= 2;
         <?php foreach ($items as $i => $item): ?>
             <?php if ($isCollapsible && $i === 1): ?>
                 <li class="breadcrumbs__item breadcrumbs__more">
-                    <?= Tab::drawTabMain(
+                    <?= Tab::drawUITabsMain(
                         text: '…',
-                        style: TabMainStyle::Flat,
-                        size: TabMainSize::ExtraSmall,
-                        theme: TabMainTheme::from($theme),
+                        style: UITabsMainStyle::Flat,
+                        size: UITabsMainSize::ExtraSmall,
+                        theme: UITabsMainTheme::from($theme),
                         attributes: [
                             'data-sf-breadcrumbs-more' => '',
                             'aria-label' => 'Показать все разделы',
@@ -51,12 +51,12 @@ $isCollapsible = $last >= 2;
             <?php $isMiddle = $isCollapsible && $i > 0 && $i < $last - 1; ?>
             <li class="breadcrumbs__item<?= $isMiddle ? ' breadcrumbs__item_middle' : '' ?>">
                 <?php if ($i < $last && ($item['link'] ?? '') !== ''): ?>
-                    <?= Tab::drawTabMain(
+                    <?= Tab::drawUITabsMain(
                         text: htmlspecialchars($item['name']),
                         link: $item['link'],
-                        style: TabMainStyle::Flat,
-                        size: TabMainSize::ExtraSmall,
-                        theme: TabMainTheme::from($theme),
+                        style: UITabsMainStyle::Flat,
+                        size: UITabsMainSize::ExtraSmall,
+                        theme: UITabsMainTheme::from($theme),
                     ) ?>
                 <?php elseif ($i < $last): ?>
                     <span class="breadcrumbs__text"><?= htmlspecialchars($item['name']) ?></span>

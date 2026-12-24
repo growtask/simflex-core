@@ -2,10 +2,10 @@
 
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
 
 $classes = ['maintenance', "maintenance-theme_{$data['theme']}", $data['inline'] ? 'maintenance_inline' : '', $data['className']];
 // на странице работ это основное содержимое (main), в рамке витрины - обычный блок
@@ -18,13 +18,13 @@ $tag = $data['inline'] ? 'div' : 'main';
         <p class="maintenance__text"><?= htmlspecialchars($data['text']) ?></p>
     </div>
     <?php if ($data['buttonText'] !== '' && $data['buttonLink'] !== ''): ?>
-        <?= Button::drawButtonMain(
+        <?= Button::drawUIButtonsMain(
             className: 'maintenance__action',
             text: htmlspecialchars($data['buttonText']),
             link: $data['buttonLink'],
-            style: ButtonMainStyle::Secondary,
-            size: ButtonMainSize::Medium,
-            theme: ButtonMainTheme::from($data['theme']),
+            style: UIButtonsMainStyle::Secondary,
+            size: UIButtonsMainSize::Medium,
+            theme: UIButtonsMainTheme::from($data['theme']),
         ) ?>
     <?php endif; ?>
 </<?= $tag ?>>

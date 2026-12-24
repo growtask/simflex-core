@@ -1,17 +1,17 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainLabelPos;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainTheme;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\Layout as Input;
-use Simflex\Core\Layout\Components\UI\Marker\Layout as Marker;
-use Simflex\Core\Layout\Components\UI\Marker\MarkerSize;
-use Simflex\Core\Layout\Components\UI\Marker\MarkerStyle;
-use Simflex\Core\Layout\Components\UI\Marker\MarkerTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainLabelPos;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\Layout as Input;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\Layout as UIMarkerMain;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\UIMarkerMainSize;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\UIMarkerMainStyle;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\UIMarkerMainTheme;
 
 $esc = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 $dark = $data['theme'] === 'dark';
@@ -41,38 +41,38 @@ $labels = ['Ужасно', 'Плохо', 'Нормально', 'Хорошо', '
         </div>
         <form class="offer-survey__form" method="post" novalidate data-offer-survey-form <?= $rated ? '' : 'hidden' ?>>
             <input type="hidden" name="<?= $esc($data['name']) ?>" value="<?= $rating ?>" data-offer-survey-value>
-            <?= Input::drawInputMain(
+            <?= Input::drawUIInputsMain(
                 className: 'offer-survey__comment',
                 placeholder: $data['commentPlaceholder'],
                 labelText: $data['commentLabel'],
-                labelPos: InputMainLabelPos::Standard,
-                theme: $dark ? InputMainTheme::Dark : InputMainTheme::Light,
+                labelPos: UIInputsMainLabelPos::Standard,
+                theme: $dark ? UIInputsMainTheme::Dark : UIInputsMainTheme::Light,
                 icon: 'message-square',
                 value: $data['comment'],
                 error: $state === 'error' ? $data['error'] : '',
                 attributes: ['name' => 'comment', 'autocomplete' => 'off']
             ) ?>
             <div class="offer-survey__actions">
-                <?= Button::drawButtonMain(
+                <?= Button::drawUIButtonsMain(
                     className: 'offer-survey__send',
                     text: $esc($data['sendText']),
-                    size: ButtonMainSize::Medium,
-                    theme: $dark ? ButtonMainTheme::Dark : ButtonMainTheme::Light,
+                    size: UIButtonsMainSize::Medium,
+                    theme: $dark ? UIButtonsMainTheme::Dark : UIButtonsMainTheme::Light,
                     attributes: ['type' => 'submit']
                 ) ?>
-                <?= Button::drawButtonMain(
+                <?= Button::drawUIButtonsMain(
                     className: 'offer-survey__skip',
                     text: $esc($data['skipText']),
-                    style: ButtonMainStyle::Flat,
-                    size: ButtonMainSize::Medium,
-                    theme: $dark ? ButtonMainTheme::Dark : ButtonMainTheme::Light,
+                    style: UIButtonsMainStyle::Flat,
+                    size: UIButtonsMainSize::Medium,
+                    theme: $dark ? UIButtonsMainTheme::Dark : UIButtonsMainTheme::Light,
                     attributes: ['type' => 'button', 'data-modal-close' => '', 'data-offer-survey-skip' => '']
                 ) ?>
             </div>
         </form>
     </div>
     <div class="offer-survey__done" data-offer-survey-done role="status" <?= $sent ? '' : 'hidden' ?>>
-        <?= Marker::drawMarker(className: 'offer-survey__marker', icon: 'check', size: MarkerSize::ExtraLarge, style: MarkerStyle::Success, theme: $dark ? MarkerTheme::Dark : MarkerTheme::Light) ?>
+        <?= UIMarkerMain::drawUIMarkerMain(className: 'offer-survey__marker', icon: 'check', size: UIMarkerMainSize::ExtraLarge, style: UIMarkerMainStyle::Success, theme: $dark ? UIMarkerMainTheme::Dark : UIMarkerMainTheme::Light) ?>
         <div class="offer-survey__text offer-survey__text_center">
             <p class="offer-survey__title"><?= $esc($data['sentTitle']) ?></p>
             <p class="offer-survey__desc"><?= $esc($data['sentText']) ?></p>

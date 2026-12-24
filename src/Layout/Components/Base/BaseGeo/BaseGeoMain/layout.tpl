@@ -4,24 +4,24 @@
 use Simflex\Core\Layout\Components\Base\BaseGeo\BaseGeoList\BaseGeoListStyle;
 use Simflex\Core\Layout\Components\Base\BaseGeo\BaseGeoList\BaseGeoListTheme;
 use Simflex\Core\Layout\Components\Base\BaseGeo\BaseGeoList\Layout as BaseGeoList;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainSize;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainTheme;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\Layout as TextInput;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainSize;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\Layout as TextInput;
 
 $esc = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 $state = $data['state'];
 $search = in_array($state, ['choice', 'dropdown', 'selected', 'empty'], true);
 $shown = $state === 'active' && $data['city'] !== '' ? $data['city'] : $data['guess'];
-$buttonTheme = ButtonMainTheme::from($data['theme']);
-$button = static fn(string $text, ButtonMainStyle $style, array $attrs, bool $hidden, string $class = ''): string => Button::drawButtonMain(
+$buttonTheme = UIButtonsMainTheme::from($data['theme']);
+$button = static fn(string $text, UIButtonsMainStyle $style, array $attrs, bool $hidden, string $class = ''): string => Button::drawUIButtonsMain(
     className: $class,
     text: $text,
     style: $style,
-    size: ButtonMainSize::Small,
+    size: UIButtonsMainSize::Small,
     theme: $buttonTheme,
     attributes: $attrs + ($hidden ? ['hidden' => ''] : []),
     disabled: ($attrs['data-sf-geo-save'] ?? null) !== null && $state !== 'selected',
@@ -41,11 +41,11 @@ $classes = ['geo-main', "geo-main-theme_{$data['theme']}", $data['style'] === 'm
         <span class="geo-main__city" data-sf-geo-city <?= $search ? 'hidden' : '' ?>><?= $esc($shown) ?><?= $state === 'static' ? '?' : '' ?></span>
     </p>
     <div class="geo-main__search" <?= $search ? '' : 'hidden' ?> data-sf-geo-search>
-        <?= TextInput::drawInputMain(
+        <?= TextInput::drawUIInputsMain(
             placeholder: 'Ваш город',
             labelText: 'Поиск города',
-            size: InputMainSize::Small,
-            theme: InputMainTheme::from($data['theme']),
+            size: UIInputsMainSize::Small,
+            theme: UIInputsMainTheme::from($data['theme']),
             icon: 'search',
             attributes: [
                 'type' => 'search',
@@ -70,10 +70,10 @@ $classes = ['geo-main', "geo-main-theme_{$data['theme']}", $data['style'] === 'm
         ) ?>
     </div>
     <div class="geo-main__actions">
-        <?= $button('Да', ButtonMainStyle::Gray, ['data-sf-geo-yes' => ''], $state !== 'static', 'geo-main__action_primary') ?>
-        <?= $button('Нет', ButtonMainStyle::Secondary, ['data-sf-geo-no' => ''], $state !== 'static') ?>
-        <?= $button('Изменить', ButtonMainStyle::Secondary, ['data-sf-geo-no' => ''], $state !== 'active') ?>
-        <?= $button('Принять', ButtonMainStyle::Gray, ['data-sf-geo-yes' => ''], $state !== 'active', 'geo-main__action_primary') ?>
-        <?= $button('Сохранить', ButtonMainStyle::Gray, ['data-sf-geo-save' => ''], !$search, 'geo-main__action_primary') ?>
+        <?= $button('Да', UIButtonsMainStyle::Gray, ['data-sf-geo-yes' => ''], $state !== 'static', 'geo-main__action_primary') ?>
+        <?= $button('Нет', UIButtonsMainStyle::Secondary, ['data-sf-geo-no' => ''], $state !== 'static') ?>
+        <?= $button('Изменить', UIButtonsMainStyle::Secondary, ['data-sf-geo-no' => ''], $state !== 'active') ?>
+        <?= $button('Принять', UIButtonsMainStyle::Gray, ['data-sf-geo-yes' => ''], $state !== 'active', 'geo-main__action_primary') ?>
+        <?= $button('Сохранить', UIButtonsMainStyle::Gray, ['data-sf-geo-save' => ''], !$search, 'geo-main__action_primary') ?>
     </div>
 </div>

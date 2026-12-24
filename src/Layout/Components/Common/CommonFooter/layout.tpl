@@ -1,24 +1,24 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Link\LinkContact\LinkContactSize;
-use Simflex\Core\Layout\Components\UI\Link\LinkContact\LinkContactType;
-use Simflex\Core\Layout\Components\UI\Link\LinkContact\Layout as Contact;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksContact\UILinksContactSize;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksContact\UILinksContactType;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksContact\Layout as Contact;
 use Simflex\Core\Layout\Components\Parts\PartsBrand\PartsBrandLogo\Layout as PartsBrandLogo;
 use Simflex\Core\Layout\Components\Parts\PartsBrand\PartsBrandMadeBy\Layout as PartsBrandMadeBy;
 use Simflex\Core\Layout\Components\Parts\PartsBrand\PartsBrandMadeIn\Layout as PartsBrandMadeIn;
-use Simflex\Core\Layout\Components\UI\Other\Separator\Layout as Separator;
-use Simflex\Core\Layout\Components\UI\Other\Separator\SeparatorOrientation;
-use Simflex\Core\Layout\Components\UI\Button\ButtonSocialSmall\Layout as Social;
-use Simflex\Core\Layout\Components\UI\Button\ButtonSocialSmall\ButtonSocialSmallNetwork;
-use Simflex\Core\Layout\Components\UI\Button\ButtonSocialSmall\ButtonSocialSmallSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonSocialSmall\ButtonSocialSmallTheme;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\Layout as Tab;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainSize;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainStyle;
+use Simflex\Core\Layout\Components\UI\UISeparator\Layout as UISeparator;
+use Simflex\Core\Layout\Components\UI\UISeparator\UISeparatorOrientation;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsSocialSmall\Layout as Social;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsSocialSmall\UIButtonsSocialSmallNetwork;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsSocialSmall\UIButtonsSocialSmallSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsSocialSmall\UIButtonsSocialSmallTheme;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\Layout as Tab;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainSize;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainStyle;
 
 $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 $columns = $data['columns'];
@@ -35,11 +35,11 @@ $buttonAttrs = $data['modal'] !== '' ? ['data-modal' => $data['modal']] : [];
                     name: $data['logoName'],
                     src: $data['logoSrc']
                 ) ?>
-                <?= Button::drawButtonMain(
+                <?= Button::drawUIButtonsMain(
                     className: 'footer__button',
                     text: $data['callbackText'],
-                    style: ButtonMainStyle::Primary,
-                    size: ButtonMainSize::Medium,
+                    style: UIButtonsMainStyle::Primary,
+                    size: UIButtonsMainSize::Medium,
                     attributes: $buttonAttrs
                 ) ?>
             </div>
@@ -49,11 +49,11 @@ $buttonAttrs = $data['modal'] !== '' ? ['data-modal' => $data['modal']] : [];
                     <?php if ($data['phone'] !== ''): ?>
                         <div class="footer__phone">
                             <span class="footer__desc">Телефон:</span>
-                            <?= Contact::drawLinkContact(
+                            <?= Contact::drawUILinksContact(
                                 text: $data['phone'],
                                 value: $data['phone'],
-                                type: LinkContactType::Phone,
-                                size: LinkContactSize::Small
+                                type: UILinksContactType::Phone,
+                                size: UILinksContactSize::Small
                             ) ?>
                         </div>
                     <?php endif; ?>
@@ -61,11 +61,11 @@ $buttonAttrs = $data['modal'] !== '' ? ['data-modal' => $data['modal']] : [];
                     <?php if ($data['email'] !== ''): ?>
                         <div class="footer__mail">
                             <span class="footer__desc">Почта:</span>
-                            <?= Contact::drawLinkContact(
+                            <?= Contact::drawUILinksContact(
                                 text: $data['email'],
                                 value: $data['email'],
-                                type: LinkContactType::Email,
-                                size: LinkContactSize::Small
+                                type: UILinksContactType::Email,
+                                size: UILinksContactSize::Small
                             ) ?>
                         </div>
                     <?php endif; ?>
@@ -75,11 +75,11 @@ $buttonAttrs = $data['modal'] !== '' ? ['data-modal' => $data['modal']] : [];
                             <span class="footer__desc">Соцсети:</span>
                             <div class="footer__socials">
                                 <?php foreach ($data['socials'] as $network => $href): ?>
-                                    <?= Social::drawButtonSocialSmall(
-                                        network: ButtonSocialSmallNetwork::from($network),
+                                    <?= Social::drawUIButtonsSocialSmall(
+                                        network: UIButtonsSocialSmallNetwork::from($network),
                                         href: $href,
-                                        size: ButtonSocialSmallSize::Small,
-                                        theme: ButtonSocialSmallTheme::Dark
+                                        size: UIButtonsSocialSmallSize::Small,
+                                        theme: UIButtonsSocialSmallTheme::Dark
                                     ) ?>
                                 <?php endforeach; ?>
                             </div>
@@ -90,7 +90,7 @@ $buttonAttrs = $data['modal'] !== '' ? ['data-modal' => $data['modal']] : [];
         </div>
 
         <?php if ($columns): ?>
-            <?= Separator::drawSeparator(className: 'footer__line', orientation: SeparatorOrientation::Vertical) ?>
+            <?= UISeparator::drawUISeparator(className: 'footer__line', orientation: UISeparatorOrientation::Vertical) ?>
 
             <nav class="footer__menu" aria-label="Меню подвала">
                 <?php foreach ($columns as $column): ?>
@@ -99,11 +99,11 @@ $buttonAttrs = $data['modal'] !== '' ? ['data-modal' => $data['modal']] : [];
                         <ul class="footer__tab-list">
                             <?php foreach ($column['links'] as $link): ?>
                                 <li class="footer__tab-item">
-                                    <?= Tab::drawTabMain(
+                                    <?= Tab::drawUITabsMain(
                                         text: $e($link['text']),
                                         link: $link['href'],
-                                        style: TabMainStyle::Flat,
-                                        size: TabMainSize::Small,
+                                        style: UITabsMainStyle::Flat,
+                                        size: UITabsMainSize::Small,
                                         active: !empty($link['active'])
                                     ) ?>
                                 </li>
@@ -115,7 +115,7 @@ $buttonAttrs = $data['modal'] !== '' ? ['data-modal' => $data['modal']] : [];
         <?php endif; ?>
     </div>
 
-    <?= Separator::drawSeparator(className: 'footer__bottom-line') ?>
+    <?= UISeparator::drawUISeparator(className: 'footer__bottom-line') ?>
 
     <div class="footer__bottom-info">
         <p class="footer__copyright">© <?= $e($data['company']) ?> <?= (int)$data['year'] ?></p>

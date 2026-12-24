@@ -9,16 +9,16 @@
  */
 
 use Simflex\Core\Admin\Page;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\Layout as TextInput;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainSize;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainTheme;
-use Simflex\Core\Layout\Components\UI\Tooltip\TooltipMain\Layout as Tooltip;
-use Simflex\Core\Layout\Components\UI\Tooltip\TooltipMain\TooltipMainPosition;
-use Simflex\Core\Layout\Components\UI\Tooltip\TooltipMain\TooltipMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\Layout as TextInput;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainSize;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainTheme;
+use Simflex\Core\Layout\Components\UI\UITooltip\UITooltipMain\Layout as Tooltip;
+use Simflex\Core\Layout\Components\UI\UITooltip\UITooltipMain\UITooltipMainPosition;
+use Simflex\Core\Layout\Components\UI\UITooltip\UITooltipMain\UITooltipMainTheme;
 use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersAvatar\PartsPlaceholdersAvatarSize;
 use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersAvatar\Layout as Placeholder;
 use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersAvatar\PartsPlaceholdersAvatarTheme;
@@ -26,22 +26,22 @@ use Simflex\Core\System\Container;
 
 $theme = $page->getTheme();
 $isDark = $theme === Page::THEME_DARK;
-$buttonTheme = ButtonMainTheme::from($theme);
-$tooltipTheme = TooltipMainTheme::from($theme);
+$buttonTheme = UIButtonsMainTheme::from($theme);
+$tooltipTheme = UITooltipMainTheme::from($theme);
 $user = Container::getUser();
 $userName = (string)($user?->name ?: $user?->login);
 $isCollapsed = $page->isMenuCollapsed();
-$action = fn(string $icon, string $label, array $attributes) => Tooltip::drawTooltipMain(
-    Button::drawButtonMain(
+$action = fn(string $icon, string $label, array $attributes) => Tooltip::drawUITooltipMain(
+    Button::drawUIButtonsMain(
         className: 'menu-actions__button',
         icon: $icon,
-        style: ButtonMainStyle::Secondary,
-        size: ButtonMainSize::Small,
+        style: UIButtonsMainStyle::Secondary,
+        size: UIButtonsMainSize::Small,
         theme: $buttonTheme,
         attributes: $attributes + ['aria-label' => $label],
     ),
     $label,
-    position: TooltipMainPosition::Bottom,
+    position: UITooltipMainPosition::Bottom,
     theme: $tooltipTheme,
     className: 'menu-actions__item',
 );
@@ -50,11 +50,11 @@ $action = fn(string $icon, string $label, array $attributes) => Tooltip::drawToo
        aria-label="Меню админки">
     <div class="menu__head">
         <?= $page->drawLogo('menu__logo', Page::url(''), isHomeLink: true) ?>
-        <?= Button::drawButtonMain(
+        <?= Button::drawUIButtonsMain(
             className: 'menu__collapse',
             icon: 'chevron-m-left',
-            style: ButtonMainStyle::Secondary,
-            size: ButtonMainSize::Small,
+            style: UIButtonsMainStyle::Secondary,
+            size: UIButtonsMainSize::Small,
             theme: $buttonTheme,
             attributes: [
                 'aria-label' => $isCollapsed ? 'Развернуть меню' : 'Свернуть меню',
@@ -62,20 +62,20 @@ $action = fn(string $icon, string $label, array $attributes) => Tooltip::drawToo
                 'data-sf-menu-collapse' => '',
             ],
         ) ?>
-        <?= Button::drawButtonMain(
+        <?= Button::drawUIButtonsMain(
             className: 'menu__close',
             icon: 'close',
-            style: ButtonMainStyle::Secondary,
-            size: ButtonMainSize::Small,
+            style: UIButtonsMainStyle::Secondary,
+            size: UIButtonsMainSize::Small,
             theme: $buttonTheme,
             attributes: ['aria-label' => 'Закрыть меню', 'data-sf-menu-close' => ''],
         ) ?>
     </div>
     <div class="menu__search">
-        <?= TextInput::drawInputMain(
+        <?= TextInput::drawUIInputsMain(
             placeholder: 'Поиск',
-            size: InputMainSize::Small,
-            theme: InputMainTheme::from($theme),
+            size: UIInputsMainSize::Small,
+            theme: UIInputsMainTheme::from($theme),
             icon: 'search',
             id: 'sf-menu-search',
             attributes: ['data-sf-menu-search' => '', 'autocomplete' => 'off', 'aria-label' => 'Поиск по меню'],

@@ -5,7 +5,7 @@ namespace Simflex\Core\Layout\Components\Info\InfoLegal\InfoLegalCard;
 use Simflex\Core\Layout\LayoutBase;
 
 /**
- * Карточка юридического документа (Figma: Legal/card): маркер UI/Marker с иконкой файла, название, описание, дата и
+ * Карточка юридического документа (Figma: Legal/card): маркер UI/UIMarker/UIMarkerMain с иконкой файла, название, описание, дата и
  * стрелка. Вся карточка — ссылка; при наведении и нажатии стрелка «вверх-вправо» меняется на «вправо».
  *
  * Классы-связи с Figma: .info-legal-card, __marker (main), __text, __title, __date, __arrow.

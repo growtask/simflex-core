@@ -9,22 +9,22 @@
 use Simflex\Core\Layout\Components\Base\BaseModal\BaseModalMain\Layout as BaseModalMain;
 use Simflex\Core\Layout\Components\Base\BaseModal\BaseModalMain\BaseModalMainSize;
 use Simflex\Core\Layout\Components\Base\BaseModal\BaseModalMain\BaseModalMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
 
 $theme = BaseModalMainTheme::from($theme);
-$buttonTheme = ButtonMainTheme::from($theme->value);
-$footer = Button::drawButtonMain(
+$buttonTheme = UIButtonsMainTheme::from($theme->value);
+$footer = Button::drawUIButtonsMain(
     text: 'Отмена',
-    style: ButtonMainStyle::Gray,
-    size: ButtonMainSize::Medium,
+    style: UIButtonsMainStyle::Gray,
+    size: UIButtonsMainSize::Medium,
     theme: $buttonTheme,
-) . Button::drawButtonMain(
+) . Button::drawUIButtonsMain(
     text: 'Подтвердить',
-    style: ButtonMainStyle::Primary,
-    size: ButtonMainSize::Medium,
+    style: UIButtonsMainStyle::Primary,
+    size: UIButtonsMainSize::Medium,
     theme: $buttonTheme,
 );
 

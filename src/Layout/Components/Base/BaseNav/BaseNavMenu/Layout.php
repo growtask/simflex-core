@@ -2,8 +2,8 @@
 
 namespace Simflex\Core\Layout\Components\Base\BaseNav\BaseNavMenu;
 
-use Simflex\Core\Layout\Components\UI\Button\ButtonSocialSmall\ButtonSocialSmallNetwork;
-use Simflex\Core\Layout\Components\UI\Link\LinkContact\LinkContactType;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsSocialSmall\UIButtonsSocialSmallNetwork;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksContact\UILinksContactType;
 use Simflex\Core\Layout\LayoutBase;
 
 /**
@@ -16,8 +16,8 @@ class Layout extends LayoutBase
     /**
      * @param list<array<string, mixed>> $items Пункты для BaseNavMenuList::drawBaseNavMenuList()
      * @param string $location Город (вкладка с иконкой «marker»), пусто — без города
-     * @param list<array{type: LinkContactType, value: string, text?: string}> $contacts Контакты
-     * @param list<array{network: ButtonSocialSmallNetwork, href: string}> $socials Соцсети
+     * @param list<array{type: UILinksContactType, value: string, text?: string}> $contacts Контакты
+     * @param list<array{network: UIButtonsSocialSmallNetwork, href: string}> $socials Соцсети
      * @param string $buttonText Текст кнопки, пусто — без кнопки
      * @param string $buttonLink Адрес кнопки; пусто — кнопка без перехода (открывает форму через атрибуты $buttonAttributes)
      * @param array<string, mixed> $buttonAttributes Атрибуты кнопки

@@ -2,7 +2,7 @@
 
 namespace Simflex\Core\Layout\Components\Parts\PartsStates;
 
-use Simflex\Core\Layout\Components\UI\Marker\MarkerStyle;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\UIMarkerMainStyle;
 use Simflex\Core\Layout\LayoutBase;
 
 /**
@@ -43,7 +43,7 @@ class Layout extends LayoutBase
         string      $className = '',
         array       $attributes = [],
         string      $icon = '',
-        ?MarkerStyle $markerStyle = null
+        ?UIMarkerMainStyle $markerStyle = null
     ): string {
         $titleTag = in_array($titleTag, ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'], true) ? $titleTag : 'h2';
 

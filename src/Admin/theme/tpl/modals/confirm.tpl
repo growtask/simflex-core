@@ -7,26 +7,26 @@
 
 use Simflex\Core\Layout\Components\Base\BaseModal\BaseModalMain\Layout as Modal;
 use Simflex\Core\Layout\Components\Base\BaseModal\BaseModalMain\BaseModalMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
 
-$buttonTheme = ButtonMainTheme::from($page->getTheme());
+$buttonTheme = UIButtonsMainTheme::from($page->getTheme());
 ?>
 <?= Modal::drawBaseModalMain(
     id: 'sf-modal-confirm',
     title: 'Подтвердите действие',
     text: ' ',
-    footer: Button::drawButtonMain(
+    footer: Button::drawUIButtonsMain(
         text: 'Да',
-        size: ButtonMainSize::Small,
+        size: UIButtonsMainSize::Small,
         theme: $buttonTheme,
         attributes: ['data-sf-confirm' => 'yes'],
-    ) . Button::drawButtonMain(
+    ) . Button::drawUIButtonsMain(
         text: 'Отмена',
-        style: ButtonMainStyle::Outline,
-        size: ButtonMainSize::Small,
+        style: UIButtonsMainStyle::Outline,
+        size: UIButtonsMainSize::Small,
         theme: $buttonTheme,
         attributes: ['data-sf-confirm' => 'no'],
     ),

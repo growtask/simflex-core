@@ -3,11 +3,11 @@
 namespace Simflex\Core\Extensions\Alert;
 
 use Simflex\Core\Http\Assets;
-use Simflex\Core\Layout\Components\UI\Feedback\FeedbackNotice\Layout as Notice;
-use Simflex\Core\Layout\Components\UI\Feedback\FeedbackNotice\FeedbackNoticeStyle;
-use Simflex\Core\Layout\Components\UI\Feedback\FeedbackNotice\FeedbackNoticeTheme;
-use Simflex\Core\Layout\Components\UI\Feedback\FeedbackToast\Layout as Toast;
-use Simflex\Core\Layout\Components\UI\Feedback\FeedbackToast\FeedbackToastStyle;
+use Simflex\Core\Layout\Components\UI\UIFeedback\UIFeedbackNotice\Layout as Notice;
+use Simflex\Core\Layout\Components\UI\UIFeedback\UIFeedbackNotice\UIFeedbackNoticeStyle;
+use Simflex\Core\Layout\Components\UI\UIFeedback\UIFeedbackNotice\UIFeedbackNoticeTheme;
+use Simflex\Core\Layout\Components\UI\UIFeedback\UIFeedbackToast\Layout as Toast;
+use Simflex\Core\Layout\Components\UI\UIFeedback\UIFeedbackToast\UIFeedbackToastStyle;
 use Simflex\Core\Http\PageAssets;
 use Simflex\Core\Http\View;
 use Simflex\Core\System\Container;
@@ -191,15 +191,15 @@ class Alert
             foreach (self::$s[''][$section] ?? [] as $message) {
                 $text = trim(html_entity_decode(strip_tags((string)$message)));
                 if ($section === 'success') {
-                    $toasts .= Toast::drawFeedbackToast($text, FeedbackToastStyle::Success, icon: true, timer: true);
+                    $toasts .= Toast::drawUIFeedbackToast($text, UIFeedbackToastStyle::Success, icon: true, timer: true);
                     continue;
                 }
                 [$style, $title] = match ($section) {
-                    'error' => [FeedbackNoticeStyle::Error, 'Ошибка'],
-                    'warning' => [FeedbackNoticeStyle::Alert, 'Внимание'],
-                    default => [FeedbackNoticeStyle::Info, 'Информация'],
+                    'error' => [UIFeedbackNoticeStyle::Error, 'Ошибка'],
+                    'warning' => [UIFeedbackNoticeStyle::Alert, 'Внимание'],
+                    default => [UIFeedbackNoticeStyle::Info, 'Информация'],
                 };
-                $notices .= Notice::drawFeedbackNotice($title, $text, $style, FeedbackNoticeTheme::from($theme), close: true);
+                $notices .= Notice::drawUIFeedbackNotice($title, $text, $style, UIFeedbackNoticeTheme::from($theme), close: true);
             }
             self::$s[''][$section] = [];
         }

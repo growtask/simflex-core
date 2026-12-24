@@ -7,7 +7,7 @@ use Simflex\Core\Layout\LayoutBase;
 /**
  * Строка с действием (Figma: Promo/Fixed/cta): маркер с иконкой, текст и стрелка. Короткий путь к полезному делу под
  * событиями: прайс-лист, контакт, подписка. С адресом выводится ссылка, без него - кнопка (действие делает код сайта,
- * например `data-modal` в attributes). Состояния static, hover и press - CSS (цвета как у Tab/TabMain filled).
+ * например `data-modal` в attributes). Состояния static, hover и press - CSS (цвета как у UITabs/UITabsMain filled).
  * Без текста компонент ничего не выводит.
  *
  * Классы-связи с Figma: .fixed-cta (cta), __marker (marker), __icon (icon), __text (текст), __arrow (arrow).

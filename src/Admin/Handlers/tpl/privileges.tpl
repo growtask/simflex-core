@@ -6,9 +6,9 @@
  */
 
 use Simflex\Core\Admin\Page;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchToggle\Layout as Toggle;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchToggle\SwitchToggleSize;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchToggle\SwitchToggleTheme;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesToggle\Layout as Toggle;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesToggle\UISwitchesToggleSize;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesToggle\UISwitchesToggleTheme;
 
 $theme = Page::get()->getTheme();
 ?>
@@ -36,11 +36,11 @@ $theme = Page::get()->getTheme();
                 ?>
                 <tr class="tr privilege-table__row" data-privilege="<?= htmlspecialchars($row['name']) ?>">
                     <td class="td" data-label="Активно">
-                        <?= Toggle::drawSwitchToggle(
+                        <?= Toggle::drawUISwitchesToggle(
                             className: 'privilege-table__switch',
                             icon: false,
-                            size: SwitchToggleSize::Small,
-                            theme: SwitchToggleTheme::from($theme),
+                            size: UISwitchesToggleSize::Small,
+                            theme: UISwitchesToggleTheme::from($theme),
                             attributes: $attributes,
                         ) ?>
                     </td>

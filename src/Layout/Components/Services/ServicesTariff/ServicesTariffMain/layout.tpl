@@ -1,13 +1,13 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\UI\Badge\BadgeStyle;
-use Simflex\Core\Layout\Components\UI\Badge\Layout as Badge;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Tooltip\TooltipInfo\Layout as TooltipInfo;
-use Simflex\Core\Layout\Components\UI\Tooltip\TooltipMain\TooltipMainTheme;
+use Simflex\Core\Layout\Components\UI\UIBadges\UIBadgesMain\UIBadgesMainStyle;
+use Simflex\Core\Layout\Components\UI\UIBadges\UIBadgesMain\Layout as UIBadgesMain;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UITooltip\UITooltipInfo\Layout as UITooltipInfo;
+use Simflex\Core\Layout\Components\UI\UITooltip\UITooltipMain\UITooltipMainTheme;
 
 $esc = static fn($value): string => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 $h = 'h' . $data['headingLevel'];
@@ -35,7 +35,7 @@ $attrs = $data['attributes'] + ($data['disabled'] ? ['aria-disabled' => 'true'] 
         <div class="tariff__top">
             <<?= $h ?> class="tariff__name"><?= $esc($data['name']) ?></<?= $h ?>>
             <?php if ($data['label'] !== ''): ?>
-                <?= Badge::drawBadge(className: 'tariff__label', text: $esc($data['label']), style: BadgeStyle::PrimaryLight) ?>
+                <?= UIBadgesMain::drawUIBadgesMain(className: 'tariff__label', text: $esc($data['label']), style: UIBadgesMainStyle::PrimaryLight) ?>
             <?php endif; ?>
         </div>
         <?php if ($data['description'] !== ''): ?>
@@ -62,19 +62,19 @@ $attrs = $data['attributes'] + ($data['disabled'] ? ['aria-disabled' => 'true'] 
                         <?php endif; ?>
                     </span>
                     <?php if (($feature['hint'] ?? '') !== ''): ?>
-                        <?= TooltipInfo::drawTooltipInfo($esc($feature['hint']), TooltipMainTheme::from($data['theme']), label: 'Подробнее: ' . $esc($feature['text'])) ?>
+                        <?= UITooltipInfo::drawUITooltipInfo($esc($feature['hint']), UITooltipMainTheme::from($data['theme']), label: 'Подробнее: ' . $esc($feature['text'])) ?>
                     <?php endif; ?>
                 </li>
             <?php endforeach; ?>
         </ul>
     <?php endif; ?>
     <?php if ($data['buttonText'] !== ''): ?>
-        <?= Button::drawButtonMain(
+        <?= Button::drawUIButtonsMain(
             className: 'tariff__button',
             text: $esc($data['buttonText']),
             link: $data['buttonLink'],
-            style: $data['featured'] ? ButtonMainStyle::Primary : ButtonMainStyle::Gray,
-            theme: ButtonMainTheme::from($data['theme']),
+            style: $data['featured'] ? UIButtonsMainStyle::Primary : UIButtonsMainStyle::Gray,
+            theme: UIButtonsMainTheme::from($data['theme']),
             attributes: $data['buttonAttributes'],
             disabled: $data['disabled'],
         ) ?>

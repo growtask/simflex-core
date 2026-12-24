@@ -2,12 +2,12 @@
 /** @var array $data */
 
 use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersImg\Layout as PartsPlaceholdersImg;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\Layout as ButtonIcon;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\ButtonIconSmallTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\Layout as ButtonIcon;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\UIButtonsIconSmallTheme;
 
 $esc = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 $classes = ['fixed-event', "fixed-event-kind_{$data['kind']}", "fixed-event-theme_{$data['theme']}", $data['className'] ?? ''];
@@ -19,7 +19,7 @@ if ($data['unread']) {
     $attrs['data-unread'] = '';
 }
 $dark = $data['theme'] === 'dark';
-$buttonTheme = $dark ? ButtonMainTheme::Dark : ButtonMainTheme::Light;
+$buttonTheme = $dark ? UIButtonsMainTheme::Dark : UIButtonsMainTheme::Light;
 ?>
 <article class="<?= $esc(implode(' ', array_filter($classes))) ?>" <?= buildAttrs($attrs) ?>>
     <?php if ($data['image'] !== ''): ?>
@@ -39,11 +39,11 @@ $buttonTheme = $dark ? ButtonMainTheme::Dark : ButtonMainTheme::Light;
             <span class="fixed-event__unread" role="img" aria-label="Не прочитано"></span>
         <?php endif; ?>
         <?php if ($data['close']): ?>
-            <?= ButtonIcon::drawButtonIconSmall(
+            <?= ButtonIcon::drawUIButtonsIconSmall(
                 icon: 'close',
                 label: $data['closeLabel'],
                 className: 'fixed-event__close',
-                theme: $dark ? ButtonIconSmallTheme::Dark : ButtonIconSmallTheme::Light,
+                theme: $dark ? UIButtonsIconSmallTheme::Dark : UIButtonsIconSmallTheme::Light,
                 attributes: ['data-fixed-event-close' => '']
             ) ?>
         <?php endif; ?>
@@ -61,12 +61,12 @@ $buttonTheme = $dark ? ButtonMainTheme::Dark : ButtonMainTheme::Light;
     <?php if ($data['actions']): ?>
         <div class="fixed-event__actions">
             <?php foreach ($data['actions'] as $i => $action): ?>
-                <?= Button::drawButtonMain(
+                <?= Button::drawUIButtonsMain(
                     className: 'fixed-event__action',
                     text: $esc($action['text']),
                     link: (string)($action['link'] ?? ''),
-                    style: $i === 0 ? ButtonMainStyle::Primary : ButtonMainStyle::Secondary,
-                    size: ButtonMainSize::Small,
+                    style: $i === 0 ? UIButtonsMainStyle::Primary : UIButtonsMainStyle::Secondary,
+                    size: UIButtonsMainSize::Small,
                     theme: $buttonTheme,
                     attributes: ($action['attributes'] ?? []) + ($i === 0 ? ['data-fixed-event-link' => ''] : [])
                 ) ?>

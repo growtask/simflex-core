@@ -7,8 +7,8 @@ use Simflex\Core\Layout\Components\Base\BaseItems\BaseItemsBenefit\Layout as Ben
 use Simflex\Core\Layout\Components\Base\BaseSlider\BaseSliderMain\Layout as Slider;
 use Simflex\Core\Layout\Components\Base\BaseSlider\BaseSliderMain\BaseSliderMainTheme;
 use Simflex\Core\Layout\Components\Base\BaseSlider\BaseSliderMain\BaseSliderMainType;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
 
 $esc = static fn($value): string => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 $scroll = $data['style'] === 'scroll';
@@ -53,11 +53,11 @@ $classes = ['steps', "steps_style_{$data['style']}", "steps-theme_{$data['theme'
     <?php endif; ?>
     <?php if ($data['actionText'] !== ''): ?>
         <div class="steps__footer">
-            <?= Button::drawButtonMain(
+            <?= Button::drawUIButtonsMain(
                 className: 'steps__action',
                 text: $esc($data['actionText']),
                 link: $data['actionLink'],
-                theme: ButtonMainTheme::from($data['theme']),
+                theme: UIButtonsMainTheme::from($data['theme']),
                 attributes: $data['actionAttributes'],
             ) ?>
         </div>

@@ -21,41 +21,41 @@ use Simflex\Core\Admin\Page;
 use Simflex\Core\Layout\Components\Base\BaseModal\BaseModalMain\Layout as Modal;
 use Simflex\Core\Layout\Components\Base\BaseModal\BaseModalMain\BaseModalMainSize;
 use Simflex\Core\Layout\Components\Base\BaseModal\BaseModalMain\BaseModalMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Badge\BadgeStyle;
-use Simflex\Core\Layout\Components\UI\Badge\Layout as Badge;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\ButtonIconSmallTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\Layout as ButtonIcon;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchCheckbox\SwitchCheckboxTheme;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchCheckbox\Layout as Checkbox;
-use Simflex\Core\Layout\Components\UI\Dropdown\DropdownMain\DropdownMainTheme;
-use Simflex\Core\Layout\Components\UI\Dropdown\DropdownMain\Layout as Dropdown;
-use Simflex\Core\Layout\Components\UI\Link\LinkMain\Layout as Link;
-use Simflex\Core\Layout\Components\UI\Link\LinkMain\LinkMainSize;
-use Simflex\Core\Layout\Components\UI\Link\LinkMain\LinkMainTheme;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchSortButton\Layout as SortButton;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchSortButton\SwitchSortButtonStyle;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchSortButton\SwitchSortButtonTheme;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchSort\SwitchSortDirection;
-use Simflex\Core\Layout\Components\UI\Tag\Layout as Tag;
-use Simflex\Core\Layout\Components\UI\Tag\TagSize;
-use Simflex\Core\Layout\Components\UI\Tag\TagStyle;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\Layout as Tab;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainStyle;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainTheme;
-use Simflex\Core\Layout\Components\UI\Tag\TagTheme;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\Layout as TextInput;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainSize;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainTheme;
-use Simflex\Core\Layout\Components\UI\Tooltip\TooltipMain\Layout as Tooltip;
-use Simflex\Core\Layout\Components\UI\Tooltip\TooltipMain\TooltipMainPosition;
-use Simflex\Core\Layout\Components\UI\Tooltip\TooltipMain\TooltipMainSide;
-use Simflex\Core\Layout\Components\UI\Tooltip\TooltipMain\TooltipMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIBadges\UIBadgesMain\UIBadgesMainStyle;
+use Simflex\Core\Layout\Components\UI\UIBadges\UIBadgesMain\Layout as UIBadgesMain;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\UIButtonsIconSmallTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\Layout as ButtonIcon;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesCheckBox\UISwitchesCheckBoxTheme;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesCheckBox\Layout as Checkbox;
+use Simflex\Core\Layout\Components\UI\UIDropdown\UIDropdownMain\UIDropdownMainTheme;
+use Simflex\Core\Layout\Components\UI\UIDropdown\UIDropdownMain\Layout as Dropdown;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksMain\Layout as Link;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksMain\UILinksMainSize;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksMain\UILinksMainTheme;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesSortButton\Layout as SortButton;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesSortButton\UISwitchesSortButtonStyle;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesSortButton\UISwitchesSortButtonTheme;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesSort\UISwitchesSortDirection;
+use Simflex\Core\Layout\Components\UI\UITags\UITagsMain\Layout as UITagsMain;
+use Simflex\Core\Layout\Components\UI\UITags\UITagsMain\UITagsMainSize;
+use Simflex\Core\Layout\Components\UI\UITags\UITagsMain\UITagsMainStyle;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\Layout as Tab;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainStyle;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainTheme;
+use Simflex\Core\Layout\Components\UI\UITags\UITagsMain\UITagsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\Layout as TextInput;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainSize;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainTheme;
+use Simflex\Core\Layout\Components\UI\UITooltip\UITooltipMain\Layout as Tooltip;
+use Simflex\Core\Layout\Components\UI\UITooltip\UITooltipMain\UITooltipMainPosition;
+use Simflex\Core\Layout\Components\UI\UITooltip\UITooltipMain\UITooltipMainSide;
+use Simflex\Core\Layout\Components\UI\UITooltip\UITooltipMain\UITooltipMainTheme;
 
-$buttonTheme = ButtonMainTheme::from($theme);
+$buttonTheme = UIButtonsMainTheme::from($theme);
 $fields = array_filter($this->fields, fn(Field $field) => $field->isVisible);
 // главная колонка растягивается (минимум 280 px): поле с width 1, колонка дерева или первая текстовая
 $mainName = $treeName;
@@ -100,10 +100,10 @@ $columnClasses = fn(Field $field, string $base) => implode(' ', array_filter([
 
 echo Page::get()->drawPageHead(
     $this->title,
-    $this->canAdd ? Button::drawButtonMain(
+    $this->canAdd ? Button::drawUIButtonsMain(
         text: 'Добавить',
         link: '?action=form',
-        size: ButtonMainSize::Small,
+        size: UIButtonsMainSize::Small,
         theme: $buttonTheme,
         iconLeft: 'plus',
     ) : '',
@@ -130,29 +130,29 @@ echo Page::get()->drawPageHead(
                     ];
                 }
                 ?>
-                <?= Dropdown::drawDropdownMainMenu(
-                    Tab::drawTabMain(
+                <?= Dropdown::drawUIDropdownMainMenu(
+                    Tab::drawUITabsMain(
                         className: 'table-scope__trigger',
                         text: htmlspecialchars($searchScope === '' ? 'Везде'
                             : strip_tags($searchFields[$searchScope]->label)),
                         iconRight: 'chevron-s-down',
-                        style: TabMainStyle::Outline,
-                        theme: TabMainTheme::from($theme),
+                        style: UITabsMainStyle::Outline,
+                        theme: UITabsMainTheme::from($theme),
                         attributes: ['type' => 'button', 'title' => 'Где искать'],
                     ),
                     $scopeItems,
-                    theme: DropdownMainTheme::from($theme),
+                    theme: UIDropdownMainTheme::from($theme),
                     side: 'left',
                     label: 'Где искать',
                     className: 'table-scope',
                 ) ?>
             <?php endif; ?>
             <?php if ($hasSearch): ?>
-                <?= TextInput::drawInputMain(
+                <?= TextInput::drawUIInputsMain(
                     className: 'table-toolbar__search',
                     placeholder: 'Поиск',
-                    size: InputMainSize::Medium,
-                    theme: InputMainTheme::from($theme),
+                    size: UIInputsMainSize::Medium,
+                    theme: UIInputsMainTheme::from($theme),
                     icon: 'search',
                     id: 'sf-list-search',
                     attributes: [
@@ -167,10 +167,10 @@ echo Page::get()->drawPageHead(
             <?php endif; ?>
             <?php if ($this->isFilter): ?>
                 <span class="table-toolbar__filters">
-                    <?= Button::drawButtonMain(
+                    <?= Button::drawUIButtonsMain(
                         className: 'table-toolbar__filters-button',
-                        style: ButtonMainStyle::Secondary,
-                        size: ButtonMainSize::Medium,
+                        style: UIButtonsMainStyle::Secondary,
+                        size: UIButtonsMainSize::Medium,
                         theme: $buttonTheme,
                         attributes: [
                             'data-modal' => 'sf-modal-filters',
@@ -180,10 +180,10 @@ echo Page::get()->drawPageHead(
                         iconLeft: 'filter',
                     ) ?>
                     <?php if ($filters): ?>
-                        <?= Badge::drawBadge(
+                        <?= UIBadgesMain::drawUIBadgesMain(
                             className: 'table-toolbar__filters-count',
                             text: (string)count($filters),
-                            style: BadgeStyle::Primary,
+                            style: UIBadgesMainStyle::Primary,
                             attributes: ['aria-hidden' => 'true'],
                         ) ?>
                     <?php endif; ?>
@@ -197,11 +197,11 @@ echo Page::get()->drawPageHead(
             <span class="th-tags__title">Фильтры:</span>
             <div class="th-tags__list">
                 <?php foreach ($tags as $tag): ?>
-                    <?= Tag::drawTag(
+                    <?= UITagsMain::drawUITagsMain(
                         text: htmlspecialchars(strip_tags($tag['label']) . ': ' . $tag['value']),
-                        style: TagStyle::Secondary,
-                        size: TagSize::ExtraSmall,
-                        theme: TagTheme::from($theme),
+                        style: UITagsMainStyle::Secondary,
+                        size: UITagsMainSize::ExtraSmall,
+                        theme: UITagsMainTheme::from($theme),
                         attributes: ['data-sf-filter-reset' => $tag['reset']],
                         close: true,
                         closeLabel: 'Сбросить фильтр «' . strip_tags($tag['label']) . '»',
@@ -209,11 +209,11 @@ echo Page::get()->drawPageHead(
                 <?php endforeach; ?>
                 <a class="th-tags__clear-tag" href="?action=filterReset">Убрать всё</a>
             </div>
-            <?= ButtonIcon::drawButtonIconSmall(
+            <?= ButtonIcon::drawUIButtonsIconSmall(
                 icon: 'close',
                 label: 'Сбросить все фильтры',
                 className: 'th-tags__clear',
-                theme: ButtonIconSmallTheme::from($theme),
+                theme: UIButtonsIconSmallTheme::from($theme),
                 link: '?action=filterReset',
             ) ?>
         </div>
@@ -224,16 +224,16 @@ echo Page::get()->drawPageHead(
             <thead>
             <tr class="thr">
                 <th class="th th_select" scope="col">
-                    <?= Checkbox::drawSwitchCheckbox(
+                    <?= Checkbox::drawUISwitchesCheckBox(
                         className: 'th__check',
-                        theme: SwitchCheckboxTheme::from($theme),
+                        theme: UISwitchesCheckBoxTheme::from($theme),
                         attributes: ['data-sf-select-all' => '', 'aria-label' => 'Выбрать все записи'],
                     ) ?>
                 </th>
                 <?php foreach ($fields as $field): ?>
                     <?php
-                    $direction = $field->name !== $sortColumn ? SwitchSortDirection::None
-                        : ($this->isSortDesc() ? SwitchSortDirection::Descending : SwitchSortDirection::Ascending);
+                    $direction = $field->name !== $sortColumn ? UISwitchesSortDirection::None
+                        : ($this->isSortDesc() ? UISwitchesSortDirection::Descending : UISwitchesSortDirection::Ascending);
                     ?>
                     <th class="<?= $columnClasses($field, 'th') ?>" scope="col"
                         <?php if ($field->isSortable): ?>aria-sort="<?= $direction->value ?>"<?php endif; ?>
@@ -242,12 +242,12 @@ echo Page::get()->drawPageHead(
                             <?php $label = htmlspecialchars(strip_tags($field->label)); ?>
                             <?php if ($field->help !== ''): ?>
                                 <?php // подсказка — при наведении на название и фокусе на нём ?>
-                                <?= Tooltip::drawTooltipMain(
+                                <?= Tooltip::drawUITooltipMain(
                                     '<span class="th__label th__label_help" tabindex="0">' . $label . '</span>',
                                     strip_tags($field->help),
-                                    TooltipMainPosition::Top,
-                                    TooltipMainSide::Left,
-                                    theme: TooltipMainTheme::from($theme),
+                                    UITooltipMainPosition::Top,
+                                    UITooltipMainSide::Left,
+                                    theme: UITooltipMainTheme::from($theme),
                                     className: 'th__help',
                                 ) ?>
                             <?php else: ?>
@@ -256,17 +256,17 @@ echo Page::get()->drawPageHead(
                             <?php
                             // сортировка (th-actions): один шеврон — серый без сортировки, акцентный по этой
                             // колонке (вверх — по возрастанию, вниз — по убыванию); клик — следующее направление
-                            $isAscending = $direction === SwitchSortDirection::Ascending;
+                            $isAscending = $direction === UISwitchesSortDirection::Ascending;
                             ?>
                             <?php if ($field->isSortable): ?>
-                            <?= SortButton::drawSwitchSortButton(
+                            <?= SortButton::drawUISwitchesSortButton(
                                 up: $isAscending,
                                 label: strip_tags($field->label) . ': сортировать по '
                                     . ($isAscending ? 'убыванию' : 'возрастанию'),
                                 link: '?o=' . rawurlencode($field->name) . '&d=' . ($isAscending ? '1' : '0'),
-                                active: $direction !== SwitchSortDirection::None,
-                                style: SwitchSortButtonStyle::Line,
-                                theme: SwitchSortButtonTheme::from($theme),
+                                active: $direction !== UISwitchesSortDirection::None,
+                                style: UISwitchesSortButtonStyle::Line,
+                                theme: UISwitchesSortButtonTheme::from($theme),
                                 className: 'th__sort',
                             ) ?>
                             <?php endif; ?>
@@ -275,11 +275,11 @@ echo Page::get()->drawPageHead(
                             <?php endif; ?>
                             <?php if (($field->isSortable && $field->name === $sortedColumn)
                                 || isset($filterValues[$field->name])): ?>
-                                <?= ButtonIcon::drawButtonIconSmall(
+                                <?= ButtonIcon::drawUIButtonsIconSmall(
                                     icon: 'close',
                                     label: 'Сбросить сортировку и фильтр колонки «' . strip_tags($field->label) . '»',
                                     className: 'th__reset',
-                                    theme: ButtonIconSmallTheme::from($theme),
+                                    theme: UIButtonsIconSmallTheme::from($theme),
                                     link: '?' . http_build_query(['action' => 'columnReset', 'column' => $field->name]),
                                 ) ?>
                             <?php endif; ?>
@@ -297,9 +297,9 @@ echo Page::get()->drawPageHead(
                 <tr class="tr table__body-row<?= (int)$id === $highlightId ? ' tr_saved' : '' ?>"
                     data-id="<?= htmlspecialchars((string)$id) ?>">
                     <td class="td td_select table-data-select">
-                        <?= Checkbox::drawSwitchCheckbox(
+                        <?= Checkbox::drawUISwitchesCheckBox(
                             className: 'td__check',
-                            theme: SwitchCheckboxTheme::from($theme),
+                            theme: UISwitchesCheckBoxTheme::from($theme),
                             attributes: [
                                 'name' => 'row[]',
                                 'value' => (string)$id,
@@ -335,18 +335,18 @@ echo Page::get()->drawPageHead(
                     <?= $isFiltered ? 'Измените условия поиска или сбросьте фильтры.' : 'Добавьте первую запись раздела.' ?>
                 </p>
                 <?php if ($isFiltered): ?>
-                    <?= Button::drawButtonMain(
+                    <?= Button::drawUIButtonsMain(
                         text: 'Сбросить фильтры',
                         link: '?action=filterReset',
-                        style: ButtonMainStyle::Secondary,
-                        size: ButtonMainSize::Small,
+                        style: UIButtonsMainStyle::Secondary,
+                        size: UIButtonsMainSize::Small,
                         theme: $buttonTheme,
                     ) ?>
                 <?php elseif ($this->canAdd): ?>
-                    <?= Button::drawButtonMain(
+                    <?= Button::drawUIButtonsMain(
                         text: 'Добавить',
                         link: '?action=form',
-                        size: ButtonMainSize::Small,
+                        size: UIButtonsMainSize::Small,
                         theme: $buttonTheme,
                         iconLeft: 'plus',
                     ) ?>
@@ -386,22 +386,22 @@ echo Page::get()->drawPageHead(
         id: 'sf-modal-filters',
         title: 'Фильтры',
         content: '<div class="modal-filters" data-sf-filters-modal>' . $modalFilters . '</div>',
-        footer: Button::drawButtonMain(
+        footer: Button::drawUIButtonsMain(
             className: 'modal-filters__apply',
             text: 'Применить фильтры',
-            size: ButtonMainSize::Medium,
+            size: UIButtonsMainSize::Medium,
             theme: $buttonTheme,
             attributes: ['data-sf-filters-apply' => ''],
         ),
         size: BaseModalMainSize::Small,
         theme: BaseModalMainTheme::from($theme),
         className: 'modal-filters-window',
-        headAction: Link::drawLinkMain(
+        headAction: Link::drawUILinksMain(
             className: 'modal-filters__reset',
             text: 'Сбросить',
             href: '?action=filterReset',
-            size: LinkMainSize::Small,
-            theme: LinkMainTheme::from($theme),
+            size: UILinksMainSize::Small,
+            theme: UILinksMainTheme::from($theme),
         ),
     ) ?>
 <?php endif; ?>

@@ -2,14 +2,14 @@
 
 namespace Simflex\Core\Layout\Components\Base\BaseForm\BaseFormResult;
 
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Marker\Layout as Marker;
-use Simflex\Core\Layout\Components\UI\Marker\MarkerSize;
-use Simflex\Core\Layout\Components\UI\Marker\MarkerStyle;
-use Simflex\Core\Layout\Components\UI\Marker\MarkerTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\Layout as UIMarkerMain;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\UIMarkerMainSize;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\UIMarkerMainStyle;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\UIMarkerMainTheme;
 use Simflex\Core\Layout\LayoutBase;
 
 /**
@@ -40,17 +40,17 @@ class Layout extends LayoutBase
         array $buttonAttributes = []
     ): string {
         $dark = $theme === BaseFormResultTheme::Dark;
-        $markerHtml = $marker ? Marker::drawMarker(
-            size: MarkerSize::Medium,
-            style: $style === BaseFormResultStyle::Success ? MarkerStyle::Success : MarkerStyle::Error,
-            theme: $dark ? MarkerTheme::Dark : MarkerTheme::Light,
+        $markerHtml = $marker ? UIMarkerMain::drawUIMarkerMain(
+            size: UIMarkerMainSize::Medium,
+            style: $style === BaseFormResultStyle::Success ? UIMarkerMainStyle::Success : UIMarkerMainStyle::Error,
+            theme: $dark ? UIMarkerMainTheme::Dark : UIMarkerMainTheme::Light,
         ) : '';
-        $buttonHtml = $buttonText !== '' ? Button::drawButtonMain(
+        $buttonHtml = $buttonText !== '' ? Button::drawUIButtonsMain(
             className: 'result__button',
             text: htmlspecialchars($buttonText),
-            style: ButtonMainStyle::Primary,
-            size: ButtonMainSize::Medium,
-            theme: $dark ? ButtonMainTheme::Dark : ButtonMainTheme::Light,
+            style: UIButtonsMainStyle::Primary,
+            size: UIButtonsMainSize::Medium,
+            theme: $dark ? UIButtonsMainTheme::Dark : UIButtonsMainTheme::Light,
             attributes: ['type' => 'button'] + $buttonAttributes,
         ) : '';
 

@@ -2,7 +2,7 @@
 
 namespace Simflex\Core\Admin;
 
-use Simflex\Core\Layout\Components\UI\Feedback\FeedbackNotice\FeedbackNoticeStyle;
+use Simflex\Core\Layout\Components\UI\UIFeedback\UIFeedbackNotice\UIFeedbackNoticeStyle;
 
 /**
  * Уровень уведомления админки (Notice): определяет оформление компонента Notice
@@ -13,12 +13,12 @@ enum NoticeLevel: string
     case Warning = 'warning';
     case Error = 'error';
 
-    public function getStyle(): FeedbackNoticeStyle
+    public function getStyle(): UIFeedbackNoticeStyle
     {
         return match ($this) {
-            self::Info => FeedbackNoticeStyle::Info,
-            self::Warning => FeedbackNoticeStyle::Alert,
-            self::Error => FeedbackNoticeStyle::Error,
+            self::Info => UIFeedbackNoticeStyle::Info,
+            self::Warning => UIFeedbackNoticeStyle::Alert,
+            self::Error => UIFeedbackNoticeStyle::Error,
         };
     }
 }

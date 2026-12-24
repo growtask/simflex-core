@@ -3,18 +3,18 @@
 
 use Simflex\Core\Layout\Components\Common\CommonHeader\Layout as CommonHeader;
 use Simflex\Core\Layout\Components\Common\CommonMobileMenu\Layout as CommonMobileMenu;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Link\LinkContact\LinkContactSize;
-use Simflex\Core\Layout\Components\UI\Link\LinkContact\LinkContactStyle;
-use Simflex\Core\Layout\Components\UI\Link\LinkContact\LinkContactType;
-use Simflex\Core\Layout\Components\UI\Link\LinkContact\Layout as Contact;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksContact\UILinksContactSize;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksContact\UILinksContactStyle;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksContact\UILinksContactType;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksContact\Layout as Contact;
 use Simflex\Core\Layout\Components\Parts\PartsBrand\PartsBrandLogoAnim\Layout as PartsBrandLogoAnim;
-use Simflex\Core\Layout\Components\UI\Other\Separator\Layout as Separator;
-use Simflex\Core\Layout\Components\UI\Button\ButtonSocialSmall\Layout as Social;
-use Simflex\Core\Layout\Components\UI\Button\ButtonSocialSmall\ButtonSocialSmallNetwork;
-use Simflex\Core\Layout\Components\UI\Button\ButtonSocialSmall\ButtonSocialSmallSize;
+use Simflex\Core\Layout\Components\UI\UISeparator\Layout as UISeparator;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsSocialSmall\Layout as Social;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsSocialSmall\UIButtonsSocialSmallNetwork;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsSocialSmall\UIButtonsSocialSmallSize;
 
 $headerClasses = ['header', $data['className'] ?? ''];
 $hasCta = $data['buttonText'] !== '';
@@ -36,19 +36,19 @@ $drawBar = function (string $idPrefix, bool $fixed) use ($data, $hasCta, $ctaAtt
                     src: $data['logoSrc']
                 ) ?>
                 <?php if ($hasCta): ?>
-                    <?= Button::drawButtonMain(
+                    <?= Button::drawUIButtonsMain(
                         className: 'header__cta header__cta_top',
                         text: htmlspecialchars($data['buttonText']),
-                        style: ButtonMainStyle::Secondary,
-                        size: ButtonMainSize::Small,
+                        style: UIButtonsMainStyle::Secondary,
+                        size: UIButtonsMainSize::Small,
                         attributes: $ctaAttrs
                     ) ?>
                 <?php endif; ?>
-                <?= Button::drawButtonMain(
+                <?= Button::drawUIButtonsMain(
                     className: 'header__burger',
                     iconLeft: 'menu-2-line',
-                    style: ButtonMainStyle::Gray,
-                    size: ButtonMainSize::Medium,
+                    style: UIButtonsMainStyle::Gray,
+                    size: UIButtonsMainSize::Medium,
                     attributes: [
                         'aria-label' => 'Открыть меню',
                         'aria-haspopup' => 'dialog',
@@ -69,11 +69,11 @@ $drawBar = function (string $idPrefix, bool $fixed) use ($data, $hasCta, $ctaAtt
                     <?php if ($data['socials']): ?>
                         <div class="header__socials">
                             <?php foreach ($data['socials'] as $network => $href): ?>
-                                <?php if ($href !== '' && ButtonSocialSmallNetwork::tryFrom((string)$network)): ?>
-                                    <?= Social::drawButtonSocialSmall(
-                                        network: ButtonSocialSmallNetwork::from((string)$network),
+                                <?php if ($href !== '' && UIButtonsSocialSmallNetwork::tryFrom((string)$network)): ?>
+                                    <?= Social::drawUIButtonsSocialSmall(
+                                        network: UIButtonsSocialSmallNetwork::from((string)$network),
                                         href: $href,
-                                        size: ButtonSocialSmallSize::Small
+                                        size: UIButtonsSocialSmallSize::Small
                                     ) ?>
                                 <?php endif; ?>
                             <?php endforeach; ?>
@@ -82,31 +82,31 @@ $drawBar = function (string $idPrefix, bool $fixed) use ($data, $hasCta, $ctaAtt
                     <?php if ($data['phone'] !== '' || $data['email'] !== ''): ?>
                         <div class="header__contacts">
                             <?php if ($data['phone'] !== ''): ?>
-                                <?= Contact::drawLinkContact(
+                                <?= Contact::drawUILinksContact(
                                     text: $data['phone'],
                                     value: $data['phone'],
-                                    type: LinkContactType::Phone,
-                                    style: LinkContactStyle::Filled,
-                                    size: LinkContactSize::ExtraSmall
+                                    type: UILinksContactType::Phone,
+                                    style: UILinksContactStyle::Filled,
+                                    size: UILinksContactSize::ExtraSmall
                                 ) ?>
                             <?php endif; ?>
                             <?php if ($data['email'] !== ''): ?>
-                                <?= Contact::drawLinkContact(
+                                <?= Contact::drawUILinksContact(
                                     text: $data['email'],
                                     value: $data['email'],
-                                    type: LinkContactType::Email,
-                                    style: LinkContactStyle::Filled,
-                                    size: LinkContactSize::ExtraSmall
+                                    type: UILinksContactType::Email,
+                                    style: UILinksContactStyle::Filled,
+                                    size: UILinksContactSize::ExtraSmall
                                 ) ?>
                             <?php endif; ?>
                         </div>
                     <?php endif; ?>
                     <?php if ($hasCta): ?>
-                        <?= Button::drawButtonMain(
+                        <?= Button::drawUIButtonsMain(
                             className: 'header__cta',
                             text: htmlspecialchars($data['buttonText']),
-                            style: ButtonMainStyle::Secondary,
-                            size: ButtonMainSize::Small,
+                            style: UIButtonsMainStyle::Secondary,
+                            size: UIButtonsMainSize::Small,
                             attributes: $ctaAttrs
                         ) ?>
                     <?php endif; ?>
@@ -115,7 +115,7 @@ $drawBar = function (string $idPrefix, bool $fixed) use ($data, $hasCta, $ctaAtt
         </div>
         <div class="header__line">
             <div class="header__container">
-                <?= Separator::drawSeparator() ?>
+                <?= UISeparator::drawUISeparator() ?>
             </div>
         </div>
     </div>

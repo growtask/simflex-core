@@ -8,7 +8,7 @@ use Simflex\Core\Layout\Components\Services\ServicesTariff\ServicesTariffMain\Se
 use Simflex\Core\Layout\LayoutBase;
 
 /**
- * Блок тарифов (Figma Services/Tariff/list): переключатель периода «Помесячно | В год» (SelectorMain) и ряд карточек
+ * Блок тарифов (Figma Services/Tariff/list): переключатель периода «Помесячно | В год» (UISelectorMain) и ряд карточек
  * ServicesTariffMain через 24. Переключатель меняет цены сразу у всех тарифов (класс tariff-list_period_year). На FullHD и HD
  * тарифы в ряд, на планшете и телефоне — слайдер (swiper) с точками, листается свайпом
  */

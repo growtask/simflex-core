@@ -40,12 +40,12 @@
                 <p class="welcome-screen__card-desc">
                     Подробные руководства и API-документация помогут вам создавать потрясающие приложения.
                 </p>
-                <?= Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout::drawButtonMain(
+                <?= Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout::drawUIButtonsMain(
                     text: 'Читать',
                     link: 'http://sf.master.et9.ru:10580/home.html',
                     icon: 'arrow-right',
-                    size: \Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize::Small,
-                    iconPos: \Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainIconPos::Right,
+                    size: \Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize::Small,
+                    iconPos: \Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainIconPos::Right,
                     attributes: [
                         'target' => '_blank'
                     ]

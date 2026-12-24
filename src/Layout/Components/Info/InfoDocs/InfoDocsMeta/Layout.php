@@ -22,7 +22,7 @@ class Layout extends LayoutBase
      * @param InfoDocsMetaState $state Archive добавляет предупреждение (Figma state=archive)
      * @param string $archiveText Строка предупреждения, например «Актуальная версия действует с 1 марта 2026.»
      * @param string $currentLink Адрес действующей версии: кнопка в предупреждении
-     * @param bool $progress Полоса прочтения (UI/Navigation/NavigationProgress)
+     * @param bool $progress Полоса прочтения (UI/UINavigation/UINavigationProgress)
      * @param string $progressTarget CSS-селектор документа; пусто — вся страница
      * @param bool $progressFixed Закрепить полосу у верхнего края окна; false — над шапкой, как в макете
      * @param array<string,string> $attributes Атрибуты блока

@@ -9,21 +9,21 @@
 use Simflex\Core\Layout\Components\Base\BaseModal\BaseModalMain\Layout as Modal;
 use Simflex\Core\Layout\Components\Base\BaseModal\BaseModalMain\BaseModalMainSize;
 use Simflex\Core\Layout\Components\Base\BaseModal\BaseModalMain\BaseModalMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
 
 ?>
 <?= Modal::drawBaseModalMain(
     id: 'sf-modal-info',
     title: 'Информация',
     content: '<div class="modal-info__talbe-wrapper"></div>',
-    footer: Button::drawButtonMain(
+    footer: Button::drawUIButtonsMain(
         className: 'modal-info__btn-edit',
         text: 'Редактировать',
         link: '#',
-        size: ButtonMainSize::Small,
-        theme: ButtonMainTheme::from($page->getTheme()),
+        size: UIButtonsMainSize::Small,
+        theme: UIButtonsMainTheme::from($page->getTheme()),
         iconLeft: 'pencil-line',
     ),
     size: BaseModalMainSize::Medium,

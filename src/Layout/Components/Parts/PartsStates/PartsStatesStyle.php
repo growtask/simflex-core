@@ -2,7 +2,7 @@
 
 namespace Simflex\Core\Layout\Components\Parts\PartsStates;
 
-use Simflex\Core\Layout\Components\UI\Marker\MarkerStyle;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\UIMarkerMainStyle;
 
 /**
  * Состояние страницы или блока (наборы Figma states/empty, load, alert, success, error)
@@ -18,14 +18,14 @@ enum PartsStatesStyle: string
     /**
      * Стиль маркера состояния
      */
-    public function getMarkerStyle(): MarkerStyle
+    public function getMarkerStyle(): UIMarkerMainStyle
     {
         return match ($this) {
-            self::Empty => MarkerStyle::Main,
-            self::Load => MarkerStyle::Load,
-            self::Alert => MarkerStyle::Alert,
-            self::Success => MarkerStyle::Success,
-            self::Error => MarkerStyle::Error,
+            self::Empty => UIMarkerMainStyle::Main,
+            self::Load => UIMarkerMainStyle::Load,
+            self::Alert => UIMarkerMainStyle::Alert,
+            self::Success => UIMarkerMainStyle::Success,
+            self::Error => UIMarkerMainStyle::Error,
         };
     }
 

@@ -1,16 +1,16 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\ButtonIconSmallTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\Layout as ButtonIcon;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\UIButtonsIconSmallTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\Layout as ButtonIcon;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
 
 $esc = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 $dark = $data['theme'] === 'dark';
-$buttonTheme = $dark ? ButtonMainTheme::Dark : ButtonMainTheme::Light;
+$buttonTheme = $dark ? UIButtonsMainTheme::Dark : UIButtonsMainTheme::Light;
 $classes = ['offer-push', "offer-push-state_{$data['state']}", "offer-push-theme_{$data['theme']}", $data['className'] ?? ''];
 $attrs = ($data['attributes'] ?? []) + ['data-offer-push' => $data['state']];
 if ($data['auto']) {
@@ -22,33 +22,33 @@ $body = function (string $state) use ($data, $esc, $dark, $buttonTheme): string 
     $v = $data['variants'][$state];
     $actions = '';
     if ($v['primary'] !== '') {
-        $actions .= Button::drawButtonMain(
+        $actions .= Button::drawUIButtonsMain(
             className: 'offer-push__action',
             text: $esc($v['primary']),
             link: $state === 'blocked' ? $data['helpLink'] : '',
-            style: ButtonMainStyle::Primary,
-            size: ButtonMainSize::Small,
+            style: UIButtonsMainStyle::Primary,
+            size: UIButtonsMainSize::Small,
             theme: $buttonTheme,
             attributes: $state === 'default' ? ['data-offer-push-allow' => ''] : []
         );
     }
     if ($v['secondary'] !== '') {
-        $actions .= Button::drawButtonMain(
+        $actions .= Button::drawUIButtonsMain(
             className: 'offer-push__action',
             text: $esc($v['secondary']),
             link: $state === 'allowed' ? $data['settingsLink'] : '',
-            style: ButtonMainStyle::Secondary,
-            size: ButtonMainSize::Small,
+            style: UIButtonsMainStyle::Secondary,
+            size: UIButtonsMainSize::Small,
             theme: $buttonTheme,
             attributes: $state === 'allowed' ? [] : ['data-offer-push-close' => '']
         );
     }
     $icon = $state === 'allowed' ? 'check' : 'megaphone';
-    $close = ButtonIcon::drawButtonIconSmall(
+    $close = ButtonIcon::drawUIButtonsIconSmall(
         icon: 'close',
         label: $data['closeLabel'],
         className: 'offer-push__close',
-        theme: $dark ? ButtonIconSmallTheme::Dark : ButtonIconSmallTheme::Light,
+        theme: $dark ? UIButtonsIconSmallTheme::Dark : UIButtonsIconSmallTheme::Light,
         attributes: ['data-offer-push-close' => '']
     );
 

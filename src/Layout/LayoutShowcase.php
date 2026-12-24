@@ -13,7 +13,7 @@ use Simflex\Core\System\ExtensionConfig;
  * - demo.tpl - все варианты компонента (стили, размеры, состояния) в теме $theme ('light' или 'dark').
  * Компоненты ищутся в Layout/Components ядра, в src/Layout/Components расширений (разделы, которые расширение
  * объявило в ExtensionConfig::$layoutSections, например Catalog) и в Layout/Components сайта. Компонент сайта с тем
- * же путём (UI/Badge, Catalog/CatalogSearch/CatalogSearchMain) переопределяет компонент ядра или расширения: его demo.tpl заменяет ядровый. Если у сайта
+ * же путём (UI/UIBadges/UIBadgesMain, Catalog/CatalogSearch/CatalogSearchMain) переопределяет компонент ядра или расширения: его demo.tpl заменяет ядровый. Если у сайта
  * его нет, берётся файл ядра, но он рисует класс ядра: чтобы показать сайтовую версию, добавьте в сайт свой demo.tpl.
  * Витрина (страница) живёт в шаблоне сайта и работает только в режиме разработки.
  */
@@ -63,7 +63,7 @@ class LayoutShowcase
      *     key: string, section: string, group: string, name: string, package: string, root: string,
      *     inCore: bool, inSite: bool, overrides: bool,
      *     demo: string|null, demoSource: string|null
-     * }> Ключ - путь папки компонента от Layout/Components (UI/Badge), в порядке страниц Figma (figma-docs.php ядра,
+     * }> Ключ - путь папки компонента от Layout/Components (UI/UIBadges/UIBadgesMain), в порядке страниц Figma (figma-docs.php ядра,
      *    затем расширений), затем по алфавиту. inCore - компонент есть в пакете (ядре или расширении `package`),
      *    root - папка компонентов этого пакета
      */
@@ -177,7 +177,7 @@ class LayoutShowcase
      * Инструкции из Figma всех компонентов: figma-docs.php ядра и src/Layout/figma-docs.php расширений
      *
      * @return array<string, list<array{set: string, what: string, why: string, how: string, limits: string}>>
-     *         Ключ - компонент (UI/Badge)
+     *         Ключ - компонент (UI/UIBadges/UIBadgesMain)
      */
     public static function getAllFigmaDocs(): array
     {

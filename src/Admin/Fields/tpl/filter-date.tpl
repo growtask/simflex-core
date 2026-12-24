@@ -11,16 +11,16 @@
  */
 
 use Simflex\Core\Admin\Page;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\Layout as TextInput;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainKind;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainSize;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainTheme;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\Layout as TextInput;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainKind;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainSize;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainTheme;
 
-$theme = InputMainTheme::from(Page::get()->getTheme());
-$draw = fn(string $side, string $placeholder, string $date) => TextInput::drawInputMain(
+$theme = UIInputsMainTheme::from(Page::get()->getTheme());
+$draw = fn(string $side, string $placeholder, string $date) => TextInput::drawUIInputsMain(
     className: 'filter-date__input',
     placeholder: $placeholder,
-    size: InputMainSize::Small,
+    size: UIInputsMainSize::Small,
     theme: $theme,
     id: uniqid('filter-' . $name . '-' . $side . '-'),
     attributes: [
@@ -28,7 +28,7 @@ $draw = fn(string $side, string $placeholder, string $date) => TextInput::drawIn
         'autocomplete' => 'off',
         'aria-label' => $label . ': ' . mb_strtolower($placeholder),
     ],
-    kind: InputMainKind::Date,
+    kind: UIInputsMainKind::Date,
     value: $date,
 );
 ?>

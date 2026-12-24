@@ -11,31 +11,31 @@
  */
 
 use Simflex\Core\Admin\Page;
-use Simflex\Core\Layout\Components\UI\Badge\BadgeStyle;
-use Simflex\Core\Layout\Components\UI\Badge\Layout as Badge;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\ButtonIconSmallStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\ButtonIconSmallTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\Layout as ButtonIcon;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchRadio\Layout as Radio;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchRadio\SwitchRadioTheme;
+use Simflex\Core\Layout\Components\UI\UIBadges\UIBadgesMain\UIBadgesMainStyle;
+use Simflex\Core\Layout\Components\UI\UIBadges\UIBadgesMain\Layout as UIBadgesMain;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\UIButtonsIconSmallStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\UIButtonsIconSmallTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\Layout as ButtonIcon;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesRadio\Layout as Radio;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesRadio\UISwitchesRadioTheme;
 
 $label = strip_tags($field->label);
 $menuId = 'sf-th-filter-' . $field->name;
 $isSet = $value !== '';
-$buttonTheme = ButtonMainTheme::from($theme);
+$buttonTheme = UIButtonsMainTheme::from($theme);
 $reset = Page::get()->getPath() . '?' . http_build_query(['filter' => [$field->name => ''], 'p' => 0]);
 ?>
 <div class="th-filter<?= $isSet ? ' th-filter_set' : '' ?>" data-sf-th-filter>
-    <?= ButtonIcon::drawButtonIconSmall(
+    <?= ButtonIcon::drawUIButtonsIconSmall(
         icon: 'filter',
         label: 'Фильтр: ' . $label,
         className: 'th-filter__button',
-        style: ButtonIconSmallStyle::Secondary,
-        theme: ButtonIconSmallTheme::from($theme),
+        style: UIButtonsIconSmallStyle::Secondary,
+        theme: UIButtonsIconSmallTheme::from($theme),
         attributes: [
             'aria-haspopup' => 'dialog',
             'aria-expanded' => 'false',
@@ -44,10 +44,10 @@ $reset = Page::get()->getPath() . '?' . http_build_query(['filter' => [$field->n
         ],
     ) ?>
     <?php if ($isSet): ?>
-        <?= Badge::drawBadge(
+        <?= UIBadgesMain::drawUIBadgesMain(
             className: 'th-filter__count',
             text: '1',
-            style: BadgeStyle::Primary,
+            style: UIBadgesMainStyle::Primary,
             attributes: ['aria-label' => 'Фильтр задан'],
         ) ?>
     <?php endif; ?>
@@ -68,33 +68,33 @@ $reset = Page::get()->getPath() . '?' . http_build_query(['filter' => [$field->n
                         $attributes['checked'] = 'checked';
                     }
                     ?>
-                    <?= Radio::drawSwitchRadio(
+                    <?= Radio::drawUISwitchesRadio(
                         className: 'th-filter__option',
                         // подпись не длиннее 2 строк: полностью — во всплывающей подсказке браузера
                         text: '<span title="' . htmlspecialchars($optionLabel) . '">'
                             . htmlspecialchars($optionLabel) . '</span>',
                         id: $menuId . '-' . md5((string)$optionValue),
                         value: (string)$optionValue,
-                        theme: SwitchRadioTheme::from($theme),
+                        theme: UISwitchesRadioTheme::from($theme),
                         attributes: $attributes,
                     ) ?>
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>
         <div class="th-filter__buttons">
-            <?= Button::drawButtonMain(
+            <?= Button::drawUIButtonsMain(
                 className: 'th-filter__apply',
                 text: 'Применить',
-                size: ButtonMainSize::Small,
+                size: UIButtonsMainSize::Small,
                 theme: $buttonTheme,
                 attributes: ['data-sf-th-filter-apply' => ''],
             ) ?>
-            <?= Button::drawButtonMain(
+            <?= Button::drawUIButtonsMain(
                 className: 'th-filter__reset',
                 text: 'Сбросить',
                 link: $reset,
-                style: ButtonMainStyle::Secondary,
-                size: ButtonMainSize::Small,
+                style: UIButtonsMainStyle::Secondary,
+                size: UIButtonsMainSize::Small,
                 theme: $buttonTheme,
             ) ?>
         </div>

@@ -2,9 +2,9 @@
 
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\UI\Link\LinkMain\Layout as Link;
-use Simflex\Core\Layout\Components\UI\Link\LinkMain\LinkMainSize;
-use Simflex\Core\Layout\Components\UI\Link\LinkMain\LinkMainTheme;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksMain\Layout as Link;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksMain\UILinksMainSize;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksMain\UILinksMainTheme;
 
 $theme = $data['theme'];
 $columns = $data['columns'];
@@ -28,11 +28,11 @@ $headingTag = 'h' . $data['headingLevel'];
     </div>
     <?php if ($data['more']): ?>
         <div class="seo__more">
-            <?= Link::drawLinkMain(
+            <?= Link::drawUILinksMain(
                 text: $expanded ? $data['lessLabel'] : $data['moreLabel'],
                 href: '#' . $id,
-                size: LinkMainSize::Medium,
-                theme: LinkMainTheme::from($theme),
+                size: UILinksMainSize::Medium,
+                theme: UILinksMainTheme::from($theme),
                 attributes: [
                     'role' => 'button',
                     'aria-expanded' => $expanded ? 'true' : 'false',

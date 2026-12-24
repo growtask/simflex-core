@@ -2,16 +2,16 @@
 
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Link\LinkMain\Layout as Link;
-use Simflex\Core\Layout\Components\UI\Link\LinkMain\LinkMainSize;
-use Simflex\Core\Layout\Components\UI\Link\LinkMain\LinkMainTheme;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchToggle\Layout as Toggle;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchToggle\SwitchToggleSize;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchToggle\SwitchToggleTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksMain\Layout as Link;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksMain\UILinksMainSize;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksMain\UILinksMainTheme;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesToggle\Layout as Toggle;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesToggle\UISwitchesToggleSize;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesToggle\UISwitchesToggleTheme;
 
 $id = 'sf-cookie-' . substr(md5(uniqid('', true)), 0, 6);
 $theme = $data['theme'];
@@ -24,12 +24,12 @@ $classes = [
     $data['className'],
 ];
 $attributes = $data['attributes'] + ['role' => 'region', 'aria-labelledby' => "{$id}-title", 'data-sf-cookie' => ''];
-$button = static fn (string $text, ButtonMainStyle $style, string $action, string $class) => Button::drawButtonMain(
+$button = static fn (string $text, UIButtonsMainStyle $style, string $action, string $class) => Button::drawUIButtonsMain(
     className: $class,
     text: htmlspecialchars($text),
     style: $style,
-    size: ButtonMainSize::Small,
-    theme: ButtonMainTheme::from($theme),
+    size: UIButtonsMainSize::Small,
+    theme: UIButtonsMainTheme::from($theme),
     attributes: ['type' => 'button', 'data-sf-cookie-action' => $action],
 );
 ?>
@@ -44,10 +44,10 @@ $button = static fn (string $text, ButtonMainStyle $style, string $action, strin
             <fieldset class="cookie__list cookie__only-settings">
                 <legend class="visually-hidden"><?= htmlspecialchars($data['settingsTitle']) ?></legend>
                 <?php foreach ($data['categories'] as $category): ?>
-                    <?= Toggle::drawSwitchToggle(
+                    <?= Toggle::drawUISwitchesToggle(
                         text: htmlspecialchars($category['text']),
-                        size: SwitchToggleSize::Small,
-                        theme: SwitchToggleTheme::from($theme),
+                        size: UISwitchesToggleSize::Small,
+                        theme: UISwitchesToggleTheme::from($theme),
                         attributes: ['name' => 'cookie-' . $category['key']]
                             + (!empty($category['required']) ? ['checked' => 'checked', 'aria-disabled' => 'true'] : []),
                     ) ?>
@@ -56,24 +56,24 @@ $button = static fn (string $text, ButtonMainStyle $style, string $action, strin
             <?php if ($data['policyUrl'] !== ''): ?>
                 <p class="cookie__more">
                     <span>Подробнее в</span>
-                    <?= Link::drawLinkMain(
+                    <?= Link::drawUILinksMain(
                         className: 'cookie__policy',
                         text: 'политике обработки персональных данных',
                         href: $data['policyUrl'],
-                        size: LinkMainSize::Small,
-                        theme: LinkMainTheme::from($theme),
+                        size: UILinksMainSize::Small,
+                        theme: UILinksMainTheme::from($theme),
                     ) ?>
                 </p>
             <?php endif; ?>
         </div>
         <div class="cookie__actions cookie__only-default">
-            <?= $button('Принять все', ButtonMainStyle::Gray, 'accept', 'cookie__accept') ?>
-            <?= $button('Настройки', ButtonMainStyle::Monochrome, 'settings', 'cookie__settings') ?>
-            <?= $button('Отклонить', ButtonMainStyle::Flat, 'decline', 'cookie__decline') ?>
+            <?= $button('Принять все', UIButtonsMainStyle::Gray, 'accept', 'cookie__accept') ?>
+            <?= $button('Настройки', UIButtonsMainStyle::Monochrome, 'settings', 'cookie__settings') ?>
+            <?= $button('Отклонить', UIButtonsMainStyle::Flat, 'decline', 'cookie__decline') ?>
         </div>
         <div class="cookie__actions cookie__only-settings">
-            <?= $button('Сохранить выбор', ButtonMainStyle::Gray, 'save', 'cookie__save') ?>
-            <?= $button('Принять все', ButtonMainStyle::Monochrome, 'accept', 'cookie__accept') ?>
+            <?= $button('Сохранить выбор', UIButtonsMainStyle::Gray, 'save', 'cookie__save') ?>
+            <?= $button('Принять все', UIButtonsMainStyle::Monochrome, 'accept', 'cookie__accept') ?>
         </div>
     </div>
 </section>

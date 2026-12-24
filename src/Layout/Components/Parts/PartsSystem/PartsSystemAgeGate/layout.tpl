@@ -2,20 +2,20 @@
 
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
 
 $id = 'sf-age-gate-' . substr(md5(uniqid('', true)), 0, 6);
 $classes = ['age-gate', "age-gate-theme_{$data['theme']}", $data['inline'] ? 'age-gate_inline' : '', $data['className']];
 $attributes = $data['attributes'] + ($data['inline'] ? [] : ['data-sf-age-gate' => '']);
-$button = static fn (string $text, ButtonMainStyle $style, string $action) => Button::drawButtonMain(
+$button = static fn (string $text, UIButtonsMainStyle $style, string $action) => Button::drawUIButtonsMain(
     className: "age-gate__{$action}",
     text: htmlspecialchars($text),
     style: $style,
-    size: ButtonMainSize::Large,
-    theme: ButtonMainTheme::from($data['theme']),
+    size: UIButtonsMainSize::Large,
+    theme: UIButtonsMainTheme::from($data['theme']),
     attributes: ['type' => 'button', 'data-sf-age-gate-action' => $action],
 );
 ?>
@@ -27,8 +27,8 @@ $button = static fn (string $text, ButtonMainStyle $style, string $action) => Bu
             <p class="age-gate__text" id="<?= $id ?>-text"><?= htmlspecialchars($data['text']) ?></p>
         </div>
         <div class="age-gate__actions">
-            <?= $button($data['confirmText'], ButtonMainStyle::Primary, 'confirm') ?>
-            <?= $button($data['declineText'], ButtonMainStyle::Secondary, 'decline') ?>
+            <?= $button($data['confirmText'], UIButtonsMainStyle::Primary, 'confirm') ?>
+            <?= $button($data['declineText'], UIButtonsMainStyle::Secondary, 'decline') ?>
         </div>
     </div>
 </div>

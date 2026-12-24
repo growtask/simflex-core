@@ -4,10 +4,10 @@
 use Simflex\Core\Layout\Components\Base\BasePlayer\BasePlayerWave\Layout as BasePlayerWave;
 use Simflex\Core\Layout\Components\Base\BasePlayer\BasePlayerWave\BasePlayerWaveSize;
 use Simflex\Core\Layout\Components\Base\BasePlayer\BasePlayerWave\BasePlayerWaveTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
 
 $esc = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 $fmt = static function (int $s): string {
@@ -28,11 +28,11 @@ $label = 'Аудиоплеер' . ($data['title'] !== '' ? ': ' . $data['title']
     <?php endif; ?>
     <div class="player__body">
         <div class="player__controls">
-            <?= Button::drawButtonMain(
+            <?= Button::drawUIButtonsMain(
                 className: 'player__play',
-                style: ButtonMainStyle::Gray,
-                size: ButtonMainSize::from($data['size']),
-                theme: ButtonMainTheme::from($data['theme']),
+                style: UIButtonsMainStyle::Gray,
+                size: UIButtonsMainSize::from($data['size']),
+                theme: UIButtonsMainTheme::from($data['theme']),
                 attributes: ['aria-label' => 'Воспроизвести', 'data-sf-player-play' => ''],
                 iconLeft: 'play-fill',
             ) ?>

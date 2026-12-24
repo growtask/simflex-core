@@ -1,5 +1,5 @@
 /*
- * Таблица тарифов (ServicesTariffTable): на телефоне селектор (SelectorMain, событие sf-selector-change, значение — номер
+ * Таблица тарифов (ServicesTariffTable): на телефоне селектор (UISelectorMain, событие sf-selector-change, значение — номер
  * тарифа) показывает один тариф — класс tariff-table_plan_N
  */
 (() => {

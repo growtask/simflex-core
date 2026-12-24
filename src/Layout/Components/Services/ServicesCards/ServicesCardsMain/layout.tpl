@@ -2,13 +2,13 @@
 /** @var array $data */
 
 use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersImg\Layout as Img;
-use Simflex\Core\Layout\Components\UI\Badge\BadgeSize;
-use Simflex\Core\Layout\Components\UI\Badge\BadgeStyle;
-use Simflex\Core\Layout\Components\UI\Badge\Layout as Badge;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIBadges\UIBadgesMain\UIBadgesMainSize;
+use Simflex\Core\Layout\Components\UI\UIBadges\UIBadgesMain\UIBadgesMainStyle;
+use Simflex\Core\Layout\Components\UI\UIBadges\UIBadgesMain\Layout as UIBadgesMain;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
 
 $esc = static fn($value): string => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 $h = 'h' . $data['headingLevel'];
@@ -24,7 +24,7 @@ $attrs = $data['attributes'] + ($data['disabled'] ? ['aria-disabled' => 'true'] 
     <div class="service-card__info">
         <div class="service-card__text">
             <?php if ($data['label'] !== ''): ?>
-                <?= Badge::drawBadge(className: 'service-card__label', text: $esc($data['label']), style: BadgeStyle::PrimaryLight) ?>
+                <?= UIBadgesMain::drawUIBadgesMain(className: 'service-card__label', text: $esc($data['label']), style: UIBadgesMainStyle::PrimaryLight) ?>
             <?php endif; ?>
             <<?= $h ?> class="service-card__head">
                 <?php if ($data['arrow']): ?>
@@ -45,22 +45,22 @@ $attrs = $data['attributes'] + ($data['disabled'] ? ['aria-disabled' => 'true'] 
                 <?php if ($data['price'] !== ''): ?>
                     <p class="service-card__price">
                         <?php if ($data['from'] !== ''): ?><span class="service-card__from"><?= $esc($data['from']) ?></span><?php endif; ?>
-                        <?= Badge::drawBadge(className: 'service-card__badge', text: $esc($data['price']), style: BadgeStyle::Secondary, size: BadgeSize::Medium, icon: 'banknote') ?>
+                        <?= UIBadgesMain::drawUIBadgesMain(className: 'service-card__badge', text: $esc($data['price']), style: UIBadgesMainStyle::Secondary, size: UIBadgesMainSize::Medium, icon: 'banknote') ?>
                         <?php if ($data['oldPrice'] !== ''): ?><s class="service-card__old"><span class="visually-hidden">Старая цена: </span><?= $esc($data['oldPrice']) ?></s><?php endif; ?>
                     </p>
                 <?php endif; ?>
                 <?php if ($data['time'] !== ''): ?>
-                    <?= Badge::drawBadge(className: 'service-card__badge', text: $esc($data['time']), style: BadgeStyle::Secondary, size: BadgeSize::Medium, icon: 'clock') ?>
+                    <?= UIBadgesMain::drawUIBadgesMain(className: 'service-card__badge', text: $esc($data['time']), style: UIBadgesMainStyle::Secondary, size: UIBadgesMainSize::Medium, icon: 'clock') ?>
                 <?php endif; ?>
             </div>
         <?php endif; ?>
         <?php if ($data['orderText'] !== '' && !$data['disabled']): ?>
-            <?= Button::drawButtonMain(
+            <?= Button::drawUIButtonsMain(
                 className: 'service-card__action',
                 text: $esc($data['orderText']),
-                style: ButtonMainStyle::Primary,
-                size: ButtonMainSize::ExtraSmall,
-                theme: ButtonMainTheme::from($data['theme']),
+                style: UIButtonsMainStyle::Primary,
+                size: UIButtonsMainSize::ExtraSmall,
+                theme: UIButtonsMainTheme::from($data['theme']),
                 attributes: $data['orderAttributes'],
             ) ?>
         <?php endif; ?>

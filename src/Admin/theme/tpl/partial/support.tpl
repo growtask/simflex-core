@@ -7,9 +7,9 @@
  * @var \Simflex\Core\Admin\Page $page
  */
 
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\ButtonIconSmallStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\ButtonIconSmallTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\Layout as ButtonIcon;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\UIButtonsIconSmallStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\UIButtonsIconSmallTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\Layout as ButtonIcon;
 use Simflex\Core\System\Container;
 
 $formUrl = 'https://growtask.ru/remoteform.php?tpl=help&ws=https://'
@@ -19,11 +19,11 @@ $formUrl = 'https://growtask.ru/remoteform.php?tpl=help&ws=https://'
          aria-modal="false" aria-labelledby="sf-support-title" data-sf="support" hidden>
     <div class="support-bar__head">
         <h2 class="support-bar__title" id="sf-support-title">Поддержка</h2>
-        <?= ButtonIcon::drawButtonIconSmall(
+        <?= ButtonIcon::drawUIButtonsIconSmall(
             icon: 'close',
             label: 'Закрыть',
-            style: ButtonIconSmallStyle::Secondary,
-            theme: ButtonIconSmallTheme::from($page->getTheme()),
+            style: UIButtonsIconSmallStyle::Secondary,
+            theme: UIButtonsIconSmallTheme::from($page->getTheme()),
             attributes: ['data-sf-support-close' => ''],
         ) ?>
     </div>

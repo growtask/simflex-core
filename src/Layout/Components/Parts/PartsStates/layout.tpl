@@ -2,12 +2,12 @@
 
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Marker\Layout as Marker;
-use Simflex\Core\Layout\Components\UI\Marker\MarkerSize;
-use Simflex\Core\Layout\Components\UI\Marker\MarkerTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\Layout as UIMarkerMain;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\UIMarkerMainSize;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\UIMarkerMainTheme;
 
 $classes = ['states', "states-{$data['style']}", "states-theme_{$data['theme']}", $data['className']];
 $attributes = $data['attributes'];
@@ -20,12 +20,12 @@ if ($data['style'] === 'load') {
 ?>
 <div class="<?= htmlspecialchars(trim(implode(' ', array_filter($classes)))) ?>" <?= buildAttrs($attributes) ?>>
     <div class="states__container">
-        <?= Marker::drawMarker(
+        <?= UIMarkerMain::drawUIMarkerMain(
             className: 'states__marker',
             icon: $data['icon'] ?? '',
-            size: MarkerSize::ExtraLarge,
+            size: UIMarkerMainSize::ExtraLarge,
             style: $data['markerStyle'],
-            theme: MarkerTheme::from($data['theme']),
+            theme: UIMarkerMainTheme::from($data['theme']),
         ) ?>
         <div class="states__text">
             <<?= $data['titleTag'] ?> class="states__title"><?= htmlspecialchars($data['title']) ?></<?= $data['titleTag'] ?>>
@@ -36,21 +36,21 @@ if ($data['style'] === 'load') {
         <?php if ($data['buttons']): ?>
             <div class="states__buttons">
                 <?php if ($data['secondaryButton']): ?>
-                    <?= Button::drawButtonMain(
+                    <?= Button::drawUIButtonsMain(
                         className: 'states__button',
                         text: $data['secondaryText'],
                         link: $data['secondaryLink'],
-                        style: ButtonMainStyle::Secondary,
-                        theme: ButtonMainTheme::from($data['theme']),
+                        style: UIButtonsMainStyle::Secondary,
+                        theme: UIButtonsMainTheme::from($data['theme']),
                         attributes: $data['secondaryAttributes'],
                     ) ?>
                 <?php endif; ?>
-                <?= Button::drawButtonMain(
+                <?= Button::drawUIButtonsMain(
                     className: 'states__button',
                     text: $data['primaryText'],
                     link: $data['primaryLink'],
-                    style: ButtonMainStyle::Primary,
-                    theme: ButtonMainTheme::from($data['theme']),
+                    style: UIButtonsMainStyle::Primary,
+                    theme: UIButtonsMainTheme::from($data['theme']),
                     attributes: $data['primaryAttributes'],
                 ) ?>
             </div>

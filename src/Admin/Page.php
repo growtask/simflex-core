@@ -10,12 +10,12 @@ use Simflex\Core\Http\View;
 use Simflex\Core\Layout\LayoutManager;
 use Simflex\Core\Layout\Components\Parts\PartsBrand\PartsBrandLogo\Layout as BrandLogoLayout;
 use Simflex\Core\Layout\Components\Parts\PartsBrand\PartsBrandLogo\PartsBrandLogoTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Feedback\FeedbackNotice\Layout as NoticeLayout;
-use Simflex\Core\Layout\Components\UI\Feedback\FeedbackNotice\FeedbackNoticeTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIFeedback\UIFeedbackNotice\Layout as NoticeLayout;
+use Simflex\Core\Layout\Components\UI\UIFeedback\UIFeedbackNotice\UIFeedbackNoticeTheme;
 use Simflex\Core\System\Container;
 use Simflex\Core\System\ExtensionConfig;
 use Simflex\Core\Http\Html\HtmlRequest;
@@ -500,18 +500,18 @@ class Page
         $theme = $this->getTheme();
         $html = '';
         foreach (Notices::getVisible() as $notice) {
-            $buttons = $notice->linkUrl === '' ? '' : Button::drawButtonMain(
+            $buttons = $notice->linkUrl === '' ? '' : Button::drawUIButtonsMain(
                 text: $notice->linkText !== '' ? $notice->linkText : $notice->linkUrl,
                 link: $notice->linkUrl,
-                style: ButtonMainStyle::Monochrome,
-                size: ButtonMainSize::Small,
-                theme: ButtonMainTheme::from($theme),
+                style: UIButtonsMainStyle::Monochrome,
+                size: UIButtonsMainSize::Small,
+                theme: UIButtonsMainTheme::from($theme),
             );
-            $html .= NoticeLayout::drawFeedbackNotice(
+            $html .= NoticeLayout::drawUIFeedbackNotice(
                 $notice->title,
                 $notice->text,
                 $notice->level->getStyle(),
-                FeedbackNoticeTheme::from($theme),
+                UIFeedbackNoticeTheme::from($theme),
                 close: true,
                 buttons: $buttons,
                 attributes: [
@@ -561,7 +561,7 @@ class Page
 
     /**
      * Тема админки из cookie THEME_COOKIE, по умолчанию светлая. Значение совпадает со значением enum темы
-     * компонентов Layout (ButtonMainTheme::from($page->getTheme())) и с атрибутом data-theme на <html>
+     * компонентов Layout (UIButtonsMainTheme::from($page->getTheme())) и с атрибутом data-theme на <html>
      */
     public function getTheme(): string
     {

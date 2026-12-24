@@ -12,10 +12,10 @@
  */
 
 use Simflex\Core\Admin\Page;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
 
 $theme = $page->getTheme();
 // «Назад» на телефоне — на предпоследний пункт крошек (родитель текущей страницы) или на главную админки
@@ -25,13 +25,13 @@ $backLink = $parent['link'] ?? Page::url('');
 <div class="page-head page-head-theme_<?= $theme ?>">
     <div class="page-head__crumbs">
         <?= $crumbsHtml ?>
-        <?= Button::drawButtonMain(
+        <?= Button::drawUIButtonsMain(
             className: 'page-head__back',
             text: 'Назад',
             link: $backLink,
-            style: ButtonMainStyle::Flat,
-            size: ButtonMainSize::Small,
-            theme: ButtonMainTheme::from($theme),
+            style: UIButtonsMainStyle::Flat,
+            size: UIButtonsMainSize::Small,
+            theme: UIButtonsMainTheme::from($theme),
             iconLeft: 'arrow-left',
         ) ?>
     </div>
@@ -41,13 +41,13 @@ $backLink = $parent['link'] ?? Page::url('');
             <?php if ($slotsHtml !== '') : ?>
                 <div class="page-head__slots"><?= $slotsHtml ?></div>
             <?php endif ?>
-            <?= Button::drawButtonMain(
+            <?= Button::drawUIButtonsMain(
                 className: 'page-head__site',
                 text: 'На сайт',
                 link: '/',
-                style: ButtonMainStyle::Secondary,
-                size: ButtonMainSize::Small,
-                theme: ButtonMainTheme::from($theme),
+                style: UIButtonsMainStyle::Secondary,
+                size: UIButtonsMainSize::Small,
+                theme: UIButtonsMainTheme::from($theme),
                 attributes: ['target' => '_blank', 'rel' => 'noopener'],
                 iconLeft: 'globe',
             ) ?>

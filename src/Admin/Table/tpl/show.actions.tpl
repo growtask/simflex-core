@@ -8,17 +8,17 @@
  */
 
 use Simflex\Core\Admin\Page;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
 
-$theme = ButtonMainTheme::from(Page::get()->getTheme());
-$action = fn(string $id, string $text, string $icon, string $action, array $attributes = []) => Button::drawButtonMain(
+$theme = UIButtonsMainTheme::from(Page::get()->getTheme());
+$action = fn(string $id, string $text, string $icon, string $action, array $attributes = []) => Button::drawUIButtonsMain(
     className: 'table-bar__button',
     text: $text,
-    style: ButtonMainStyle::Secondary,
-    size: ButtonMainSize::Small,
+    style: UIButtonsMainStyle::Secondary,
+    size: UIButtonsMainSize::Small,
     theme: $theme,
     attributes: $attributes + ['id' => $id, 'data-sf-list-action' => $action],
     iconLeft: $icon,
@@ -26,11 +26,11 @@ $action = fn(string $id, string $text, string $icon, string $action, array $attr
 );
 ?>
 <?php if ($this->canAdd): ?>
-    <?= Button::drawButtonMain(
+    <?= Button::drawUIButtonsMain(
         className: 'table-bar__button table-bar__add',
         text: 'Добавить',
         link: '?action=form',
-        size: ButtonMainSize::Small,
+        size: UIButtonsMainSize::Small,
         theme: $theme,
         iconLeft: 'plus',
     ) ?>

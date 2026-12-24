@@ -12,72 +12,72 @@ use Simflex\Core\Layout\Components\Base\BaseNav\BaseNavBreadcrumbs\Layout as Bre
 use Simflex\Core\Layout\Components\Base\BaseNav\BaseNavPagination\Layout as Pagination;
 use Simflex\Core\Layout\Components\Base\BaseNav\BaseNavPagination\BaseNavPaginationTheme;
 use Simflex\Core\Layout\Components\Base\BaseNav\BaseNavPagination\BaseNavPaginationType;
-use Simflex\Core\Layout\Components\UI\Loader\LoaderMain\Layout as LoaderIcon;
-use Simflex\Core\Layout\Components\UI\Loader\LoaderMain\LoaderMainSize;
-use Simflex\Core\Layout\Components\UI\Loader\LoaderMain\LoaderMainStyle;
-use Simflex\Core\Layout\Components\UI\Loader\LoaderMain\LoaderMainTheme;
+use Simflex\Core\Layout\Components\UI\UILoaders\UILoadersMain\Layout as LoaderIcon;
+use Simflex\Core\Layout\Components\UI\UILoaders\UILoadersMain\UILoadersMainSize;
+use Simflex\Core\Layout\Components\UI\UILoaders\UILoadersMain\UILoadersMainStyle;
+use Simflex\Core\Layout\Components\UI\UILoaders\UILoadersMain\UILoadersMainTheme;
 use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersAvatar\PartsPlaceholdersAvatarSize;
 use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersAvatar\PartsPlaceholdersAvatarStyle;
 use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersAvatar\Layout as Placeholder;
 use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersAvatar\PartsPlaceholdersAvatarTheme;
-use Simflex\Core\Layout\Components\UI\Badge\BadgeStyle;
-use Simflex\Core\Layout\Components\UI\Badge\Layout as Badge;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainState;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\ButtonIconSmallStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\ButtonIconSmallTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\Layout as ButtonIcon;
-use Simflex\Core\Layout\Components\UI\Dropdown\DropdownMain\DropdownMainSize;
-use Simflex\Core\Layout\Components\UI\Dropdown\DropdownMain\DropdownMainTheme;
-use Simflex\Core\Layout\Components\UI\Dropdown\DropdownMain\Layout as Dropdown;
-use Simflex\Core\Layout\Components\UI\Feedback\FeedbackNotice\Layout as Notice;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchSortButton\Layout as SortButton;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchSortButton\SwitchSortButtonStyle;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchSortButton\SwitchSortButtonTheme;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchSort\SwitchSortDirection;
-use Simflex\Core\Layout\Components\UI\Stepper\StepperMain\Layout as Stepper;
-use Simflex\Core\Layout\Components\UI\Stepper\StepperMain\StepperMainFill;
-use Simflex\Core\Layout\Components\UI\Stepper\StepperMain\StepperMainSize;
-use Simflex\Core\Layout\Components\UI\Stepper\StepperMain\StepperMainStyle;
-use Simflex\Core\Layout\Components\UI\Stepper\StepperMain\StepperMainTheme;
-use Simflex\Core\Layout\Components\UI\Feedback\FeedbackNotice\FeedbackNoticeStyle;
-use Simflex\Core\Layout\Components\UI\Feedback\FeedbackNotice\FeedbackNoticeTheme;
-use Simflex\Core\Layout\Components\UI\Feedback\FeedbackToast\Layout as Toast;
-use Simflex\Core\Layout\Components\UI\Feedback\FeedbackToast\FeedbackToastStyle;
-use Simflex\Core\Layout\Components\UI\Tooltip\TooltipMain\Layout as Tooltip;
-use Simflex\Core\Layout\Components\UI\Tooltip\TooltipMain\TooltipMainPosition;
-use Simflex\Core\Layout\Components\UI\Tooltip\TooltipMain\TooltipMainStyle;
-use Simflex\Core\Layout\Components\UI\Tooltip\TooltipMain\TooltipMainTheme;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchCheckbox\SwitchCheckboxTheme;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchCheckbox\Layout as Checkbox;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchRadio\Layout as Radio;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchRadio\SwitchRadioTheme;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\Layout as Tab;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainStyle;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainTheme;
-use Simflex\Core\Layout\Components\UI\Tag\Layout as Tag;
-use Simflex\Core\Layout\Components\UI\Tag\TagTheme;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\Layout as TextInput;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainKind;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainTheme;
-use Simflex\Core\Layout\Components\UI\Textarea\Layout as Textarea;
-use Simflex\Core\Layout\Components\UI\Textarea\TextareaTheme;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchToggle\Layout as Toggle;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchToggle\SwitchToggleTheme;
-use Simflex\Core\Layout\Components\UI\Tooltip\TooltipInfo\Layout as TooltipInfo;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchSort\Layout as Sort;
+use Simflex\Core\Layout\Components\UI\UIBadges\UIBadgesMain\UIBadgesMainStyle;
+use Simflex\Core\Layout\Components\UI\UIBadges\UIBadgesMain\Layout as UIBadgesMain;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainState;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\UIButtonsIconSmallStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\UIButtonsIconSmallTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\Layout as ButtonIcon;
+use Simflex\Core\Layout\Components\UI\UIDropdown\UIDropdownMain\UIDropdownMainSize;
+use Simflex\Core\Layout\Components\UI\UIDropdown\UIDropdownMain\UIDropdownMainTheme;
+use Simflex\Core\Layout\Components\UI\UIDropdown\UIDropdownMain\Layout as Dropdown;
+use Simflex\Core\Layout\Components\UI\UIFeedback\UIFeedbackNotice\Layout as Notice;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesSortButton\Layout as SortButton;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesSortButton\UISwitchesSortButtonStyle;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesSortButton\UISwitchesSortButtonTheme;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesSort\UISwitchesSortDirection;
+use Simflex\Core\Layout\Components\UI\UIStepper\UIStepperMain\Layout as Stepper;
+use Simflex\Core\Layout\Components\UI\UIStepper\UIStepperMain\UIStepperMainFill;
+use Simflex\Core\Layout\Components\UI\UIStepper\UIStepperMain\UIStepperMainSize;
+use Simflex\Core\Layout\Components\UI\UIStepper\UIStepperMain\UIStepperMainStyle;
+use Simflex\Core\Layout\Components\UI\UIStepper\UIStepperMain\UIStepperMainTheme;
+use Simflex\Core\Layout\Components\UI\UIFeedback\UIFeedbackNotice\UIFeedbackNoticeStyle;
+use Simflex\Core\Layout\Components\UI\UIFeedback\UIFeedbackNotice\UIFeedbackNoticeTheme;
+use Simflex\Core\Layout\Components\UI\UIFeedback\UIFeedbackToast\Layout as Toast;
+use Simflex\Core\Layout\Components\UI\UIFeedback\UIFeedbackToast\UIFeedbackToastStyle;
+use Simflex\Core\Layout\Components\UI\UITooltip\UITooltipMain\Layout as Tooltip;
+use Simflex\Core\Layout\Components\UI\UITooltip\UITooltipMain\UITooltipMainPosition;
+use Simflex\Core\Layout\Components\UI\UITooltip\UITooltipMain\UITooltipMainStyle;
+use Simflex\Core\Layout\Components\UI\UITooltip\UITooltipMain\UITooltipMainTheme;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesCheckBox\UISwitchesCheckBoxTheme;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesCheckBox\Layout as Checkbox;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesRadio\Layout as Radio;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesRadio\UISwitchesRadioTheme;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\Layout as Tab;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainStyle;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainTheme;
+use Simflex\Core\Layout\Components\UI\UITags\UITagsMain\Layout as UITagsMain;
+use Simflex\Core\Layout\Components\UI\UITags\UITagsMain\UITagsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\Layout as TextInput;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainKind;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainTheme;
+use Simflex\Core\Layout\Components\UI\UITextarea\UITextareaMain\Layout as UITextareaMain;
+use Simflex\Core\Layout\Components\UI\UITextarea\UITextareaMain\UITextareaMainTheme;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesToggle\Layout as Toggle;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesToggle\UISwitchesToggleTheme;
+use Simflex\Core\Layout\Components\UI\UITooltip\UITooltipInfo\Layout as UITooltipInfo;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesSort\Layout as Sort;
 
 ?>
 <div class="ui-showcase">
     <div class="ui-showcase__widths" role="group" aria-label="Открыть витрину в окне ширины макета">
         <?php foreach (Ui::WIDTHS as $width): ?>
-            <?= Button::drawButtonMain(
+            <?= Button::drawUIButtonsMain(
                 text: (string)$width,
-                style: ButtonMainStyle::Secondary,
-                size: ButtonMainSize::Small,
+                style: UIButtonsMainStyle::Secondary,
+                size: UIButtonsMainSize::Small,
                 attributes: ['data-ui-width' => (string)$width],
             ) ?>
         <?php endforeach; ?>
@@ -88,21 +88,21 @@ use Simflex\Core\Layout\Components\UI\Switch\SwitchSort\Layout as Sort;
             <h2 class="ui-showcase__title heading-h4"><?= $themeName ?> тема</h2>
 
             <h3 class="ui-showcase__subtitle ui-m">Buttons/main</h3>
-            <?php foreach (ButtonMainSize::cases() as $size): ?>
+            <?php foreach (UIButtonsMainSize::cases() as $size): ?>
                 <div class="ui-showcase__row">
-                    <?php foreach (ButtonMainStyle::cases() as $style): ?>
-                        <?= Button::drawButtonMain(
+                    <?php foreach (UIButtonsMainStyle::cases() as $style): ?>
+                        <?= Button::drawUIButtonsMain(
                             text: $style->name,
                             icon: 'plus',
                             style: $style,
                             size: $size,
-                            theme: ButtonMainTheme::from($theme),
+                            theme: UIButtonsMainTheme::from($theme),
                         ) ?>
                     <?php endforeach; ?>
-                    <?= Button::drawButtonMain(
+                    <?= Button::drawUIButtonsMain(
                         text: 'disabled',
                         size: $size,
-                        theme: ButtonMainTheme::from($theme),
+                        theme: UIButtonsMainTheme::from($theme),
                         disabled: true,
                     ) ?>
                 </div>
@@ -110,20 +110,20 @@ use Simflex\Core\Layout\Components\UI\Switch\SwitchSort\Layout as Sort;
 
             <h3 class="ui-showcase__subtitle ui-m">Buttons/icon-small</h3>
             <div class="ui-showcase__row">
-                <?php foreach (ButtonIconSmallStyle::cases() as $style): ?>
+                <?php foreach (UIButtonsIconSmallStyle::cases() as $style): ?>
                     <?php foreach (['close', 'copy', 'trash', 'pencil-line'] as $icon): ?>
-                        <?= ButtonIcon::drawButtonIconSmall(
+                        <?= ButtonIcon::drawUIButtonsIconSmall(
                             icon: $icon,
                             label: $icon,
                             style: $style,
-                            theme: ButtonIconSmallTheme::from($theme),
+                            theme: UIButtonsIconSmallTheme::from($theme),
                         ) ?>
                     <?php endforeach; ?>
-                    <?= ButtonIcon::drawButtonIconSmall(
+                    <?= ButtonIcon::drawUIButtonsIconSmall(
                         icon: 'close',
                         label: 'disabled',
                         style: $style,
-                        theme: ButtonIconSmallTheme::from($theme),
+                        theme: UIButtonsIconSmallTheme::from($theme),
                         disabled: true,
                     ) ?>
                 <?php endforeach; ?>
@@ -131,42 +131,42 @@ use Simflex\Core\Layout\Components\UI\Switch\SwitchSort\Layout as Sort;
 
             <h3 class="ui-showcase__subtitle ui-m">Tooltip/main, Tooltip/info</h3>
             <div class="ui-showcase__row ui-showcase__row_tooltips">
-                <?php foreach (TooltipMainPosition::cases() as $position): ?>
-                    <?= Tooltip::drawTooltipMain(
-                        Button::drawButtonMain(
+                <?php foreach (UITooltipMainPosition::cases() as $position): ?>
+                    <?= Tooltip::drawUITooltipMain(
+                        Button::drawUIButtonsMain(
                             text: $position->name,
-                            style: ButtonMainStyle::Secondary,
-                            size: ButtonMainSize::Small,
-                            theme: ButtonMainTheme::from($theme),
+                            style: UIButtonsMainStyle::Secondary,
+                            size: UIButtonsMainSize::Small,
+                            theme: UIButtonsMainTheme::from($theme),
                         ),
                         'Подсказка: тултип стоит с противоположной стороны от стрелки',
                         position: $position,
-                        theme: TooltipMainTheme::from($theme),
+                        theme: UITooltipMainTheme::from($theme),
                     ) ?>
                 <?php endforeach; ?>
-                <?= Tooltip::drawTooltipMain(
-                    Button::drawButtonMain(text: 'error', size: ButtonMainSize::Small, theme: ButtonMainTheme::from($theme)),
+                <?= Tooltip::drawUITooltipMain(
+                    Button::drawUIButtonsMain(text: 'error', size: UIButtonsMainSize::Small, theme: UIButtonsMainTheme::from($theme)),
                     'Неверный email',
-                    style: TooltipMainStyle::Error,
-                    theme: TooltipMainTheme::from($theme),
+                    style: UITooltipMainStyle::Error,
+                    theme: UITooltipMainTheme::from($theme),
                 ) ?>
-                <?= TooltipInfo::drawTooltipInfo('Короткое пояснение термина', TooltipMainTheme::from($theme)) ?>
+                <?= UITooltipInfo::drawUITooltipInfo('Короткое пояснение термина', UITooltipMainTheme::from($theme)) ?>
             </div>
 
             <h3 class="ui-showcase__subtitle ui-m">Feedback/notice</h3>
             <div class="ui-showcase__grid">
-                <?php foreach (FeedbackNoticeStyle::cases() as $style): ?>
-                    <?= Notice::drawFeedbackNotice(
+                <?php foreach (UIFeedbackNoticeStyle::cases() as $style): ?>
+                    <?= Notice::drawUIFeedbackNotice(
                         title: 'Заголовок ' . $style->value,
                         text: 'Строка под заголовком: что случилось и что делать',
                         style: $style,
-                        theme: FeedbackNoticeTheme::from($theme),
+                        theme: UIFeedbackNoticeTheme::from($theme),
                         close: true,
-                        buttons: Button::drawButtonMain(
+                        buttons: Button::drawUIButtonsMain(
                             text: 'Действие',
-                            style: ButtonMainStyle::Monochrome,
-                            size: ButtonMainSize::Small,
-                            theme: ButtonMainTheme::from($theme),
+                            style: UIButtonsMainStyle::Monochrome,
+                            size: UIButtonsMainSize::Small,
+                            theme: UIButtonsMainTheme::from($theme),
                         ),
                     ) ?>
                 <?php endforeach; ?>
@@ -213,54 +213,54 @@ use Simflex\Core\Layout\Components\UI\Switch\SwitchSort\Layout as Sort;
 
             <h3 class="ui-showcase__subtitle ui-m">Tabs/main</h3>
             <div class="ui-showcase__row">
-                <?php foreach (TabMainStyle::cases() as $style): ?>
-                    <?= Tab::drawTabMain(text: $style->name, style: $style, theme: TabMainTheme::from($theme)) ?>
-                    <?= Tab::drawTabMain(text: 'active', style: $style, theme: TabMainTheme::from($theme), active: true) ?>
+                <?php foreach (UITabsMainStyle::cases() as $style): ?>
+                    <?= Tab::drawUITabsMain(text: $style->name, style: $style, theme: UITabsMainTheme::from($theme)) ?>
+                    <?= Tab::drawUITabsMain(text: 'active', style: $style, theme: UITabsMainTheme::from($theme), active: true) ?>
                 <?php endforeach; ?>
             </div>
 
             <h3 class="ui-showcase__subtitle ui-m">Inputs/main, textarea</h3>
             <div class="ui-showcase__row">
-                <?= TextInput::drawInputMain(
+                <?= TextInput::drawUIInputsMain(
                     placeholder: 'Название',
                     labelText: 'Название',
-                    theme: InputMainTheme::from($theme),
+                    theme: UIInputsMainTheme::from($theme),
                 ) ?>
-                <?= TextInput::drawInputMain(
+                <?= TextInput::drawUIInputsMain(
                     placeholder: 'Email',
-                    theme: InputMainTheme::from($theme),
+                    theme: UIInputsMainTheme::from($theme),
                     value: 'admin@',
                     error: 'Неверный email',
                 ) ?>
-                <?= TextInput::drawInputMain(
+                <?= TextInput::drawUIInputsMain(
                     placeholder: 'Пароль',
-                    theme: InputMainTheme::from($theme),
+                    theme: UIInputsMainTheme::from($theme),
                     id: 'ui-password-' . $theme,
-                    kind: InputMainKind::Password,
+                    kind: UIInputsMainKind::Password,
                     value: 'secret',
                 ) ?>
-                <?= TextInput::drawInputMain(
+                <?= TextInput::drawUIInputsMain(
                     placeholder: 'Логин',
-                    theme: InputMainTheme::from($theme),
+                    theme: UIInputsMainTheme::from($theme),
                     value: 'admin',
                     success: true,
                 ) ?>
-                <?= Textarea::drawTextarea(placeholder: 'Описание', theme: TextareaTheme::from($theme)) ?>
+                <?= UITextareaMain::drawUITextareaMain(placeholder: 'Описание', theme: UITextareaMainTheme::from($theme)) ?>
             </div>
 
             <h3 class="ui-showcase__subtitle ui-m">Dropdown/input, Dropdown/main</h3>
             <div class="ui-showcase__row ui-showcase__row_dropdowns">
                 <span class="ui-showcase__field">
-                    <?= Dropdown::drawDropdownMainSelect(
+                    <?= Dropdown::drawUIDropdownMainSelect(
                         'ui_status_' . $theme,
                         ['new' => 'Новый', 'work' => 'В работе', 'done' => 'Выполнен', 'cancel' => 'Отменён'],
                         'work',
-                        theme: DropdownMainTheme::from($theme),
+                        theme: UIDropdownMainTheme::from($theme),
                         attributes: ['aria-label' => 'Статус'],
                     ) ?>
                 </span>
                 <span class="ui-showcase__field">
-                    <?= Dropdown::drawDropdownMainSelect(
+                    <?= Dropdown::drawUIDropdownMainSelect(
                         'ui_city_' . $theme,
                         array_combine(
                             range(1, 12),
@@ -268,40 +268,40 @@ use Simflex\Core\Layout\Components\UI\Switch\SwitchSort\Layout as Sort;
                                 'Челябинск', 'Самара', 'Омск', 'Ростов-на-Дону', 'Уфа', 'Красноярск']
                         ),
                         placeholder: 'Город',
-                        size: DropdownMainSize::Small,
-                        theme: DropdownMainTheme::from($theme),
+                        size: UIDropdownMainSize::Small,
+                        theme: UIDropdownMainTheme::from($theme),
                         search: true,
                         attributes: ['aria-label' => 'Город'],
                     ) ?>
                 </span>
-                <?= Dropdown::drawDropdownMainMenu(
-                    ButtonIcon::drawButtonIconSmall(
+                <?= Dropdown::drawUIDropdownMainMenu(
+                    ButtonIcon::drawUIButtonsIconSmall(
                         icon: 'dots-vertical',
                         label: 'Ещё',
-                        style: ButtonIconSmallStyle::Secondary,
-                        theme: ButtonIconSmallTheme::from($theme),
+                        style: UIButtonsIconSmallStyle::Secondary,
+                        theme: UIButtonsIconSmallTheme::from($theme),
                     ),
                     [
                         ['text' => 'Редактировать', 'icon' => 'pencil-line', 'link' => '#edit'],
                         ['text' => 'Копировать', 'icon' => 'copy'],
                         ['text' => 'Удалить', 'icon' => 'trash'],
                     ],
-                    theme: DropdownMainTheme::from($theme),
+                    theme: UIDropdownMainTheme::from($theme),
                     side: 'left',
                 ) ?>
             </div>
 
             <h3 class="ui-showcase__subtitle ui-m">Switches/sort, sort-button</h3>
             <div class="ui-showcase__row">
-                <?php foreach (SwitchSortDirection::cases() as $direction): ?>
-                    <?php foreach (SwitchSortButtonStyle::cases() as $style): ?>
-                        <?= Sort::drawSwitchSort(
+                <?php foreach (UISwitchesSortDirection::cases() as $direction): ?>
+                    <?php foreach (UISwitchesSortButtonStyle::cases() as $style): ?>
+                        <?= Sort::drawUISwitchesSort(
                             'Название',
                             '#asc',
                             '#desc',
                             $direction,
                             $style,
-                            SwitchSortButtonTheme::from($theme),
+                            UISwitchesSortButtonTheme::from($theme),
                         ) ?>
                     <?php endforeach; ?>
                 <?php endforeach; ?>
@@ -309,57 +309,57 @@ use Simflex\Core\Layout\Components\UI\Switch\SwitchSort\Layout as Sort;
 
             <h3 class="ui-showcase__subtitle ui-m">Stepper/main</h3>
             <div class="ui-showcase__row">
-                <?php foreach (StepperMainSize::cases() as $size): ?>
-                    <?= Stepper::drawStepperMain(
+                <?php foreach (UIStepperMainSize::cases() as $size): ?>
+                    <?= Stepper::drawUIStepperMain(
                         'ui_npp_' . $theme,
                         1,
                         min: 1,
                         max: 5,
                         size: $size,
-                        theme: StepperMainTheme::from($theme),
+                        theme: UIStepperMainTheme::from($theme),
                     ) ?>
                 <?php endforeach; ?>
-                <?= Stepper::drawStepperMain(
+                <?= Stepper::drawUIStepperMain(
                     'ui_npp2_' . $theme,
                     5,
                     max: 5,
-                    style: StepperMainStyle::Input,
-                    fill: StepperMainFill::Outline,
-                    theme: StepperMainTheme::from($theme),
+                    style: UIStepperMainStyle::Input,
+                    fill: UIStepperMainFill::Outline,
+                    theme: UIStepperMainTheme::from($theme),
                     error: 'Осталось только 5',
                 ) ?>
-                <?= Stepper::drawStepperMain('ui_npp3_' . $theme, 3, theme: StepperMainTheme::from($theme), loading: true) ?>
+                <?= Stepper::drawUIStepperMain('ui_npp3_' . $theme, 3, theme: UIStepperMainTheme::from($theme), loading: true) ?>
             </div>
 
             <h3 class="ui-showcase__subtitle ui-m">Switches</h3>
             <div class="ui-showcase__row">
-                <?= Checkbox::drawSwitchCheckbox(text: 'Чекбокс', theme: SwitchCheckboxTheme::from($theme)) ?>
-                <?= Radio::drawSwitchRadio(text: 'Радио', id: 'ui-radio-' . $theme, theme: SwitchRadioTheme::from($theme)) ?>
-                <?= Toggle::drawSwitchToggle(text: 'Переключатель', theme: SwitchToggleTheme::from($theme)) ?>
+                <?= Checkbox::drawUISwitchesCheckBox(text: 'Чекбокс', theme: UISwitchesCheckBoxTheme::from($theme)) ?>
+                <?= Radio::drawUISwitchesRadio(text: 'Радио', id: 'ui-radio-' . $theme, theme: UISwitchesRadioTheme::from($theme)) ?>
+                <?= Toggle::drawUISwitchesToggle(text: 'Переключатель', theme: UISwitchesToggleTheme::from($theme)) ?>
             </div>
 
             <h3 class="ui-showcase__subtitle ui-m">Badges, Tags</h3>
             <div class="ui-showcase__row">
-                <?php foreach (BadgeStyle::cases() as $style): ?>
-                    <?= Badge::drawBadge(text: $style->name, style: $style) ?>
+                <?php foreach (UIBadgesMainStyle::cases() as $style): ?>
+                    <?= UIBadgesMain::drawUIBadgesMain(text: $style->name, style: $style) ?>
                 <?php endforeach; ?>
-                <?= Tag::drawTag(text: 'Тег', theme: TagTheme::from($theme)) ?>
-                <?= Tag::drawTag(text: 'Статус: новый', theme: TagTheme::from($theme), icon: 'filter', close: true) ?>
-                <?= Toggle::drawSwitchToggle(
+                <?= UITagsMain::drawUITagsMain(text: 'Тег', theme: UITagsMainTheme::from($theme)) ?>
+                <?= UITagsMain::drawUITagsMain(text: 'Статус: новый', theme: UITagsMainTheme::from($theme), icon: 'filter', close: true) ?>
+                <?= Toggle::drawUISwitchesToggle(
                     text: 'disabled',
-                    theme: SwitchToggleTheme::from($theme),
+                    theme: UISwitchesToggleTheme::from($theme),
                     attributes: ['disabled' => 'disabled', 'checked' => 'checked'],
                 ) ?>
-                <?= Radio::drawSwitchRadio(
+                <?= Radio::drawUISwitchesRadio(
                     text: 'disabled',
                     id: 'ui-radio-disabled-' . $theme,
-                    theme: SwitchRadioTheme::from($theme),
+                    theme: UISwitchesRadioTheme::from($theme),
                     attributes: ['disabled' => 'disabled', 'checked' => 'checked'],
                 ) ?>
-                <?= Button::drawButtonMain(text: 'success', state: ButtonMainState::Success, size: ButtonMainSize::Small) ?>
-                <?= Button::drawButtonMain(text: 'error', state: ButtonMainState::Error, size: ButtonMainSize::Small) ?>
-                <?= LoaderIcon::drawLoaderMain(theme: LoaderMainTheme::from($theme)) ?>
-                <?= LoaderIcon::drawLoaderMain(LoaderMainSize::Small, LoaderMainStyle::Monochrome, LoaderMainTheme::from($theme)) ?>
+                <?= Button::drawUIButtonsMain(text: 'success', state: UIButtonsMainState::Success, size: UIButtonsMainSize::Small) ?>
+                <?= Button::drawUIButtonsMain(text: 'error', state: UIButtonsMainState::Error, size: UIButtonsMainSize::Small) ?>
+                <?= LoaderIcon::drawUILoadersMain(theme: UILoadersMainTheme::from($theme)) ?>
+                <?= LoaderIcon::drawUILoadersMain(UILoadersMainSize::Small, UILoadersMainStyle::Monochrome, UILoadersMainTheme::from($theme)) ?>
             </div>
         </section>
     <?php endforeach; ?>
@@ -367,8 +367,8 @@ use Simflex\Core\Layout\Components\UI\Switch\SwitchSort\Layout as Sort;
     <section class="ui-showcase__theme" aria-label="Тосты">
         <h2 class="ui-showcase__title heading-h4">Feedback/toast</h2>
         <div class="ui-showcase__row">
-            <?php foreach (FeedbackToastStyle::cases() as $style): ?>
-                <?= Toast::drawFeedbackToast(
+            <?php foreach (UIFeedbackToastStyle::cases() as $style): ?>
+                <?= Toast::drawUIFeedbackToast(
                     'Изменения сохранены',
                     $style,
                     icon: true,
@@ -379,11 +379,11 @@ use Simflex\Core\Layout\Components\UI\Switch\SwitchSort\Layout as Sort;
             <?php endforeach; ?>
         </div>
         <div class="ui-showcase__row">
-            <?php foreach (FeedbackToastStyle::cases() as $style): ?>
-                <?= Button::drawButtonMain(
+            <?php foreach (UIFeedbackToastStyle::cases() as $style): ?>
+                <?= Button::drawUIButtonsMain(
                     text: 'sfToast ' . $style->value,
-                    style: ButtonMainStyle::Secondary,
-                    size: ButtonMainSize::Small,
+                    style: UIButtonsMainStyle::Secondary,
+                    size: UIButtonsMainSize::Small,
                     attributes: ['data-ui-toast' => $style->value],
                 ) ?>
             <?php endforeach; ?>
@@ -402,7 +402,7 @@ use Simflex\Core\Layout\Components\UI\Switch\SwitchSort\Layout as Sort;
         </ul>
     </section>
 </div>
-<?= Toast::drawFeedbackToastStack() ?>
+<?= Toast::drawUIFeedbackToastStack() ?>
 <script>
     document.querySelectorAll('[data-ui-toast]').forEach((button) => {
         button.addEventListener('click', () => window.sfToast('Тост ' + button.dataset.uiToast, {

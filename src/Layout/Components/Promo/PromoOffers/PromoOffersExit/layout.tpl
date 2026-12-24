@@ -4,14 +4,14 @@
 use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersImg\Layout as PartsPlaceholdersImg;
 use Simflex\Core\Layout\Components\Promo\PromoOffers\PromoOffersCoupon\Layout as PromoOffersCoupon;
 use Simflex\Core\Layout\Components\Promo\PromoOffers\PromoOffersCoupon\PromoOffersCouponTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
 
 $esc = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 $dark = $data['theme'] === 'dark';
-$buttonTheme = $dark ? ButtonMainTheme::Dark : ButtonMainTheme::Light;
+$buttonTheme = $dark ? UIButtonsMainTheme::Dark : UIButtonsMainTheme::Light;
 $classes = ['offer-exit', "offer-exit-style_{$data['style']}", "offer-exit-theme_{$data['theme']}", $data['className'] ?? ''];
 $attrs = ($data['attributes'] ?? []) + ['data-offer-exit' => ''];
 if ($data['modalId'] !== '') {
@@ -38,19 +38,19 @@ $coupon = $data['coupon'];
         ) ?>
     <?php endif; ?>
     <div class="offer-exit__actions">
-        <?= Button::drawButtonMain(
+        <?= Button::drawUIButtonsMain(
             className: 'offer-exit__use',
             text: $esc($data['useText']),
             link: $data['useLink'],
-            size: ButtonMainSize::Medium,
+            size: UIButtonsMainSize::Medium,
             theme: $buttonTheme,
             attributes: ['data-offer-exit-use' => ''] + ($data['useLink'] === '' ? ['type' => 'button', 'data-modal-close' => ''] : [])
         ) ?>
-        <?= Button::drawButtonMain(
+        <?= Button::drawUIButtonsMain(
             className: 'offer-exit__decline',
             text: $esc($data['declineText']),
-            style: ButtonMainStyle::Flat,
-            size: ButtonMainSize::Medium,
+            style: UIButtonsMainStyle::Flat,
+            size: UIButtonsMainSize::Medium,
             theme: $buttonTheme,
             attributes: ['type' => 'button', 'data-modal-close' => '', 'data-offer-exit-decline' => '']
         ) ?>

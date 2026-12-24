@@ -5,7 +5,7 @@ namespace Simflex\Core\Layout\Components\Info\InfoNav\InfoNavList;
 use Simflex\Core\Layout\LayoutBase;
 
 /**
- * Меню информационных страниц (Figma: Nav/list): страницы вкладками UI/TabMain (soft, s), текущая подсвечена;
+ * Меню информационных страниц (Figma: Nav/list): страницы вкладками UI/UITabsMain (soft, s), текущая подсвечена;
  * вторая группа — ссылки с шевроном, между группами линия. Ширину задаёт место меню.
  *
  * Классы-связи с Figma: .info-nav, __list (верхняя группа и links), __line.

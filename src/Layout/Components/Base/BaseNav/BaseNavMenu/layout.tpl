@@ -6,20 +6,20 @@ use Simflex\Core\Layout\Components\Base\BaseNav\BaseNavMenuList\Layout as BaseNa
 use Simflex\Core\Layout\Components\Base\BaseNav\BaseNavMenuList\BaseNavMenuListTheme;
 use Simflex\Core\Layout\Components\Parts\PartsBrand\PartsBrandLogo\PartsBrandLogoTheme;
 use Simflex\Core\Layout\Components\Parts\PartsBrand\PartsBrandLogo\Layout as PartsBrandLogo;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Button\ButtonSocialSmall\ButtonSocialSmallSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonSocialSmall\ButtonSocialSmallTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonSocialSmall\Layout as Social;
-use Simflex\Core\Layout\Components\UI\Link\LinkContact\Layout as Contact;
-use Simflex\Core\Layout\Components\UI\Link\LinkContact\LinkContactSize;
-use Simflex\Core\Layout\Components\UI\Link\LinkContact\LinkContactTheme;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\Layout as Tab;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainSize;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainStyle;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsSocialSmall\UIButtonsSocialSmallSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsSocialSmall\UIButtonsSocialSmallTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsSocialSmall\Layout as Social;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksContact\Layout as Contact;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksContact\UILinksContactSize;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksContact\UILinksContactTheme;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\Layout as Tab;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainSize;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainStyle;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainTheme;
 
 $theme = $data['theme'];
 ?>
@@ -29,24 +29,24 @@ $theme = $data['theme'];
         <?php if ($data['logoHref'] !== ''): ?>
             <?= PartsBrandLogo::drawPartsBrandLogo(theme: PartsBrandLogoTheme::from($theme), href: $data['logoHref']) ?>
         <?php endif; ?>
-        <?= Button::drawButtonMain(
+        <?= Button::drawUIButtonsMain(
             className: 'nav-menu__close',
             icon: 'close',
-            style: ButtonMainStyle::Secondary,
-            size: ButtonMainSize::Medium,
-            theme: ButtonMainTheme::from($theme),
+            style: UIButtonsMainStyle::Secondary,
+            size: UIButtonsMainSize::Medium,
+            theme: UIButtonsMainTheme::from($theme),
             attributes: ['aria-label' => $data['closeLabel'], 'data-sf-nav-menu-close' => ''],
         ) ?>
     </div>
     <hr class="nav-menu__line">
     <?php if ($data['location'] !== ''): ?>
-        <?= Tab::drawTabMain(
+        <?= Tab::drawUITabsMain(
             className: 'nav-menu__location',
             text: htmlspecialchars($data['location']),
             iconLeft: 'marker',
-            style: TabMainStyle::Soft,
-            size: TabMainSize::Medium,
-            theme: TabMainTheme::from($theme),
+            style: UITabsMainStyle::Soft,
+            size: UITabsMainSize::Medium,
+            theme: UITabsMainTheme::from($theme),
         ) ?>
     <?php endif; ?>
     <?= $data['before'] ?>
@@ -55,12 +55,12 @@ $theme = $data['theme'];
     <?php if ($data['contacts'] !== []): ?>
         <div class="nav-menu__contacts">
             <?php foreach ($data['contacts'] as $contact): ?>
-                <?= Contact::drawLinkContact(
+                <?= Contact::drawUILinksContact(
                     text: $contact['text'] ?? '',
                     value: $contact['value'],
                     type: $contact['type'],
-                    size: LinkContactSize::Small,
-                    theme: LinkContactTheme::from($theme),
+                    size: UILinksContactSize::Small,
+                    theme: UILinksContactTheme::from($theme),
                 ) ?>
             <?php endforeach; ?>
         </div>
@@ -68,23 +68,23 @@ $theme = $data['theme'];
     <?php if ($data['socials'] !== []): ?>
         <div class="nav-menu__socials">
             <?php foreach ($data['socials'] as $social): ?>
-                <?= Social::drawButtonSocialSmall(
+                <?= Social::drawUIButtonsSocialSmall(
                     network: $social['network'],
                     href: $social['href'],
-                    size: ButtonSocialSmallSize::Medium,
-                    theme: ButtonSocialSmallTheme::from($theme),
+                    size: UIButtonsSocialSmallSize::Medium,
+                    theme: UIButtonsSocialSmallTheme::from($theme),
                 ) ?>
             <?php endforeach; ?>
         </div>
     <?php endif; ?>
     <?php if ($data['buttonText'] !== ''): ?>
-        <?= Button::drawButtonMain(
+        <?= Button::drawUIButtonsMain(
             className: 'nav-menu__button',
             text: htmlspecialchars($data['buttonText']),
             link: $data['buttonLink'],
-            style: ButtonMainStyle::Secondary,
-            size: ButtonMainSize::Medium,
-            theme: ButtonMainTheme::from($theme),
+            style: UIButtonsMainStyle::Secondary,
+            size: UIButtonsMainSize::Medium,
+            theme: UIButtonsMainTheme::from($theme),
             attributes: $data['buttonAttributes'],
         ) ?>
     <?php endif; ?>

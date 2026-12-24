@@ -2,10 +2,10 @@
 
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\Layout as Tab;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainSize;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainStyle;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainTheme;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\Layout as Tab;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainSize;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainStyle;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainTheme;
 
 $theme = $data['theme'];
 $uid = substr(md5(serialize($data['items'])), 0, 8);
@@ -19,13 +19,13 @@ $uid = substr(md5(serialize($data['items'])), 0, 8);
             <li class="nav-menu-list__item<?= $open ? ' nav-menu-list__item_open' : '' ?>">
                 <?php if ($children !== []): ?>
                     <?php $subId = "nav-menu-list-$uid-$i"; ?>
-                    <?= Tab::drawTabMain(
+                    <?= Tab::drawUITabsMain(
                         className: 'nav-menu-list__tab nav-menu-list__toggle',
                         text: htmlspecialchars($item['text']),
                         iconRight: 'chevron-s-down',
-                        style: TabMainStyle::Soft,
-                        size: TabMainSize::Small,
-                        theme: TabMainTheme::from($theme),
+                        style: UITabsMainStyle::Soft,
+                        size: UITabsMainSize::Small,
+                        theme: UITabsMainTheme::from($theme),
                         attributes: [
                             'aria-expanded' => $open ? 'true' : 'false',
                             'aria-controls' => $subId,
@@ -37,13 +37,13 @@ $uid = substr(md5(serialize($data['items'])), 0, 8);
                         <ul class="nav-menu-list__sub-list">
                             <?php foreach ($children as $child): ?>
                                 <li>
-                                    <?= Tab::drawTabMain(
+                                    <?= Tab::drawUITabsMain(
                                         className: 'nav-menu-list__tab',
                                         text: htmlspecialchars($child['text']),
                                         link: $child['link'],
-                                        style: TabMainStyle::Soft,
-                                        size: TabMainSize::Small,
-                                        theme: TabMainTheme::from($theme),
+                                        style: UITabsMainStyle::Soft,
+                                        size: UITabsMainSize::Small,
+                                        theme: UITabsMainTheme::from($theme),
                                         active: !empty($child['current']),
                                     ) ?>
                                 </li>
@@ -51,13 +51,13 @@ $uid = substr(md5(serialize($data['items'])), 0, 8);
                         </ul>
                     </div>
                 <?php else: ?>
-                    <?= Tab::drawTabMain(
+                    <?= Tab::drawUITabsMain(
                         className: 'nav-menu-list__tab',
                         text: htmlspecialchars($item['text']),
                         link: $item['link'] ?? '',
-                        style: TabMainStyle::Soft,
-                        size: TabMainSize::Small,
-                        theme: TabMainTheme::from($theme),
+                        style: UITabsMainStyle::Soft,
+                        size: UITabsMainSize::Small,
+                        theme: UITabsMainTheme::from($theme),
                         active: !empty($item['current']),
                     ) ?>
                 <?php endif; ?>

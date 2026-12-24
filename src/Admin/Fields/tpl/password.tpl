@@ -6,18 +6,18 @@
  */
 
 use Simflex\Core\Admin\Page;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\Layout as TextInput;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainKind;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainSize;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainTheme;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\Layout as TextInput;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainKind;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainSize;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainTheme;
 
 ?>
-<?= TextInput::drawInputMain(
+<?= TextInput::drawUIInputsMain(
     className: 'form-input__text',
     placeholder: 'Оставьте пустым, если не требуется изменить',
-    size: InputMainSize::Small,
-    theme: InputMainTheme::from(Page::get()->getTheme()),
+    size: UIInputsMainSize::Small,
+    theme: UIInputsMainTheme::from(Page::get()->getTheme()),
     id: 'field-' . $name,
     attributes: ['name' => $name, 'autocomplete' => 'new-password', 'aria-label' => strip_tags((string)$this->label)],
-    kind: InputMainKind::Password,
+    kind: UIInputsMainKind::Password,
 ) ?>

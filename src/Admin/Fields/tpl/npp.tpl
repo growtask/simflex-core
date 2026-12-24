@@ -9,17 +9,17 @@
  */
 
 use Simflex\Core\Admin\Page;
-use Simflex\Core\Layout\Components\UI\Stepper\StepperMain\Layout as Stepper;
-use Simflex\Core\Layout\Components\UI\Stepper\StepperMain\StepperMainSize;
-use Simflex\Core\Layout\Components\UI\Stepper\StepperMain\StepperMainTheme;
+use Simflex\Core\Layout\Components\UI\UIStepper\UIStepperMain\Layout as Stepper;
+use Simflex\Core\Layout\Components\UI\UIStepper\UIStepperMain\UIStepperMainSize;
+use Simflex\Core\Layout\Components\UI\UIStepper\UIStepperMain\UIStepperMainTheme;
 
 ?>
-<?= Stepper::drawStepperMain(
+<?= Stepper::drawUIStepperMain(
     'npp_' . $pkValue,
     (int)$value,
     label: strip_tags($this->label),
-    size: StepperMainSize::ExtraSmall,
-    theme: StepperMainTheme::from(Page::get()->getTheme()),
+    size: UIStepperMainSize::ExtraSmall,
+    theme: UIStepperMainTheme::from(Page::get()->getTheme()),
     id: 'npp-' . $name . '-' . $pkValue,
     className: 'td-npp',
     attributes: [

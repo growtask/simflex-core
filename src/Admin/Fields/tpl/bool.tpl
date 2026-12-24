@@ -8,8 +8,8 @@
  */
 
 use Simflex\Core\Admin\Page;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchToggle\Layout as Toggle;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchToggle\SwitchToggleTheme;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesToggle\Layout as Toggle;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesToggle\UISwitchesToggleTheme;
 
 $attributes = ['name' => $name, 'value' => '1', 'aria-label' => strip_tags((string)$this->label)];
 if ($checked) {
@@ -19,9 +19,9 @@ if ($readonly) {
     $attributes['disabled'] = 'disabled';
 }
 ?>
-<?= Toggle::drawSwitchToggle(
+<?= Toggle::drawUISwitchesToggle(
     className: 'form-input__toggle',
-    theme: SwitchToggleTheme::from(Page::get()->getTheme()),
+    theme: UISwitchesToggleTheme::from(Page::get()->getTheme()),
     attributes: $attributes,
 ) ?>
 <?php if ($readonly && $checked): ?>

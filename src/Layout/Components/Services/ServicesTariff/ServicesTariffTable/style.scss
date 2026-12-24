@@ -3,7 +3,7 @@
  * Шапка: «Функции» ui/l, у тарифа название ui/l, цена ui/xl gray/dark, кнопка Buttons/main s (secondary, у featured —
  * primary) через 8; ячейки — отступ 14 24; строки через линию 1 px gray/light; возможность t2 gray/dark с подсказкой,
  * отметки — иконки 20 (check color1/main, close gray/medium). Колонка featured — фон color1/lighter.
- * Телефон: селектор тарифов SelectorMain s на всю ширину, название ui/l, цена ui/xl, кнопка m; строки — иконка, текст и
+ * Телефон: селектор тарифов UISelectorMain s на всю ширину, название ui/l, цена ui/xl, кнопка m; строки — иконка, текст и
  * подсказка через 10, отступ 12 16; виден один тариф (класс tariff-table_plan_N, script.js).
  */
 .tariff-table {

@@ -37,13 +37,13 @@ class FieldNPP extends Field
         }
 
         // порядок в форме — степпер (Stepper/main, поле input)
-        return \Simflex\Core\Layout\Components\UI\Stepper\StepperMain\Layout::drawStepperMain(
+        return \Simflex\Core\Layout\Components\UI\UIStepper\UIStepperMain\Layout::drawUIStepperMain(
             $this->inputName(),
             (int)$value,
             label: strip_tags((string)$this->label),
-            size: \Simflex\Core\Layout\Components\UI\Stepper\StepperMain\StepperMainSize::Small,
-            style: \Simflex\Core\Layout\Components\UI\Stepper\StepperMain\StepperMainStyle::Input,
-            theme: \Simflex\Core\Layout\Components\UI\Stepper\StepperMain\StepperMainTheme::from(
+            size: \Simflex\Core\Layout\Components\UI\UIStepper\UIStepperMain\UIStepperMainSize::Small,
+            style: \Simflex\Core\Layout\Components\UI\UIStepper\UIStepperMain\UIStepperMainStyle::Input,
+            theme: \Simflex\Core\Layout\Components\UI\UIStepper\UIStepperMain\UIStepperMainTheme::from(
                 \Simflex\Core\Admin\Page::get()->getTheme()
             ),
             disabled: $this->readonly,

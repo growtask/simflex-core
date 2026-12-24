@@ -22,23 +22,23 @@ use Simflex\Core\Admin\Plugins\Editor\Editor;
 use Simflex\Core\Layout\Components\Base\BaseModal\BaseModalMain\Layout as Modal;
 use Simflex\Core\Layout\Components\Base\BaseModal\BaseModalMain\BaseModalMainSize;
 use Simflex\Core\Layout\Components\Base\BaseModal\BaseModalMain\BaseModalMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\ButtonIconSmallStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\ButtonIconSmallTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\Layout as ButtonIcon;
-use Simflex\Core\Layout\Components\UI\Dropdown\DropdownMain\DropdownMainSize;
-use Simflex\Core\Layout\Components\UI\Dropdown\DropdownMain\DropdownMainTheme;
-use Simflex\Core\Layout\Components\UI\Dropdown\DropdownMain\Layout as Dropdown;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\Layout as TextInput;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainSize;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\UIButtonsIconSmallStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\UIButtonsIconSmallTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\Layout as ButtonIcon;
+use Simflex\Core\Layout\Components\UI\UIDropdown\UIDropdownMain\UIDropdownMainSize;
+use Simflex\Core\Layout\Components\UI\UIDropdown\UIDropdownMain\UIDropdownMainTheme;
+use Simflex\Core\Layout\Components\UI\UIDropdown\UIDropdownMain\Layout as Dropdown;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\Layout as TextInput;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainSize;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainTheme;
 
 $theme = Page::get()->getTheme();
-$buttonTheme = ButtonMainTheme::from($theme);
-$iconTheme = ButtonIconSmallTheme::from($theme);
+$buttonTheme = UIButtonsMainTheme::from($theme);
+$iconTheme = UIButtonsIconSmallTheme::from($theme);
 $columns = (json_decode($value, true) ?: [])['s'] ?? [];
 $modalId = 'sf-table-editor-' . crc32($this->inputName());
 $hasEditor = false;
@@ -67,27 +67,27 @@ $drawSwitchTreeControl = function (array $column) use ($theme, $buttonTheme, $se
             . '<input class="edit-table-file__input" type="file" tabindex="-1" aria-hidden="true"'
             . ($isImage ? ' accept="image/*"' : '') . '>'
             . '<div class="edit-table-file__buttons">'
-            . Button::drawButtonMain(
+            . Button::drawUIButtonsMain(
                 text: 'Загрузить',
-                style: ButtonMainStyle::Secondary,
-                size: ButtonMainSize::Small,
+                style: UIButtonsMainStyle::Secondary,
+                size: UIButtonsMainSize::Small,
                 theme: $buttonTheme,
                 attributes: ['data-sf-table-upload' => ''],
                 iconLeft: 'upload',
             )
             // файл из файлового менеджера (window.fileManager)
-            . Button::drawButtonMain(
+            . Button::drawUIButtonsMain(
                 text: 'Из библиотеки',
-                style: ButtonMainStyle::Secondary,
-                size: ButtonMainSize::Small,
+                style: UIButtonsMainStyle::Secondary,
+                size: UIButtonsMainSize::Small,
                 theme: $buttonTheme,
                 attributes: ['data-sf-table-library' => ''],
                 iconLeft: 'folder',
             )
-            . Button::drawButtonMain(
+            . Button::drawUIButtonsMain(
                 text: 'Удалить',
-                style: ButtonMainStyle::Flat,
-                size: ButtonMainSize::Small,
+                style: UIButtonsMainStyle::Flat,
+                size: UIButtonsMainSize::Small,
                 theme: $buttonTheme,
                 attributes: ['data-sf-table-clear' => ''],
                 iconLeft: 'trash',
@@ -104,12 +104,12 @@ $drawSwitchTreeControl = function (array $column) use ($theme, $buttonTheme, $se
             // поиск вариантов действием раздела (ответ [{id, name}]); выбранный вариант строки — тот же запрос с id
             $searchUrl = $searchBase . '?action=' . rawurlencode(substr($extra, 5)) . $searchPk;
             $inputAttributes['data-sf-table-search'] = $searchUrl;
-            return Dropdown::drawDropdownMainSelect(
+            return Dropdown::drawUIDropdownMainSelect(
                 name: '',
                 options: [],
                 placeholder: 'Начните вводить название',
-                size: DropdownMainSize::Small,
-                theme: DropdownMainTheme::from($theme),
+                size: UIDropdownMainSize::Small,
+                theme: UIDropdownMainTheme::from($theme),
                 attributes: ['aria-label' => $label],
                 searchUrl: $searchUrl,
                 inputAttributes: $inputAttributes,
@@ -120,19 +120,19 @@ $drawSwitchTreeControl = function (array $column) use ($theme, $buttonTheme, $se
             [$key, $text] = array_pad(explode('=', $option, 2), 2, '');
             $options[$key] = $text;
         }
-        return Dropdown::drawDropdownMainSelect(
+        return Dropdown::drawUIDropdownMainSelect(
             name: '',
             options: $options,
-            size: DropdownMainSize::Small,
-            theme: DropdownMainTheme::from($theme),
+            size: UIDropdownMainSize::Small,
+            theme: UIDropdownMainTheme::from($theme),
             attributes: ['aria-label' => $label],
             inputAttributes: $inputAttributes,
         );
     }
-    return TextInput::drawInputMain(
+    return TextInput::drawUIInputsMain(
         placeholder: $label,
-        size: InputMainSize::Small,
-        theme: InputMainTheme::from($theme),
+        size: UIInputsMainSize::Small,
+        theme: UIInputsMainTheme::from($theme),
         attributes: $columnAttributes + ['type' => $type === 'int' ? 'number' : 'text'],
     );
 };
@@ -163,10 +163,10 @@ foreach ($attributes as $key => $attribute) {
     <input type="hidden"<?= $isVirtual ? '' : ' name="' . htmlspecialchars($this->inputName()) . '"' ?>
            value="<?= htmlspecialchars($value) ?>" data-sf-table-value>
     <div class="edit-table__head">
-        <?= Button::drawButtonMain(
+        <?= Button::drawUIButtonsMain(
             text: 'Добавить строку',
-            style: ButtonMainStyle::Secondary,
-            size: ButtonMainSize::Small,
+            style: UIButtonsMainStyle::Secondary,
+            size: UIButtonsMainSize::Small,
             theme: $buttonTheme,
             attributes: ['data-sf-table-add' => ''],
             iconLeft: 'plus',
@@ -191,17 +191,17 @@ foreach ($attributes as $key => $attribute) {
     <?php if ($isVirtual): ?>
         <div class="edit-table__footer" data-sf-table-pages hidden>
             <span class="edit-table__info" data-sf-table-info></span>
-            <?= ButtonIcon::drawButtonIconSmall(
+            <?= ButtonIcon::drawUIButtonsIconSmall(
                 icon: 'chevron-s-left',
                 label: 'Предыдущая страница',
-                style: ButtonIconSmallStyle::Secondary,
+                style: UIButtonsIconSmallStyle::Secondary,
                 theme: $iconTheme,
                 attributes: ['data-sf-table-page' => '-1'],
             ) ?>
-            <?= ButtonIcon::drawButtonIconSmall(
+            <?= ButtonIcon::drawUIButtonsIconSmall(
                 icon: 'chevron-s-right',
                 label: 'Следующая страница',
-                style: ButtonIconSmallStyle::Secondary,
+                style: UIButtonsIconSmallStyle::Secondary,
                 theme: $iconTheme,
                 attributes: ['data-sf-table-page' => '1'],
             ) ?>
@@ -209,17 +209,17 @@ foreach ($attributes as $key => $attribute) {
     <?php endif; ?>
     <template data-sf-table-actions>
         <div class="row-actions">
-            <?= ButtonIcon::drawButtonIconSmall(
+            <?= ButtonIcon::drawUIButtonsIconSmall(
                 icon: 'pencil-line',
                 label: 'Редактировать',
-                style: ButtonIconSmallStyle::Secondary,
+                style: UIButtonsIconSmallStyle::Secondary,
                 theme: $iconTheme,
                 attributes: ['data-sf-table-edit' => ''],
             ) ?>
-            <?= ButtonIcon::drawButtonIconSmall(
+            <?= ButtonIcon::drawUIButtonsIconSmall(
                 icon: 'trash',
                 label: 'Удалить',
-                style: ButtonIconSmallStyle::Secondary,
+                style: UIButtonsIconSmallStyle::Secondary,
                 theme: $iconTheme,
                 attributes: ['data-sf-table-delete' => ''],
             ) ?>
@@ -230,16 +230,16 @@ foreach ($attributes as $key => $attribute) {
         title: strip_tags((string)$this->label),
         // не form: окно выводится внутри формы записи, вложенную форму браузер отбросит
         content: '<div class="edit-table__form" data-sf-table-form>' . $controls . '</div>',
-        footer: Button::drawButtonMain(
+        footer: Button::drawUIButtonsMain(
             text: 'Сохранить',
-            size: ButtonMainSize::Small,
+            size: UIButtonsMainSize::Small,
             theme: $buttonTheme,
             attributes: ['data-sf-table-save' => ''],
             iconLeft: 'check',
-        ) . Button::drawButtonMain(
+        ) . Button::drawUIButtonsMain(
             text: 'Отмена',
-            style: ButtonMainStyle::Secondary,
-            size: ButtonMainSize::Small,
+            style: UIButtonsMainStyle::Secondary,
+            size: UIButtonsMainSize::Small,
             theme: $buttonTheme,
             attributes: ['data-modal-close' => ''],
         ),

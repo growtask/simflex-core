@@ -3,27 +3,27 @@
 /** @var array $data */
 
 use Simflex\Core\Layout\Components\Base\BaseNav\BaseNavPagination\Layout as Pagination;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\Layout as Tab;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainSize;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainStyle;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainTheme;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\Layout as TextInput;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainSize;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\Layout as Tab;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainSize;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainStyle;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\Layout as TextInput;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainSize;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainTheme;
 
 $theme = $data['theme'];
 $page = $data['page'];
 $pageCount = $data['pageCount'];
-$arrow = fn(int $to, string $icon, string $label, bool $disabled) => Button::drawButtonMain(
+$arrow = fn(int $to, string $icon, string $label, bool $disabled) => Button::drawUIButtonsMain(
     link: $disabled ? '' : Pagination::getUrl($data['urlPattern'], $to, $data['urlPageOffset']),
     icon: $icon,
-    style: ButtonMainStyle::Flat,
-    size: ButtonMainSize::Small,
-    theme: ButtonMainTheme::from($theme),
+    style: UIButtonsMainStyle::Flat,
+    size: UIButtonsMainSize::Small,
+    theme: UIButtonsMainTheme::from($theme),
     attributes: ['aria-label' => $label],
     disabled: $disabled,
 );
@@ -32,12 +32,12 @@ $arrow = fn(int $to, string $icon, string $label, bool $disabled) => Button::dra
      aria-label="<?= htmlspecialchars($data['label']) ?>">
     <?php if ($data['type'] === 'more'): ?>
         <div class="pagination__more">
-            <?= Button::drawButtonMain(
+            <?= Button::drawUIButtonsMain(
                 text: $data['moreText'],
                 link: $page >= $pageCount ? '' : Pagination::getUrl($data['urlPattern'], $page + 1, $data['urlPageOffset']),
-                style: ButtonMainStyle::Secondary,
-                size: ButtonMainSize::Small,
-                theme: ButtonMainTheme::from($theme),
+                style: UIButtonsMainStyle::Secondary,
+                size: UIButtonsMainSize::Small,
+                theme: UIButtonsMainTheme::from($theme),
                 attributes: ['data-sf-pagination-more' => ''],
                 disabled: $page >= $pageCount,
             ) ?>
@@ -57,12 +57,12 @@ $arrow = fn(int $to, string $icon, string $label, bool $disabled) => Button::dra
                         <li class="pagination__gap pagination__item_desktop" aria-hidden="true">…</li>
                     <?php else: ?>
                         <li class="pagination__item<?= in_array($number, $data['mobilePages'], true) ? '' : ' pagination__item_desktop' ?>">
-                            <?= Tab::drawTabMain(
+                            <?= Tab::drawUITabsMain(
                                 text: (string)$number,
                                 link: Pagination::getUrl($data['urlPattern'], $number, $data['urlPageOffset']),
-                                style: TabMainStyle::Soft,
-                                size: TabMainSize::Small,
-                                theme: TabMainTheme::from($theme),
+                                style: UITabsMainStyle::Soft,
+                                size: UITabsMainSize::Small,
+                                theme: UITabsMainTheme::from($theme),
                                 attributes: ['aria-label' => 'Страница ' . $number],
                                 active: $number === $page,
                             ) ?>
@@ -77,11 +77,11 @@ $arrow = fn(int $to, string $icon, string $label, bool $disabled) => Button::dra
         <form class="pagination__search" data-sf-pagination-search
               data-url-pattern="<?= htmlspecialchars($data['urlPattern']) ?>" data-page-count="<?= $pageCount ?>"
               data-page-offset="<?= (int)$data['urlPageOffset'] ?>">
-            <?= TextInput::drawInputMain(
+            <?= TextInput::drawUIInputsMain(
                 className: 'pagination__input',
                 placeholder: 'Стр.',
-                size: InputMainSize::Small,
-                theme: InputMainTheme::from($theme),
+                size: UIInputsMainSize::Small,
+                theme: UIInputsMainTheme::from($theme),
                 reset: false,
                 attributes: [
                     'inputmode' => 'numeric',
@@ -89,11 +89,11 @@ $arrow = fn(int $to, string $icon, string $label, bool $disabled) => Button::dra
                     'name' => 'page',
                 ],
             ) ?>
-            <?= Button::drawButtonMain(
+            <?= Button::drawUIButtonsMain(
                 text: 'Перейти',
-                style: ButtonMainStyle::Gray,
-                size: ButtonMainSize::Small,
-                theme: ButtonMainTheme::from($theme),
+                style: UIButtonsMainStyle::Gray,
+                size: UIButtonsMainSize::Small,
+                theme: UIButtonsMainTheme::from($theme),
                 attributes: ['type' => 'submit'],
             ) ?>
         </form>

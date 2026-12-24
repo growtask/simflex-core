@@ -1,25 +1,25 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainState;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainState;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
 
 $esc = static fn($value): string => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
-$buttonTheme = ButtonMainTheme::from($data['theme']);
+$buttonTheme = UIButtonsMainTheme::from($data['theme']);
 $sticky = $data['style'] === 'sticky';
 $actions = '';
 if ($data['style'] !== 'compact') {
     if ($data['unavailable']) {
-        $actions .= Button::drawButtonMain(className: 'price__action', text: 'Недоступно', theme: $buttonTheme, disabled: true);
+        $actions .= Button::drawUIButtonsMain(className: 'price__action', text: 'Недоступно', theme: $buttonTheme, disabled: true);
     } elseif ($data['orderText'] !== '') {
-        $actions .= Button::drawButtonMain(className: 'price__action', text: $esc($data['orderText']), link: $data['orderLink'],
-            style: ButtonMainStyle::Primary, theme: $buttonTheme, attributes: $data['orderAttributes']);
+        $actions .= Button::drawUIButtonsMain(className: 'price__action', text: $esc($data['orderText']), link: $data['orderLink'],
+            style: UIButtonsMainStyle::Primary, theme: $buttonTheme, attributes: $data['orderAttributes']);
     }
     if ($data['askText'] !== '' && !$sticky) {
-        $actions .= Button::drawButtonMain(className: 'price__action', text: $esc($data['askText']), link: $data['askLink'],
-            style: ButtonMainStyle::Secondary, theme: $buttonTheme, attributes: $data['askAttributes']);
+        $actions .= Button::drawUIButtonsMain(className: 'price__action', text: $esc($data['askText']), link: $data['askLink'],
+            style: UIButtonsMainStyle::Secondary, theme: $buttonTheme, attributes: $data['askAttributes']);
     }
 }
 $classes = ['price', "price_style_{$data['style']}", "price-theme_{$data['theme']}",

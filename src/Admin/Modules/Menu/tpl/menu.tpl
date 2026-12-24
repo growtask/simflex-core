@@ -8,23 +8,23 @@
  * @var string $theme Тема админки
  */
 
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\Layout as Tab;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainSize;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainStyle;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainTheme;
-use Simflex\Core\Layout\Components\UI\Tooltip\TooltipMain\Layout as Tooltip;
-use Simflex\Core\Layout\Components\UI\Tooltip\TooltipMain\TooltipMainPosition;
-use Simflex\Core\Layout\Components\UI\Tooltip\TooltipMain\TooltipMainTheme;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\Layout as Tab;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainSize;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainStyle;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainTheme;
+use Simflex\Core\Layout\Components\UI\UITooltip\UITooltipMain\Layout as Tooltip;
+use Simflex\Core\Layout\Components\UI\UITooltip\UITooltipMain\UITooltipMainPosition;
+use Simflex\Core\Layout\Components\UI\UITooltip\UITooltipMain\UITooltipMainTheme;
 
-$tabTheme = TabMainTheme::from($theme);
-$tooltipTheme = TooltipMainTheme::from($theme);
-$drawItem = fn(array $item, bool $isCurrent) => Tab::drawTabMain(
+$tabTheme = UITabsMainTheme::from($theme);
+$tooltipTheme = UITooltipMainTheme::from($theme);
+$drawItem = fn(array $item, bool $isCurrent) => Tab::drawUITabsMain(
     className: 'menu-item',
     text: htmlspecialchars($item['name']),
     link: $item['link'],
     iconLeft: $item['icon'],
-    style: $isCurrent ? TabMainStyle::Soft : TabMainStyle::Flat,
-    size: TabMainSize::Small,
+    style: $isCurrent ? UITabsMainStyle::Soft : UITabsMainStyle::Flat,
+    size: UITabsMainSize::Small,
     theme: $tabTheme,
     attributes: ['data-sf-menu-item' => mb_strtolower($item['name'])],
     active: $isCurrent,
@@ -39,10 +39,10 @@ $groupIndex = 0;
         <?php $children = array_filter($menu[$id] ?? [], fn(array $child) => !$child['hidden']); ?>
         <?php if (!$children): ?>
             <li class="menu__leaf">
-                <?= Tooltip::drawTooltipMain(
+                <?= Tooltip::drawUITooltipMain(
                     $drawItem($item, $id === $currentId),
                     $item['name'],
-                    position: TooltipMainPosition::Left,
+                    position: UITooltipMainPosition::Left,
                     theme: $tooltipTheme,
                     className: 'menu__tooltip',
                 ) ?>
@@ -61,10 +61,10 @@ $groupIndex = 0;
         ?>
         <li class="menu-group<?= $isCurrent ? ' menu-group_current menu-group_open' : '' ?>"
             data-sf-menu-group="<?= htmlspecialchars($id) ?>">
-            <?= Tooltip::drawTooltipMain(
+            <?= Tooltip::drawUITooltipMain(
                 $head,
                 $item['name'],
-                position: TooltipMainPosition::Left,
+                position: UITooltipMainPosition::Left,
                 theme: $tooltipTheme,
                 className: 'menu__tooltip',
             ) ?>

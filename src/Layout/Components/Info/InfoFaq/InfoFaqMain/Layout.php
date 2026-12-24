@@ -5,7 +5,7 @@ namespace Simflex\Core\Layout\Components\Info\InfoFaq\InfoFaqMain;
 use Simflex\Core\Layout\LayoutBase;
 
 /**
- * Вопросы и ответы (Figma: FAQ/main): группы с заголовком и вопросами-аккордеонами UI/Accordion (filled; m, на
+ * Вопросы и ответы (Figma: FAQ/main): группы с заголовком и вопросами-аккордеонами UI/UIAccordion/UIAccordionMain (filled; m, на
  * планшете и телефоне — размер s), между группами линия. На широких экранах вопросы группы стоят в две колонки,
  * на узких в одну. Пункты открываются независимо друг от друга.
  *

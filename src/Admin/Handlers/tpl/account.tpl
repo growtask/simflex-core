@@ -7,32 +7,32 @@
 
 use Simflex\Core\Admin\Page;
 use Simflex\Core\Http\Csrf;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\Layout as TextInput;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainKind;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainLabelPos;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\Layout as TextInput;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainKind;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainLabelPos;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainTheme;
 
 $theme = Page::get()->getTheme();
-$input = fn(string $label, string $name, string $value, array $attributes = [], InputMainKind $kind = InputMainKind::Text)
-    => '<div class="form-input">' . TextInput::drawInputMain(
+$input = fn(string $label, string $name, string $value, array $attributes = [], UIInputsMainKind $kind = UIInputsMainKind::Text)
+    => '<div class="form-input">' . TextInput::drawUIInputsMain(
         placeholder: $label,
         labelText: $label,
-        labelPos: InputMainLabelPos::Standard,
-        theme: InputMainTheme::from($theme),
+        labelPos: UIInputsMainLabelPos::Standard,
+        theme: UIInputsMainTheme::from($theme),
         id: 'account-' . $name,
         attributes: $attributes + ($name !== '' ? ['name' => $name] : []),
         kind: $kind,
         value: $value,
         reset: false,
     ) . '</div>';
-$save = Button::drawButtonMain(
+$save = Button::drawUIButtonsMain(
     text: 'Сохранить',
-    size: ButtonMainSize::Small,
-    theme: ButtonMainTheme::from($theme),
+    size: UIButtonsMainSize::Small,
+    theme: UIButtonsMainTheme::from($theme),
     attributes: ['type' => 'submit'],
     iconLeft: 'check',
 );
@@ -54,11 +54,11 @@ $save = Button::drawButtonMain(
                         <?= $input('Роль', '', (string)$data['role_name'], ['disabled' => 'disabled']) ?>
                         <?= $input('Логин', '', (string)$data['login'], ['disabled' => 'disabled']) ?>
                         <?= $input('Имя', 'name', (string)$data['name']) ?>
-                        <?= $input('E-mail', 'email', (string)$data['email'], kind: InputMainKind::Email) ?>
+                        <?= $input('E-mail', 'email', (string)$data['email'], kind: UIInputsMainKind::Email) ?>
                         <?= $input('Новый пароль', 'password', '', [
                             'autocomplete' => 'new-password',
                             'placeholder' => 'Оставьте пустым, если не требуется изменить',
-                        ], InputMainKind::Password) ?>
+                        ], UIInputsMainKind::Password) ?>
                     </div>
                 </div>
             </section>
@@ -66,12 +66,12 @@ $save = Button::drawButtonMain(
     </div>
     <div class="edit-bar edit-bar-theme_<?= $theme ?>" role="toolbar" aria-label="Сохранение">
         <?= $save ?>
-        <?= Button::drawButtonMain(
+        <?= Button::drawUIButtonsMain(
             text: 'Выйти из админки',
             link: Page::url('logout'),
-            style: ButtonMainStyle::Outline,
-            size: ButtonMainSize::Small,
-            theme: ButtonMainTheme::from($theme),
+            style: UIButtonsMainStyle::Outline,
+            size: UIButtonsMainSize::Small,
+            theme: UIButtonsMainTheme::from($theme),
             iconLeft: 'log-out',
         ) ?>
     </div>

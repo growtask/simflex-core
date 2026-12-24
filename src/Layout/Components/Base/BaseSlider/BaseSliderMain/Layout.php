@@ -7,9 +7,9 @@ use Simflex\Core\Http\PageAssets;
 use Simflex\Core\Layout\Components\Base\BaseSlider\BaseSliderStep\Layout as BaseSliderStep;
 use Simflex\Core\Layout\Components\Base\BaseSlider\BaseSliderStep\BaseSliderStepSize;
 use Simflex\Core\Layout\Components\Base\BaseSlider\BaseSliderStep\BaseSliderStepTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
 use Simflex\Core\Layout\LayoutBase;
 
 /**
@@ -67,17 +67,17 @@ class Layout extends LayoutBase
         string              $className = '',
         array               $attributes = [],
     ): string {
-        $buttonTheme = ButtonMainTheme::from($theme->value);
-        $all = static fn(string $place): string => $heading && $allLink !== '' ? Button::drawButtonMain(
+        $buttonTheme = UIButtonsMainTheme::from($theme->value);
+        $all = static fn(string $place): string => $heading && $allLink !== '' ? Button::drawUIButtonsMain(
             className: 'slider__all slider__all_' . $place,
             text: htmlspecialchars($allText),
             link: $allLink,
-            style: ButtonMainStyle::Gray,
+            style: UIButtonsMainStyle::Gray,
             theme: $buttonTheme,
         ) : '';
-        $arrow = static fn(string $dir, string $text): string => Button::drawButtonMain(
+        $arrow = static fn(string $dir, string $text): string => Button::drawUIButtonsMain(
             className: 'slider__arrow slider__arrow_' . $dir,
-            style: ButtonMainStyle::Secondary,
+            style: UIButtonsMainStyle::Secondary,
             theme: $buttonTheme,
             attributes: ['aria-label' => $text, 'data-sf-slider-' . $dir => ''],
             iconLeft: 'arrow-' . ($dir === 'prev' ? 'left' : 'right'),

@@ -6,7 +6,7 @@ use Simflex\Core\Layout\LayoutBase;
 
 /**
  * Таблица сравнения тарифов (Figma Services/Tariff/table): до трёх тарифов колонками и до восьми возможностей строками
- * (входит — check, не входит — close, подсказка TooltipInfo). Рекомендуемый тариф (featured) — колонка color1/lighter
+ * (входит — check, не входит — close, подсказка UITooltipInfo). Рекомендуемый тариф (featured) — колонка color1/lighter
  * и кнопка primary. На телефоне виден один тариф: селектор над таблицей переключает его (script.js)
  */
 class Layout extends LayoutBase

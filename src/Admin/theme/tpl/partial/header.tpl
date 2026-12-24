@@ -7,10 +7,10 @@
  */
 
 use Simflex\Core\Admin\Page;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
 use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersAvatar\PartsPlaceholdersAvatarSize;
 use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersAvatar\Layout as Placeholder;
 use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersAvatar\PartsPlaceholdersAvatarTheme;
@@ -21,12 +21,12 @@ $user = Container::getUser();
 $userName = (string)($user?->name ?: $user?->login);
 ?>
 <header class="topbar topbar-theme_<?= $theme ?>">
-    <?= Button::drawButtonMain(
+    <?= Button::drawUIButtonsMain(
         className: 'topbar__burger',
         icon: 'menu',
-        style: ButtonMainStyle::Secondary,
-        size: ButtonMainSize::Small,
-        theme: ButtonMainTheme::from($theme),
+        style: UIButtonsMainStyle::Secondary,
+        size: UIButtonsMainSize::Small,
+        theme: UIButtonsMainTheme::from($theme),
         attributes: [
             'aria-label' => 'Открыть меню',
             'aria-controls' => 'sf-menu',

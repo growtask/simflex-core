@@ -1,42 +1,42 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Feedback\FeedbackNotice\FeedbackNoticeStyle;
-use Simflex\Core\Layout\Components\UI\Feedback\FeedbackNotice\FeedbackNoticeTheme;
-use Simflex\Core\Layout\Components\UI\Feedback\FeedbackNotice\Layout as Notice;
-use Simflex\Core\Layout\Components\UI\Navigation\NavigationProgress\Layout as Progress;
-use Simflex\Core\Layout\Components\UI\Navigation\NavigationProgress\NavigationProgressTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIFeedback\UIFeedbackNotice\UIFeedbackNoticeStyle;
+use Simflex\Core\Layout\Components\UI\UIFeedback\UIFeedbackNotice\UIFeedbackNoticeTheme;
+use Simflex\Core\Layout\Components\UI\UIFeedback\UIFeedbackNotice\Layout as Notice;
+use Simflex\Core\Layout\Components\UI\UINavigation\UINavigationProgress\Layout as Progress;
+use Simflex\Core\Layout\Components\UI\UINavigation\UINavigationProgress\UINavigationProgressTheme;
 
 $esc = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 $classes = ['info-meta', "info-meta-theme_{$data['theme']}", $data['className']];
-$buttonTheme = ButtonMainTheme::from($data['theme']);
+$buttonTheme = UIButtonsMainTheme::from($data['theme']);
 ?>
 
 <div class="<?= $esc(implode(' ', array_filter($classes))) ?>" <?= buildAttrs($data['attributes']) ?>>
     <?php if ($data['progress']): ?>
-        <?= Progress::drawNavigationProgress(
+        <?= Progress::drawUINavigationProgress(
             target: $data['progressTarget'],
             fixed: $data['progressFixed'],
-            theme: NavigationProgressTheme::from($data['theme']),
+            theme: UINavigationProgressTheme::from($data['theme']),
             className: 'info-meta__progress'
         ) ?>
     <?php endif; ?>
 
     <?php if ($data['archive']): ?>
-        <?= Notice::drawFeedbackNotice(
+        <?= Notice::drawUIFeedbackNotice(
             title: 'Это архивная версия',
             text: $data['archiveText'],
-            style: FeedbackNoticeStyle::Alert,
-            theme: FeedbackNoticeTheme::from($data['theme']),
-            buttons: $data['currentLink'] === '' ? '' : Button::drawButtonMain(
+            style: UIFeedbackNoticeStyle::Alert,
+            theme: UIFeedbackNoticeTheme::from($data['theme']),
+            buttons: $data['currentLink'] === '' ? '' : Button::drawUIButtonsMain(
                 text: 'Открыть действующую версию',
                 link: $data['currentLink'],
-                style: ButtonMainStyle::Monochrome,
-                size: ButtonMainSize::Small,
+                style: UIButtonsMainStyle::Monochrome,
+                size: UIButtonsMainSize::Small,
                 theme: $buttonTheme
             ),
             className: 'info-meta__notice'
@@ -57,22 +57,22 @@ $buttonTheme = ButtonMainTheme::from($data['theme']);
     <?php if ($data['pdfLink'] !== '' || $data['print']): ?>
         <div class="info-meta__actions">
             <?php if ($data['pdfLink'] !== ''): ?>
-                <?= Button::drawButtonMain(
+                <?= Button::drawUIButtonsMain(
                     className: 'info-meta__download',
                     text: 'Скачать PDF',
                     link: $data['pdfLink'],
-                    style: ButtonMainStyle::Secondary,
-                    size: ButtonMainSize::Small,
+                    style: UIButtonsMainStyle::Secondary,
+                    size: UIButtonsMainSize::Small,
                     theme: $buttonTheme,
                     attributes: ['download' => '', 'aria-label' => 'Скачать PDF'],
                     iconLeft: 'download'
                 ) ?>
             <?php endif; ?>
             <?php if ($data['print']): ?>
-                <?= Button::drawButtonMain(
+                <?= Button::drawUIButtonsMain(
                     className: 'info-meta__print',
-                    style: ButtonMainStyle::Secondary,
-                    size: ButtonMainSize::Small,
+                    style: UIButtonsMainStyle::Secondary,
+                    size: UIButtonsMainSize::Small,
                     theme: $buttonTheme,
                     attributes: ['data-info-print' => '', 'aria-label' => 'Печать', 'title' => 'Печать'],
                     iconLeft: 'printer'

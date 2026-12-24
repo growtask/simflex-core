@@ -10,14 +10,14 @@
 use Simflex\Core\Admin\Page;
 use Simflex\Core\Extensions\Alert\Alert;
 use Simflex\Core\Http\Csrf;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchCheckbox\SwitchCheckboxTheme;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchCheckbox\Layout as Checkbox;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\Layout as TextInput;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainKind;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesCheckBox\UISwitchesCheckBoxTheme;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesCheckBox\Layout as Checkbox;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\Layout as TextInput;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainKind;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainTheme;
 use Simflex\Core\System\Container;
 
 $theme = $page->getTheme();
@@ -32,10 +32,10 @@ $card = $page->drawLogo('auth__logo', '/')
     . '<h1 class="auth-card__title">Вход в панель управления</h1>'
     . $messages['notices']
     . '<div class="auth-card__fields">'
-    . TextInput::drawInputMain(
+    . TextInput::drawUIInputsMain(
         placeholder: 'Логин',
         labelText: 'Логин',
-        theme: InputMainTheme::from($theme),
+        theme: UIInputsMainTheme::from($theme),
         icon: 'user',
         attributes: [
             'name' => 'login[login]',
@@ -45,31 +45,31 @@ $card = $page->drawLogo('auth__logo', '/')
             'autofocus' => 'autofocus',
         ] + $errorAttributes,
     )
-    . TextInput::drawInputMain(
+    . TextInput::drawUIInputsMain(
         placeholder: 'Пароль',
         labelText: 'Пароль',
-        theme: InputMainTheme::from($theme),
+        theme: UIInputsMainTheme::from($theme),
         icon: 'lock-on',
         attributes: ['name' => 'login[password]', 'required' => 'required'] + $errorAttributes,
-        kind: InputMainKind::Password,
+        kind: UIInputsMainKind::Password,
     )
     . '</div>'
-    . Checkbox::drawSwitchCheckbox(
+    . Checkbox::drawUISwitchesCheckBox(
         text: 'Запомнить меня',
-        theme: SwitchCheckboxTheme::from($theme),
+        theme: UISwitchesCheckBoxTheme::from($theme),
         attributes: ['name' => 'login[remember]', 'checked' => 'checked'],
     )
     . '<div class="auth-card__buttons">'
-    . Button::drawButtonMain(
+    . Button::drawUIButtonsMain(
         text: 'Войти',
-        theme: ButtonMainTheme::from($theme),
+        theme: UIButtonsMainTheme::from($theme),
         attributes: ['type' => 'submit'],
     )
-    . Button::drawButtonMain(
+    . Button::drawUIButtonsMain(
         className: 'auth-card__restore',
         text: 'Не помню пароль',
-        style: ButtonMainStyle::Secondary,
-        theme: ButtonMainTheme::from($theme),
+        style: UIButtonsMainStyle::Secondary,
+        theme: UIButtonsMainTheme::from($theme),
     )
     . '</div>'
     . '<p class="auth-card__text" id="login-restore-sent" role="status" hidden>Заявка успешно отправлена</p>'

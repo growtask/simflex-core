@@ -12,10 +12,10 @@
  */
 
 use Simflex\Core\Admin\Page;
-use Simflex\Core\Layout\Components\UI\Textarea\Layout as Textarea;
-use Simflex\Core\Layout\Components\UI\Textarea\TextareaLabelPos;
-use Simflex\Core\Layout\Components\UI\Textarea\TextareaSize;
-use Simflex\Core\Layout\Components\UI\Textarea\TextareaTheme;
+use Simflex\Core\Layout\Components\UI\UITextarea\UITextareaMain\Layout as UITextareaMain;
+use Simflex\Core\Layout\Components\UI\UITextarea\UITextareaMain\UITextareaMainLabelPos;
+use Simflex\Core\Layout\Components\UI\UITextarea\UITextareaMain\UITextareaMainSize;
+use Simflex\Core\Layout\Components\UI\UITextarea\UITextareaMain\UITextareaMainTheme;
 
 $attributes = ['name' => $name, 'aria-label' => strip_tags((string)$this->label)];
 if ($readonly) {
@@ -34,16 +34,16 @@ $editorJson = $editor
                   name="<?= htmlspecialchars($name) ?>"><?= htmlspecialchars((string)$value) ?></textarea>
     </div>
 <?php else: ?>
-    <?= Textarea::drawTextarea(
+    <?= UITextareaMain::drawUITextareaMain(
         className: 'form-input__textarea',
         value: (string)$value,
         placeholder: (string)$placeholder,
         maxLength: 0,
         counter: false,
         id: 'field-' . $name,
-        labelPos: TextareaLabelPos::Hidden,
-        size: TextareaSize::Small,
-        theme: TextareaTheme::from(Page::get()->getTheme()),
+        labelPos: UITextareaMainLabelPos::Hidden,
+        size: UITextareaMainSize::Small,
+        theme: UITextareaMainTheme::from(Page::get()->getTheme()),
         attributes: $attributes,
     ) ?>
 <?php endif; ?>

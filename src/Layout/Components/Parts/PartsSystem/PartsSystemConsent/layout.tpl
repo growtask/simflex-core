@@ -2,28 +2,28 @@
 
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\UI\Link\LinkMain\Layout as Link;
-use Simflex\Core\Layout\Components\UI\Link\LinkMain\LinkMainSize;
-use Simflex\Core\Layout\Components\UI\Link\LinkMain\LinkMainTheme;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchCheckbox\SwitchCheckboxSize;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchCheckbox\SwitchCheckboxStyle;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchCheckbox\SwitchCheckboxTheme;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchCheckbox\Layout as Checkbox;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksMain\Layout as Link;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksMain\UILinksMainSize;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksMain\UILinksMainTheme;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesCheckBox\UISwitchesCheckBoxSize;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesCheckBox\UISwitchesCheckBoxStyle;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesCheckBox\UISwitchesCheckBoxTheme;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesCheckBox\Layout as Checkbox;
 
-$link = Link::drawLinkMain(
+$link = Link::drawUILinksMain(
     className: 'consent__link',
     text: htmlspecialchars($data['linkText']),
     href: $data['policyUrl'],
-    size: LinkMainSize::Medium,
-    theme: LinkMainTheme::from($data['theme']),
+    size: UILinksMainSize::Medium,
+    theme: UILinksMainTheme::from($data['theme']),
 );
 ?>
-<?= Checkbox::drawSwitchCheckbox(
+<?= Checkbox::drawUISwitchesCheckBox(
     className: trim("consent consent-theme_{$data['theme']} {$data['className']}"),
     text: htmlspecialchars($data['text']) . ' ' . $link,
-    style: SwitchCheckboxStyle::Solid,
-    size: SwitchCheckboxSize::Small,
-    theme: SwitchCheckboxTheme::from($data['theme']),
+    style: UISwitchesCheckBoxStyle::Solid,
+    size: UISwitchesCheckBoxSize::Small,
+    theme: UISwitchesCheckBoxTheme::from($data['theme']),
     attributes: $data['attributes'],
     error: $data['error'],
 ) ?>

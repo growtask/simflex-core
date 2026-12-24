@@ -5,17 +5,17 @@ use Simflex\Core\Layout\Components\Base\BaseSlider\BaseSliderStep\Layout as Step
 use Simflex\Core\Layout\Components\Base\BaseSlider\BaseSliderStep\BaseSliderStepSize;
 use Simflex\Core\Layout\Components\Base\BaseSlider\BaseSliderStep\BaseSliderStepTheme;
 use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersImg\Layout as PartsPlaceholdersImg;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
 
 $slides = $data['slides'];
 $total = count($slides);
 $multiple = $total > 1;
 $h = 'h' . (int)$data['headingLevel'];
 $esc = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
-$buttonTheme = $data['theme'] === 'dark' ? ButtonMainTheme::Dark : ButtonMainTheme::Light;
+$buttonTheme = $data['theme'] === 'dark' ? UIButtonsMainTheme::Dark : UIButtonsMainTheme::Light;
 
 $classes = ['page-main', "page-main-theme_{$data['theme']}", $multiple ? 'page-main_multiple' : '', $data['className'] ?? ''];
 $attrs = ($data['attributes'] ?? []) + [
@@ -31,13 +31,13 @@ if ($multiple) {
     ];
 }
 $button = static fn(string $class, array $slide, string $textKey, string $linkKey): string => (($slide[$textKey] ?? '') !== '' && ($slide[$linkKey] ?? '') !== '')
-    ? Button::drawButtonMain(
+    ? Button::drawUIButtonsMain(
         className: $class,
         text: htmlspecialchars((string)$slide[$textKey]),
         link: (string)$slide[$linkKey],
-        style: ButtonMainStyle::Primary,
-        size: ButtonMainSize::Medium,
-        theme: ButtonMainTheme::Light,
+        style: UIButtonsMainStyle::Primary,
+        size: UIButtonsMainSize::Medium,
+        theme: UIButtonsMainTheme::Light,
         iconRight: 'arrow-up-right'
     )
     : '';
@@ -90,19 +90,19 @@ $button = static fn(string $class, array $slide, string $textKey, string $linkKe
 
         <?php if ($multiple && $data['arrows']): ?>
             <div class="page-main__arrows">
-                <?= Button::drawButtonMain(
+                <?= Button::drawUIButtonsMain(
                     className: 'page-main__arrow page-main__arrow_prev',
-                    style: ButtonMainStyle::Secondary,
-                    size: ButtonMainSize::Medium,
+                    style: UIButtonsMainStyle::Secondary,
+                    size: UIButtonsMainSize::Medium,
                     theme: $buttonTheme,
                     iconLeft: 'arrow-left',
                     disabled: true,
                     attributes: ['aria-label' => $data['prevLabel'], 'data-page-main-prev' => '']
                 ) ?>
-                <?= Button::drawButtonMain(
+                <?= Button::drawUIButtonsMain(
                     className: 'page-main__arrow page-main__arrow_next',
-                    style: ButtonMainStyle::Secondary,
-                    size: ButtonMainSize::Medium,
+                    style: UIButtonsMainStyle::Secondary,
+                    size: UIButtonsMainSize::Medium,
                     theme: $buttonTheme,
                     iconLeft: 'arrow-right',
                     attributes: ['aria-label' => $data['nextLabel'], 'data-page-main-next' => '']

@@ -3,10 +3,10 @@
 namespace Simflex\Core\Layout\Components\Common\CommonHeader;
 
 use Simflex\Core\Http\Menu as SiteMenu;
-use Simflex\Core\Layout\Components\UI\Dropdown\DropdownTab\Layout as DropdownTab;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\Layout as Tab;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainSize;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainStyle;
+use Simflex\Core\Layout\Components\UI\UIDropdown\UIDropdownTab\Layout as UIDropdownTab;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\Layout as Tab;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainSize;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainStyle;
 use Simflex\Core\Layout\LayoutBase;
 use Simflex\Core\System\Container;
 
@@ -31,7 +31,7 @@ class Layout extends LayoutBase
      * @param string $logoHref Адрес главной страницы
      * @param string $phone Телефон (текст и значение для tel:); пусто - не выводится
      * @param string $email Почта; пусто - не выводится
-     * @param array<string,string> $socials Соцсети: значение ButtonSocialSmallNetwork (telegram, vkontakte, whatsapp...) => адрес
+     * @param array<string,string> $socials Соцсети: значение UIButtonsSocialSmallNetwork (telegram, vkontakte, whatsapp...) => адрес
      * @param string $buttonText Текст кнопки; пусто - кнопки нет
      * @param string $buttonModal Значение data-modal кнопки: окно, которое она открывает
      * @param string $mobileMenuId Идентификатор мобильного меню (его выводит сама шапка)
@@ -74,7 +74,7 @@ class Layout extends LayoutBase
     }
 
     /**
-     * Навигация шапки: Tab для простых пунктов и DropdownTab для пунктов с подпунктами
+     * Навигация шапки: Tab для простых пунктов и UIDropdownTab для пунктов с подпунктами
      *
      * @param array<int,array<string,mixed>> $items Пункты меню
      * @param string $idPrefix Префикс идентификаторов подменю (в закреплённой копии шапки другой)
@@ -104,21 +104,21 @@ class Layout extends LayoutBase
                         'active' => !empty($child['active']),
                     ];
                 }
-                $html .= DropdownTab::drawDropdownTab(
+                $html .= UIDropdownTab::drawUIDropdownTab(
                     text: htmlspecialchars((string)$item['text']),
                     link: (string)($item['link'] ?? ''),
-                    style: \Simflex\Core\Layout\Components\UI\Dropdown\DropdownTab\DropdownTabStyle::Secondary,
-                    size: \Simflex\Core\Layout\Components\UI\Dropdown\DropdownTab\DropdownTabSize::Small,
+                    style: \Simflex\Core\Layout\Components\UI\UIDropdown\UIDropdownTab\UIDropdownTabStyle::Secondary,
+                    size: \Simflex\Core\Layout\Components\UI\UIDropdown\UIDropdownTab\UIDropdownTabSize::Small,
                     options: $options,
                     active: !empty($item['active']),
                     id: $idPrefix . '-' . $i
                 );
             } else {
-                $html .= Tab::drawTabMain(
+                $html .= Tab::drawUITabsMain(
                     text: htmlspecialchars((string)$item['text']),
                     link: (string)$item['link'],
-                    style: TabMainStyle::Secondary,
-                    size: TabMainSize::Small,
+                    style: UITabsMainStyle::Secondary,
+                    size: UITabsMainSize::Small,
                     active: !empty($item['active'])
                 );
             }

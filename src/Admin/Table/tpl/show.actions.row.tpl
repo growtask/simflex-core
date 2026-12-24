@@ -9,46 +9,46 @@
  */
 
 use Simflex\Core\Admin\Page;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\ButtonIconSmallStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\ButtonIconSmallTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\Layout as ButtonIcon;
-use Simflex\Core\Layout\Components\UI\Dropdown\DropdownMain\DropdownMainSize;
-use Simflex\Core\Layout\Components\UI\Dropdown\DropdownMain\DropdownMainTheme;
-use Simflex\Core\Layout\Components\UI\Dropdown\DropdownMain\Layout as Dropdown;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\UIButtonsIconSmallStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\UIButtonsIconSmallTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\Layout as ButtonIcon;
+use Simflex\Core\Layout\Components\UI\UIDropdown\UIDropdownMain\UIDropdownMainSize;
+use Simflex\Core\Layout\Components\UI\UIDropdown\UIDropdownMain\UIDropdownMainTheme;
+use Simflex\Core\Layout\Components\UI\UIDropdown\UIDropdownMain\Layout as Dropdown;
 
 $theme = Page::get()->getTheme();
-$iconTheme = ButtonIconSmallTheme::from($theme);
+$iconTheme = UIButtonsIconSmallTheme::from($theme);
 $id = $row[$this->pk->name];
 ?>
 <div class="table__body-item-btns row-actions">
     <?php if ($this->canEdit): ?>
-        <div class="tooltip-row1-edit"><?= ButtonIcon::drawButtonIconSmall(
+        <div class="tooltip-row1-edit"><?= ButtonIcon::drawUIButtonsIconSmall(
             icon: 'pencil-line',
             label: 'Редактировать',
-            style: ButtonIconSmallStyle::Secondary,
+            style: UIButtonsIconSmallStyle::Secondary,
             theme: $iconTheme,
             link: '?action=form&' . rawurlencode($this->pk->name) . '=' . rawurlencode((string)$id),
         ) ?></div>
     <?php endif ?>
     <?php if ($this->canDelete): ?>
-        <div class="tooltip-row1-delete"><?= ButtonIcon::drawButtonIconSmall(
+        <div class="tooltip-row1-delete"><?= ButtonIcon::drawUIButtonsIconSmall(
             icon: 'trash',
             label: 'Удалить',
-            style: ButtonIconSmallStyle::Secondary,
+            style: UIButtonsIconSmallStyle::Secondary,
             theme: $iconTheme,
             attributes: ['data-sf-row-delete' => '?action=delete&rows[]=' . rawurlencode((string)$id)],
         ) ?></div>
     <?php endif ?>
-    <div class="tooltip-row1-info"><?= Dropdown::drawDropdownMainMenu(
-        ButtonIcon::drawButtonIconSmall(
+    <div class="tooltip-row1-info"><?= Dropdown::drawUIDropdownMainMenu(
+        ButtonIcon::drawUIButtonsIconSmall(
             icon: 'dots-vertical',
             label: 'Ещё',
-            style: ButtonIconSmallStyle::Secondary,
+            style: UIButtonsIconSmallStyle::Secondary,
             theme: $iconTheme,
         ),
         [['text' => 'Информация', 'icon' => 'notify-info', 'attributes' => ['data-sf-row-info' => (string)$id]]],
-        size: DropdownMainSize::ExtraSmall,
-        theme: DropdownMainTheme::from($theme),
+        size: UIDropdownMainSize::ExtraSmall,
+        theme: UIDropdownMainTheme::from($theme),
         label: 'Действия с записью ' . $id,
     ) ?></div>
 </div>

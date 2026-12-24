@@ -4,19 +4,19 @@
 use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersImg\Layout as PartsPlaceholdersImg;
 use Simflex\Core\Layout\Components\Promo\PromoOffers\PromoOffersCoupon\Layout as PromoOffersCoupon;
 use Simflex\Core\Layout\Components\Promo\PromoOffers\PromoOffersCoupon\PromoOffersCouponTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Input\InputEmail\Layout as InputEmail;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainTheme;
-use Simflex\Core\Layout\Components\UI\Marker\Layout as Marker;
-use Simflex\Core\Layout\Components\UI\Marker\MarkerSize;
-use Simflex\Core\Layout\Components\UI\Marker\MarkerStyle;
-use Simflex\Core\Layout\Components\UI\Marker\MarkerTheme;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchCheckbox\Layout as Checkbox;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchCheckbox\SwitchCheckboxSize;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchCheckbox\SwitchCheckboxTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsEmail\Layout as UIInputsEmail;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\Layout as UIMarkerMain;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\UIMarkerMainSize;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\UIMarkerMainStyle;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\UIMarkerMainTheme;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesCheckBox\Layout as Checkbox;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesCheckBox\UISwitchesCheckBoxSize;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesCheckBox\UISwitchesCheckBoxTheme;
 
 $esc = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 $dark = $data['theme'] === 'dark';
@@ -39,28 +39,28 @@ $successText = str_replace('%email%', $esc($data['email'] !== '' ? $data['email'
             <?php if ($data['text'] !== ''): ?><p class="offer-subscribe__desc"><?= $esc($data['text']) ?></p><?php endif; ?>
         </div>
         <form class="offer-subscribe__form" method="post" action="<?= $esc($data['action']) ?>" novalidate data-offer-subscribe-form>
-            <?= InputEmail::drawInputEmail(
+            <?= UIInputsEmail::drawUIInputsEmail(
                 placeholder: $data['placeholder'],
-                theme: $dark ? InputMainTheme::Dark : InputMainTheme::Light,
+                theme: $dark ? UIInputsMainTheme::Dark : UIInputsMainTheme::Light,
                 value: $data['email'],
                 error: $state === 'error' ? $data['error'] : '',
                 attributes: ['name' => 'email', 'required' => 'required', 'autocomplete' => 'email'] + ($sending ? ['readonly' => 'readonly'] : []),
                 className: 'offer-subscribe__email'
             ) ?>
-            <?= Checkbox::drawSwitchCheckbox(
+            <?= Checkbox::drawUISwitchesCheckBox(
                 className: 'offer-subscribe__consent',
                 text: $data['consentText'],
-                size: SwitchCheckboxSize::Medium,
-                theme: $dark ? SwitchCheckboxTheme::Dark : SwitchCheckboxTheme::Light,
+                size: UISwitchesCheckBoxSize::Medium,
+                theme: $dark ? UISwitchesCheckBoxTheme::Dark : UISwitchesCheckBoxTheme::Light,
                 attributes: ['name' => 'consent', 'value' => '1', 'required' => 'required']
             ) ?>
             <p class="offer-subscribe__consent-error" role="alert" data-offer-subscribe-consent-error hidden><?= $esc($data['consentError']) ?></p>
-            <?= Button::drawButtonMain(
+            <?= Button::drawUIButtonsMain(
                 className: 'offer-subscribe__submit',
                 text: $esc($data['buttonText']),
-                style: ButtonMainStyle::Primary,
-                size: ButtonMainSize::Medium,
-                theme: $dark ? ButtonMainTheme::Dark : ButtonMainTheme::Light,
+                style: UIButtonsMainStyle::Primary,
+                size: UIButtonsMainSize::Medium,
+                theme: $dark ? UIButtonsMainTheme::Dark : UIButtonsMainTheme::Light,
                 load: $sending,
                 attributes: ['type' => 'submit']
             ) ?>
@@ -68,7 +68,7 @@ $successText = str_replace('%email%', $esc($data['email'] !== '' ? $data['email'
         </form>
     </div>
     <div class="offer-subscribe__result" data-offer-subscribe-result role="status" <?= $success ? '' : 'hidden' ?>>
-        <?= Marker::drawMarker(className: 'offer-subscribe__marker', icon: 'check', size: MarkerSize::ExtraLarge, style: MarkerStyle::Success, theme: $dark ? MarkerTheme::Dark : MarkerTheme::Light) ?>
+        <?= UIMarkerMain::drawUIMarkerMain(className: 'offer-subscribe__marker', icon: 'check', size: UIMarkerMainSize::ExtraLarge, style: UIMarkerMainStyle::Success, theme: $dark ? UIMarkerMainTheme::Dark : UIMarkerMainTheme::Light) ?>
         <div class="offer-subscribe__text offer-subscribe__text_center">
             <p class="offer-subscribe__title"><?= $esc($data['successTitle']) ?></p>
             <p class="offer-subscribe__desc" data-offer-subscribe-success-text data-template="<?= $esc($data['successText']) ?>"><?= $successText ?></p>

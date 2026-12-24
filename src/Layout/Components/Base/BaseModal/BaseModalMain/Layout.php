@@ -2,10 +2,10 @@
 
 namespace Simflex\Core\Layout\Components\Base\BaseModal\BaseModalMain;
 
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
 use Simflex\Core\Layout\LayoutBase;
 
 /**
@@ -50,11 +50,11 @@ class Layout extends LayoutBase
         string $headAction = '',
         bool $inline = false,
     ): string {
-        $closeButton = Button::drawButtonMain(
+        $closeButton = Button::drawUIButtonsMain(
             className: 'modal__close',
-            style: ButtonMainStyle::Gray,
-            size: ButtonMainSize::Medium,
-            theme: $theme === BaseModalMainTheme::Dark ? ButtonMainTheme::Dark : ButtonMainTheme::Light,
+            style: UIButtonsMainStyle::Gray,
+            size: UIButtonsMainSize::Medium,
+            theme: $theme === BaseModalMainTheme::Dark ? UIButtonsMainTheme::Dark : UIButtonsMainTheme::Light,
             iconLeft: 'close',
             attributes: ['type' => 'button', 'aria-label' => $closeLabel, 'data-modal-close' => ''],
         );

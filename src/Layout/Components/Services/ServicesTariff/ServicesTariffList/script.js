@@ -1,5 +1,5 @@
 /*
- * Блок тарифов (ServicesTariffList): переключатель периода (SelectorMain, событие sf-selector-change) показывает цены за
+ * Блок тарифов (ServicesTariffList): переключатель периода (UISelectorMain, событие sf-selector-change) показывает цены за
  * месяц или за год у всех тарифов (класс tariff-list_period_year). На планшете и телефоне (до 1024 px) ряд — слайдер
  * swiper с точками; на широком экране слайдер снимается.
  */

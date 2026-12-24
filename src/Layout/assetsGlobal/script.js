@@ -6,7 +6,7 @@
  *   motionMs(el, name, def)   - длительность токена движения (--motion-base и т. п.) в мс
  *   finePointer()             - мышь (hover и точный указатель)
  *   hoverGrow(el, opts)       - увеличение при наведении и уменьшение при нажатии (--sf-grow, --sf-press)
- *   buttonLoad(btn, on)       - загрузка кнопки ButtonMain: спиннер, aria-busy, морф в круг
+ *   buttonLoad(btn, on)       - загрузка кнопки UIButtonsMain: спиннер, aria-busy, морф в круг
  *   buttonResult(btn, type)   - результат после загрузки: 'success' | 'error' на ~900 мс
  *
  * html.sf-kbd - последний ввод с клавиатуры: кольца фокуса полей и открытие меню по фокусу только в этом режиме

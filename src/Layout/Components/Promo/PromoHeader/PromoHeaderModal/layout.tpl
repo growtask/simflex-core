@@ -1,10 +1,10 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
 
 $classes = ['header-modal', "header-modal-theme_{$data['theme']}", $data['className'] ?? ''];
 $hasText = $data['title'] !== '' || $data['text'] !== '';
@@ -22,13 +22,13 @@ $hasButton = $data['buttonText'] !== '' && $data['buttonLink'] !== '';
         </div>
     <?php endif; ?>
     <?php if ($hasButton): ?>
-        <?= Button::drawButtonMain(
+        <?= Button::drawUIButtonsMain(
             className: 'header-modal__button',
             text: htmlspecialchars($data['buttonText']),
             link: $data['buttonLink'],
-            style: ButtonMainStyle::Primary,
-            size: ButtonMainSize::Medium,
-            theme: ButtonMainTheme::from($data['theme'])
+            style: UIButtonsMainStyle::Primary,
+            size: UIButtonsMainSize::Medium,
+            theme: UIButtonsMainTheme::from($data['theme'])
         ) ?>
     <?php endif; ?>
 </div>

@@ -7,10 +7,10 @@
  * @var string $theme
  */
 
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\Layout as Tab;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainSize;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainStyle;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainTheme;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\Layout as Tab;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainSize;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainStyle;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainTheme;
 
 $visible = fn(array $items) => array_filter($items, fn(array $item) => !$item['hidden']);
 ?>
@@ -27,14 +27,14 @@ $visible = fn(array $items) => array_filter($items, fn(array $item) => !$item['h
                 <ul class="group-card__items">
                     <?php foreach ($children as $child): ?>
                         <li>
-                            <?= Tab::drawTabMain(
+                            <?= Tab::drawUITabsMain(
                                 className: 'group-card__item',
                                 text: htmlspecialchars($child['name']),
                                 link: $child['link'],
                                 iconLeft: $child['icon'],
-                                style: TabMainStyle::Flat,
-                                size: TabMainSize::Small,
-                                theme: TabMainTheme::from($theme),
+                                style: UITabsMainStyle::Flat,
+                                size: UITabsMainSize::Small,
+                                theme: UITabsMainTheme::from($theme),
                             ) ?>
                         </li>
                     <?php endforeach; ?>

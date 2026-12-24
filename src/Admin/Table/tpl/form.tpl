@@ -20,26 +20,26 @@ use Simflex\Core\Admin\Fields\Field;
 use Simflex\Core\Admin\Page;
 use Simflex\Core\Helpers\Str;
 use Simflex\Core\Http\Csrf;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\ButtonIconSmallStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\ButtonIconSmallTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\Layout as ButtonIcon;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchCheckbox\SwitchCheckboxSize;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchCheckbox\SwitchCheckboxTheme;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchCheckbox\Layout as Checkbox;
-use Simflex\Core\Layout\Components\UI\Feedback\FeedbackNotice\Layout as Notice;
-use Simflex\Core\Layout\Components\UI\Feedback\FeedbackNotice\FeedbackNoticeStyle;
-use Simflex\Core\Layout\Components\UI\Feedback\FeedbackNotice\FeedbackNoticeTheme;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\Layout as Tab;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainSize;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainStyle;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\TabMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\UIButtonsIconSmallStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\UIButtonsIconSmallTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\Layout as ButtonIcon;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesCheckBox\UISwitchesCheckBoxSize;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesCheckBox\UISwitchesCheckBoxTheme;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesCheckBox\Layout as Checkbox;
+use Simflex\Core\Layout\Components\UI\UIFeedback\UIFeedbackNotice\Layout as Notice;
+use Simflex\Core\Layout\Components\UI\UIFeedback\UIFeedbackNotice\UIFeedbackNoticeStyle;
+use Simflex\Core\Layout\Components\UI\UIFeedback\UIFeedbackNotice\UIFeedbackNoticeTheme;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\Layout as Tab;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainSize;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainStyle;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\UITabsMainTheme;
 
 $theme = Page::get()->getTheme();
-$buttonTheme = ButtonMainTheme::from($theme);
+$buttonTheme = UIButtonsMainTheme::from($theme);
 $isGroup = $isGroup ?? false;
 
 /** Поле формы (form-input): название, поле, подсказка, ошибка; при групповом редактировании — «Изменять это поле» */
@@ -51,11 +51,11 @@ $drawInputMain = function (Field $field, string $input) use ($isGroup, $theme): 
     $html = '<div class="' . $classes . '" data-field="' . htmlspecialchars($field->name) . '"'
         . ($errors ? ' data-sf-error' : '') . '>';
     if ($isGroup) {
-        $html .= Checkbox::drawSwitchCheckbox(
+        $html .= Checkbox::drawUISwitchesCheckBox(
             className: 'form-input__bulk',
             text: 'Изменять это поле',
-            size: SwitchCheckboxSize::Small,
-            theme: SwitchCheckboxTheme::from($theme),
+            size: UISwitchesCheckBoxSize::Small,
+            theme: UISwitchesCheckBoxTheme::from($theme),
             attributes: ['name' => 'set[' . $field->name . ']', 'data-sf-bulk' => ''],
         );
     }
@@ -149,10 +149,10 @@ foreach ($this->errors as $key => $error) {
         $errorTexts[] = (is_string($key) ? strip_tags($key) . ': ' : '') . strip_tags((string)$text);
     }
 }
-$save = fn(string $class) => Button::drawButtonMain(
+$save = fn(string $class) => Button::drawUIButtonsMain(
     className: $class,
     text: 'Сохранить',
-    size: ButtonMainSize::Small,
+    size: UIButtonsMainSize::Small,
     theme: $buttonTheme,
     attributes: ['type' => 'submit', 'name' => 'submit_apply'],
     iconLeft: 'check',
@@ -176,11 +176,11 @@ $save = fn(string $class) => Button::drawButtonMain(
     <?= Page::get()->drawPageHead(strip_tags(html_entity_decode($title)), $save('page-head__save')) ?>
 
     <?php if ($errorTexts): ?>
-        <?= Notice::drawFeedbackNotice(
+        <?= Notice::drawUIFeedbackNotice(
             'При сохранении возникли ошибки',
             implode('; ', $errorTexts),
-            FeedbackNoticeStyle::Error,
-            FeedbackNoticeTheme::from($theme),
+            UIFeedbackNoticeStyle::Error,
+            UIFeedbackNoticeTheme::from($theme),
             className: 'edit-form__errors',
         ) ?>
     <?php endif; ?>
@@ -188,12 +188,12 @@ $save = fn(string $class) => Button::drawButtonMain(
     <?php if ($hasTabs): ?>
         <div class="edit-tabs" role="tablist" aria-label="Разделы формы">
             <?php foreach ($tabs as $tab => $tabLabel): ?>
-                <?= Tab::drawTabMain(
+                <?= Tab::drawUITabsMain(
                     className: 'edit-tabs__tab',
                     text: htmlspecialchars($tabLabel),
-                    style: TabMainStyle::Underline,
-                    size: TabMainSize::Small,
-                    theme: TabMainTheme::from($theme),
+                    style: UITabsMainStyle::Underline,
+                    size: UITabsMainSize::Small,
+                    theme: UITabsMainTheme::from($theme),
                     attributes: ['role' => 'tab', 'data-sf-tab-button' => $tabIds[$tab], 'id' => $tabIds[$tab] . '-button'],
                     active: $tab === array_key_first($tabs),
                 ) ?>
@@ -216,12 +216,12 @@ $save = fn(string $class) => Button::drawButtonMain(
             <aside class="edit-aside" aria-label="Дополнительно" data-sf-edit-aside>
                 <div class="edit-aside__head">
                     <span class="edit-aside__title">Дополнительно</span>
-                    <?= ButtonIcon::drawButtonIconSmall(
+                    <?= ButtonIcon::drawUIButtonsIconSmall(
                         icon: 'panel-right-close',
                         label: 'Скрыть панель',
                         className: 'edit-aside__toggle',
-                        style: ButtonIconSmallStyle::Secondary,
-                        theme: ButtonIconSmallTheme::from($theme),
+                        style: UIButtonsIconSmallStyle::Secondary,
+                        theme: UIButtonsIconSmallTheme::from($theme),
                         attributes: ['data-sf-aside-toggle' => '', 'aria-expanded' => 'true'],
                     ) ?>
                 </div>
@@ -247,20 +247,20 @@ $save = fn(string $class) => Button::drawButtonMain(
 
     <div class="edit-bar edit-bar-theme_<?= $theme ?>" role="toolbar" aria-label="Сохранение">
         <?= $save('edit-bar__save') ?>
-        <?= Button::drawButtonMain(
+        <?= Button::drawUIButtonsMain(
             className: 'edit-bar__save-exit',
             text: 'Сохранить и выйти',
-            style: ButtonMainStyle::Secondary,
-            size: ButtonMainSize::Small,
+            style: UIButtonsMainStyle::Secondary,
+            size: UIButtonsMainSize::Small,
             theme: $buttonTheme,
             attributes: ['type' => 'submit', 'name' => 'submit_save'],
         ) ?>
-        <?= Button::drawButtonMain(
+        <?= Button::drawUIButtonsMain(
             className: 'edit-bar__cancel',
             text: 'Отмена',
             link: Page::get()->getPath(),
-            style: ButtonMainStyle::Outline,
-            size: ButtonMainSize::Small,
+            style: UIButtonsMainStyle::Outline,
+            size: UIButtonsMainSize::Small,
             theme: $buttonTheme,
         ) ?>
     </div>

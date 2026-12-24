@@ -7,8 +7,8 @@
 
 use Simflex\Core\Layout\Components\Base\BaseNav\BaseNavMenu\Layout as BaseNavMenu;
 use Simflex\Core\Layout\Components\Base\BaseNav\BaseNavMenu\BaseNavMenuTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonSocialSmall\ButtonSocialSmallNetwork;
-use Simflex\Core\Layout\Components\UI\Link\LinkContact\LinkContactType;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsSocialSmall\UIButtonsSocialSmallNetwork;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksContact\UILinksContactType;
 
 $theme = BaseNavMenuTheme::from($theme);
 $items = static fn(bool $open): array => [
@@ -20,12 +20,12 @@ $items = static fn(bool $open): array => [
     ]],
 ];
 $contacts = [
-    ['type' => LinkContactType::Phone, 'value' => '+7 (800) 555-35-35'],
-    ['type' => LinkContactType::Email, 'value' => 'info@example.com'],
+    ['type' => UILinksContactType::Phone, 'value' => '+7 (800) 555-35-35'],
+    ['type' => UILinksContactType::Email, 'value' => 'info@example.com'],
 ];
 $socials = [
-    ['network' => ButtonSocialSmallNetwork::Telegram, 'href' => '#telegram'],
-    ['network' => ButtonSocialSmallNetwork::Vkontakte, 'href' => '#vk'],
+    ['network' => UIButtonsSocialSmallNetwork::Telegram, 'href' => '#telegram'],
+    ['network' => UIButtonsSocialSmallNetwork::Vkontakte, 'href' => '#vk'],
 ];
 
 ?>

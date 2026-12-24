@@ -1,21 +1,21 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\UI\Marker\Layout as Marker;
-use Simflex\Core\Layout\Components\UI\Marker\MarkerSize;
-use Simflex\Core\Layout\Components\UI\Marker\MarkerTheme;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\Layout as UIMarkerMain;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\UIMarkerMainSize;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\UIMarkerMainTheme;
 
 $esc = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 $classes = ['info-legal-card', "info-legal-card-theme_{$data['theme']}", $data['className']];
 ?>
 
 <a class="<?= $esc(implode(' ', array_filter($classes))) ?>" href="<?= $esc($data['href']) ?>" <?= buildAttrs($data['attributes']) ?>>
-    <?= Marker::drawMarker(
+    <?= UIMarkerMain::drawUIMarkerMain(
         className: 'info-legal-card__marker',
         icon: $data['icon'],
-        size: MarkerSize::Medium,
+        size: UIMarkerMainSize::Medium,
         attributes: ['aria-hidden' => 'true'],
-        theme: MarkerTheme::from($data['theme'])
+        theme: UIMarkerMainTheme::from($data['theme'])
     ) ?>
     <span class="info-legal-card__text">
         <span class="info-legal-card__title"><?= $esc($data['title']) ?></span>

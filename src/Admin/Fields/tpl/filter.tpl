@@ -9,16 +9,16 @@
  */
 
 use Simflex\Core\Admin\Page;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\Layout as TextInput;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainSize;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainTheme;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\Layout as TextInput;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainSize;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainTheme;
 
 ?>
-<?= TextInput::drawInputMain(
+<?= TextInput::drawUIInputsMain(
     className: 'filter-search',
     placeholder: $placeholder !== '' ? $placeholder : 'Поиск',
-    size: InputMainSize::Small,
-    theme: InputMainTheme::from(Page::get()->getTheme()),
+    size: UIInputsMainSize::Small,
+    theme: UIInputsMainTheme::from(Page::get()->getTheme()),
     icon: 'search',
     id: uniqid('filter-' . $name . '-'),
     attributes: ['name' => 'filter[' . $name . ']', 'data-sf-filter' => '', 'autocomplete' => 'off']

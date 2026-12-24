@@ -8,23 +8,23 @@
 
 use Simflex\Core\Layout\Components\Base\BaseModal\BaseModalMain\Layout as Modal;
 use Simflex\Core\Layout\Components\Base\BaseModal\BaseModalMain\BaseModalMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
 
-$buttonTheme = ButtonMainTheme::from($page->getTheme());
+$buttonTheme = UIButtonsMainTheme::from($page->getTheme());
 ?>
 <?= Modal::drawBaseModalMain(
     id: 'sf-modal-delete',
     title: 'Удалить запись?',
     text: 'Действие нельзя отменить.',
     footer: '<div class="modal-delete__btns">'
-        . Button::drawButtonMain(text: 'Удалить', style: ButtonMainStyle::Secondary, size: ButtonMainSize::Small, theme: $buttonTheme)
-        . Button::drawButtonMain(
+        . Button::drawUIButtonsMain(text: 'Удалить', style: UIButtonsMainStyle::Secondary, size: UIButtonsMainSize::Small, theme: $buttonTheme)
+        . Button::drawUIButtonsMain(
             text: 'Отмена',
-            style: ButtonMainStyle::Outline,
-            size: ButtonMainSize::Small,
+            style: UIButtonsMainStyle::Outline,
+            size: UIButtonsMainSize::Small,
             theme: $buttonTheme,
             attributes: ['data-modal-close' => ''],
         )

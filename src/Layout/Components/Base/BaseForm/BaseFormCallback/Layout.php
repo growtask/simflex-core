@@ -7,18 +7,18 @@ use Simflex\Core\Layout\Components\Base\BaseForm\BaseFormResult\Layout as Result
 use Simflex\Core\Layout\Components\Base\BaseForm\BaseFormResult\BaseFormResultStyle;
 use Simflex\Core\Layout\Components\Base\BaseForm\BaseFormResult\BaseFormResultTheme;
 use Simflex\Core\Layout\Components\Base\BaseForm\BaseFormResult\BaseFormResultType;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchCheckbox\SwitchCheckboxTheme;
-use Simflex\Core\Layout\Components\UI\Switch\SwitchCheckbox\Layout as Checkbox;
-use Simflex\Core\Layout\Components\UI\Textarea\Layout as Textarea;
-use Simflex\Core\Layout\Components\UI\Textarea\TextareaState;
-use Simflex\Core\Layout\Components\UI\Textarea\TextareaTheme;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\Layout as TextInput;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainLabelPos;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesCheckBox\UISwitchesCheckBoxTheme;
+use Simflex\Core\Layout\Components\UI\UISwitches\UISwitchesCheckBox\Layout as Checkbox;
+use Simflex\Core\Layout\Components\UI\UITextarea\UITextareaMain\Layout as UITextareaMain;
+use Simflex\Core\Layout\Components\UI\UITextarea\UITextareaMain\UITextareaMainState;
+use Simflex\Core\Layout\Components\UI\UITextarea\UITextareaMain\UITextareaMainTheme;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\Layout as TextInput;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainLabelPos;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainTheme;
 use Simflex\Core\Layout\LayoutBase;
 use Simflex\Core\System\Container;
 
@@ -96,7 +96,7 @@ class Layout extends LayoutBase
         ];
 
         $dark = $theme === BaseFormCallbackTheme::Dark;
-        $inputTheme = $dark ? InputMainTheme::Dark : InputMainTheme::Light;
+        $inputTheme = $dark ? UIInputsMainTheme::Dark : UIInputsMainTheme::Light;
         $hasErrors = $state === BaseFormCallbackState::Error;
         $sending = $state === BaseFormCallbackState::Sending;
         $err = fn(string $field): string => $hasErrors ? (string)($errors[$field] ?? '') : '';
@@ -106,11 +106,11 @@ class Layout extends LayoutBase
 
         $fields = [];
         if ($name) {
-            $fields['name'] = TextInput::drawInputMain(
+            $fields['name'] = TextInput::drawUIInputsMain(
                 className: 'callback__field callback__field_name',
                 placeholder: 'Иван',
                 labelText: 'Имя*',
-                labelPos: InputMainLabelPos::Standard,
+                labelPos: UIInputsMainLabelPos::Standard,
                 theme: $inputTheme,
                 id: "$id-name",
                 attributes: $fieldAttrs('name', [
@@ -120,11 +120,11 @@ class Layout extends LayoutBase
             );
         }
         if ($phone) {
-            $fields['phone'] = TextInput::drawInputMain(
+            $fields['phone'] = TextInput::drawUIInputsMain(
                 className: 'callback__field callback__field_phone',
                 placeholder: '+7 999 123-45-67',
                 labelText: 'Телефон*',
-                labelPos: InputMainLabelPos::Standard,
+                labelPos: UIInputsMainLabelPos::Standard,
                 theme: $inputTheme,
                 icon: 'phone',
                 id: "$id-phone",
@@ -136,11 +136,11 @@ class Layout extends LayoutBase
             );
         }
         if ($email) {
-            $fields['email'] = TextInput::drawInputMain(
+            $fields['email'] = TextInput::drawUIInputsMain(
                 className: 'callback__field callback__field_email',
                 placeholder: 'name@example.com',
                 labelText: $emailRequired ? 'Почта*' : 'Почта',
-                labelPos: InputMainLabelPos::Standard,
+                labelPos: UIInputsMainLabelPos::Standard,
                 theme: $inputTheme,
                 icon: 'mail',
                 id: "$id-email",
@@ -152,15 +152,15 @@ class Layout extends LayoutBase
             );
         }
         if ($comment) {
-            $fields['comment'] = Textarea::drawTextarea(
+            $fields['comment'] = UITextareaMain::drawUITextareaMain(
                 className: 'callback__field callback__field_comment',
                 value: (string)($values['comment'] ?? ''),
                 placeholder: 'Что вас интересует?',
                 labelText: 'Комментарий',
                 maxLength: 300,
                 id: "$id-comment",
-                theme: $dark ? TextareaTheme::Dark : TextareaTheme::Light,
-                state: $err('comment') !== '' ? TextareaState::Error : TextareaState::Default,
+                theme: $dark ? UITextareaMainTheme::Dark : UITextareaMainTheme::Light,
+                state: $err('comment') !== '' ? UITextareaMainState::Error : UITextareaMainState::Default,
                 attributes: ['name' => 'comment', 'rows' => '2'] + ($sending ? ['readonly' => ''] : []),
             );
         }
@@ -168,23 +168,23 @@ class Layout extends LayoutBase
         $consentHtml = '';
         if ($consent) {
             $policy = htmlspecialchars($policyUrl, ENT_QUOTES);
-            $consentHtml = Checkbox::drawSwitchCheckbox(
+            $consentHtml = Checkbox::drawUISwitchesCheckBox(
                 className: 'callback__consent',
                 text: $consentText !== ''
                     ? $consentText
                     : 'Я принимаю <a href="' . $policy . '" target="_blank" rel="noopener">политику обработки персональных данных</a>',
-                theme: $dark ? SwitchCheckboxTheme::Dark : SwitchCheckboxTheme::Light,
+                theme: $dark ? UISwitchesCheckBoxTheme::Dark : UISwitchesCheckBoxTheme::Light,
                 attributes: ['name' => 'consent', 'value' => '1', 'required' => '', 'aria-required' => 'true']
                     + ($err('consent') !== '' ? ['aria-invalid' => 'true'] : []),
             );
         }
 
-        $submit = Button::drawButtonMain(
+        $submit = Button::drawUIButtonsMain(
             className: 'callback__submit',
             text: htmlspecialchars($submitText),
-            style: ButtonMainStyle::Primary,
-            size: ButtonMainSize::Medium,
-            theme: $dark ? ButtonMainTheme::Dark : ButtonMainTheme::Light,
+            style: UIButtonsMainStyle::Primary,
+            size: UIButtonsMainSize::Medium,
+            theme: $dark ? UIButtonsMainTheme::Dark : UIButtonsMainTheme::Light,
             load: $sending,
             disabled: $sending,
             attributes: ['type' => 'submit'],

@@ -1,9 +1,9 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
 
 $classes = ['header-timer', "header-timer-theme_{$data['theme']}", $data['className'] ?? ''];
 $hasButton = $data['buttonText'] !== '' && $data['buttonLink'] !== '';
@@ -37,20 +37,20 @@ $pad = static fn(int $value): string => str_pad((string)$value, 2, '0', STR_PAD_
         </div>
         <div class="header-timer__buttons">
             <?php if ($hasButton): ?>
-                <?= Button::drawButtonMain(
+                <?= Button::drawUIButtonsMain(
                     className: 'header-timer__button',
                     text: htmlspecialchars($data['buttonText']),
                     link: $data['buttonLink'],
                     style: $data['buttonStyle'],
-                    size: ButtonMainSize::Small,
+                    size: UIButtonsMainSize::Small,
                     theme: $data['closeTheme']
                 ) ?>
             <?php endif; ?>
-            <?= Button::drawButtonMain(
+            <?= Button::drawUIButtonsMain(
                 className: 'header-timer__close',
                 iconLeft: 'close',
-                style: ButtonMainStyle::Flat,
-                size: ButtonMainSize::Small,
+                style: UIButtonsMainStyle::Flat,
+                size: UIButtonsMainSize::Small,
                 theme: $data['closeTheme'],
                 attributes: ['type' => 'button', 'aria-label' => $data['closeLabel'], 'data-header-banner-close' => '']
             ) ?>

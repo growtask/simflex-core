@@ -2,7 +2,7 @@
 
 namespace Simflex\Core\Admin\Fields;
 
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainKind;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainKind;
 use Simflex\Core\Helpers\Time;
 
 class FieldDate extends Field
@@ -25,7 +25,7 @@ class FieldDate extends Field
         return $this->render('date', [
             'value' => $time ? date('d.m.Y', $time) : '',
             'name' => $this->inputName(),
-            'kind' => InputMainKind::Date,
+            'kind' => UIInputsMainKind::Date,
             'readonly' => $this->readonly,
         ]);
     }

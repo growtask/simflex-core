@@ -2,23 +2,23 @@
 /** @var array $data */
 
 use Simflex\Core\Layout\Components\Promo\PromoFixed\PromoFixedCta\Layout as PromoFixedCta;
-use Simflex\Core\Layout\Components\UI\Badge\BadgeSize;
-use Simflex\Core\Layout\Components\UI\Badge\BadgeStyle;
-use Simflex\Core\Layout\Components\UI\Badge\Layout as Badge;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\ButtonIconSmallTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\Layout as ButtonIcon;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\UI\Loader\LoaderSkeleton\Layout as Skeleton;
-use Simflex\Core\Layout\Components\UI\Loader\LoaderSkeleton\LoaderSkeletonShape;
-use Simflex\Core\Layout\Components\UI\Loader\LoaderSkeleton\LoaderSkeletonSize;
-use Simflex\Core\Layout\Components\UI\Loader\LoaderSkeleton\LoaderSkeletonTheme;
-use Simflex\Core\Layout\Components\UI\Marker\Layout as Marker;
-use Simflex\Core\Layout\Components\UI\Marker\MarkerSize;
-use Simflex\Core\Layout\Components\UI\Marker\MarkerStyle;
-use Simflex\Core\Layout\Components\UI\Marker\MarkerTheme;
+use Simflex\Core\Layout\Components\UI\UIBadges\UIBadgesMain\UIBadgesMainSize;
+use Simflex\Core\Layout\Components\UI\UIBadges\UIBadgesMain\UIBadgesMainStyle;
+use Simflex\Core\Layout\Components\UI\UIBadges\UIBadgesMain\Layout as UIBadgesMain;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\UIButtonsIconSmallTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsIconSmall\Layout as ButtonIcon;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UILoaders\UILoadersSkeleton\Layout as Skeleton;
+use Simflex\Core\Layout\Components\UI\UILoaders\UILoadersSkeleton\UILoadersSkeletonShape;
+use Simflex\Core\Layout\Components\UI\UILoaders\UILoadersSkeleton\UILoadersSkeletonSize;
+use Simflex\Core\Layout\Components\UI\UILoaders\UILoadersSkeleton\UILoadersSkeletonTheme;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\Layout as UIMarkerMain;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\UIMarkerMainSize;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\UIMarkerMainStyle;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\UIMarkerMainTheme;
 
 $esc = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 $state = $data['state'];
@@ -34,10 +34,10 @@ $classes = [
 ];
 $attrs = ($data['attributes'] ?? []) + ['data-fixed-panel' => ''];
 $titleId = 'fixed-panel-title-' . substr(md5($data['title'] . $state . $data['theme']), 0, 6);
-$iconTheme = $dark ? ButtonIconSmallTheme::Dark : ButtonIconSmallTheme::Light;
-$buttonTheme = $dark ? ButtonMainTheme::Dark : ButtonMainTheme::Light;
-$markerTheme = $dark ? MarkerTheme::Dark : MarkerTheme::Light;
-$skeletonTheme = $dark ? LoaderSkeletonTheme::Dark : LoaderSkeletonTheme::Light;
+$iconTheme = $dark ? UIButtonsIconSmallTheme::Dark : UIButtonsIconSmallTheme::Light;
+$buttonTheme = $dark ? UIButtonsMainTheme::Dark : UIButtonsMainTheme::Light;
+$markerTheme = $dark ? UIMarkerMainTheme::Dark : UIMarkerMainTheme::Light;
+$skeletonTheme = $dark ? UILoadersSkeletonTheme::Dark : UILoadersSkeletonTheme::Light;
 // Лента, фильтры и действия есть и у закрытой панели: открывает её скрипт
 $full = in_array($state, ['closed', 'open'], true);
 $showTools = $full || $state === 'empty';
@@ -47,11 +47,11 @@ $showTools = $full || $state === 'empty';
         <button type="button" class="fixed-panel__trigger" aria-label="<?= $esc($data['openLabel']) ?>" aria-expanded="false" data-fixed-panel-open>
             <?= renderIcon('megaphone', 'fixed-panel__trigger-icon') ?>
         </button>
-        <?= Badge::drawBadge(
+        <?= UIBadgesMain::drawUIBadgesMain(
             className: 'fixed-panel__counter',
             text: (string)$data['counter'],
-            style: BadgeStyle::Error,
-            size: BadgeSize::ExtraSmall,
+            style: UIBadgesMainStyle::Error,
+            size: UIBadgesMainSize::ExtraSmall,
             attributes: ($data['counter'] > 0 ? [] : ['hidden' => '']) + ['data-fixed-panel-counter' => '']
         ) ?>
     </div>
@@ -63,7 +63,7 @@ $showTools = $full || $state === 'empty';
             <?php if ($full): ?>
                 <button type="button" class="fixed-panel__read" data-fixed-panel-read><?= $esc($data['readAllText']) ?></button>
             <?php endif; ?>
-            <?= ButtonIcon::drawButtonIconSmall(
+            <?= ButtonIcon::drawUIButtonsIconSmall(
                 icon: 'close',
                 label: $data['closeLabel'],
                 className: 'fixed-panel__close',
@@ -94,7 +94,7 @@ $showTools = $full || $state === 'empty';
         <?php if ($full || $state === 'empty'): ?>
             <?php // Показывается скриптом, когда все карточки закрыты или отфильтрованы; в состоянии empty видно сразу ?>
             <div class="fixed-panel__state" data-fixed-panel-empty <?= $full ? 'hidden' : '' ?>>
-                <?= Marker::drawMarker(className: 'fixed-panel__marker', icon: 'megaphone', size: MarkerSize::Large, style: MarkerStyle::Error, theme: $markerTheme) ?>
+                <?= UIMarkerMain::drawUIMarkerMain(className: 'fixed-panel__marker', icon: 'megaphone', size: UIMarkerMainSize::Large, style: UIMarkerMainStyle::Error, theme: $markerTheme) ?>
                 <div class="fixed-panel__state-text">
                     <p class="fixed-panel__state-title"><?= $esc($data['emptyTitle']) ?></p>
                     <p class="fixed-panel__state-desc"><?= $esc($data['emptyText']) ?></p>
@@ -104,27 +104,27 @@ $showTools = $full || $state === 'empty';
 
         <?php if ($state === 'loading'): ?>
             <div class="fixed-panel__skeleton">
-                <?= Skeleton::drawLoaderSkeleton(shape: LoaderSkeletonShape::Rect, size: LoaderSkeletonSize::Large, theme: $skeletonTheme, width: '100%', className: 'fixed-panel__skeleton-card') ?>
-                <?= Skeleton::drawLoaderSkeleton(theme: $skeletonTheme, width: '100%') ?>
-                <?= Skeleton::drawLoaderSkeleton(theme: $skeletonTheme, width: '55%') ?>
-                <?= Skeleton::drawLoaderSkeleton(shape: LoaderSkeletonShape::Rect, size: LoaderSkeletonSize::Large, theme: $skeletonTheme, width: '100%', className: 'fixed-panel__skeleton-card') ?>
-                <?= Skeleton::drawLoaderSkeleton(theme: $skeletonTheme, width: '100%') ?>
-                <?= Skeleton::drawLoaderSkeleton(theme: $skeletonTheme, width: '55%') ?>
+                <?= Skeleton::drawUILoadersSkeleton(shape: UILoadersSkeletonShape::Rect, size: UILoadersSkeletonSize::Large, theme: $skeletonTheme, width: '100%', className: 'fixed-panel__skeleton-card') ?>
+                <?= Skeleton::drawUILoadersSkeleton(theme: $skeletonTheme, width: '100%') ?>
+                <?= Skeleton::drawUILoadersSkeleton(theme: $skeletonTheme, width: '55%') ?>
+                <?= Skeleton::drawUILoadersSkeleton(shape: UILoadersSkeletonShape::Rect, size: UILoadersSkeletonSize::Large, theme: $skeletonTheme, width: '100%', className: 'fixed-panel__skeleton-card') ?>
+                <?= Skeleton::drawUILoadersSkeleton(theme: $skeletonTheme, width: '100%') ?>
+                <?= Skeleton::drawUILoadersSkeleton(theme: $skeletonTheme, width: '55%') ?>
             </div>
         <?php endif; ?>
 
         <?php if ($state === 'error'): ?>
             <div class="fixed-panel__state" role="alert">
-                <?= Marker::drawMarker(className: 'fixed-panel__marker', size: MarkerSize::Large, style: MarkerStyle::Error, theme: $markerTheme) ?>
+                <?= UIMarkerMain::drawUIMarkerMain(className: 'fixed-panel__marker', size: UIMarkerMainSize::Large, style: UIMarkerMainStyle::Error, theme: $markerTheme) ?>
                 <div class="fixed-panel__state-text">
                     <p class="fixed-panel__state-title"><?= $esc($data['errorTitle']) ?></p>
                     <p class="fixed-panel__state-desc"><?= $esc($data['errorText']) ?></p>
                 </div>
-                <?= Button::drawButtonMain(
+                <?= Button::drawUIButtonsMain(
                     className: 'fixed-panel__retry',
                     text: $esc($data['retryText']),
-                    style: ButtonMainStyle::Primary,
-                    size: ButtonMainSize::Medium,
+                    style: UIButtonsMainStyle::Primary,
+                    size: UIButtonsMainSize::Medium,
                     theme: $buttonTheme,
                     attributes: ['data-fixed-panel-retry' => '']
                 ) ?>

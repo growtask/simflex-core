@@ -1,9 +1,9 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\Layout as Button;
 
 $classes = [
     'header-static',
@@ -23,20 +23,20 @@ $key = htmlspecialchars($data['key']);
         <p class="header-static__text"><?= htmlspecialchars($data['text']) ?></p>
         <div class="header-static__buttons">
             <?php if ($hasButton): ?>
-                <?= Button::drawButtonMain(
+                <?= Button::drawUIButtonsMain(
                     className: 'header-static__button',
                     text: htmlspecialchars($data['buttonText']),
                     link: $data['buttonLink'],
                     style: $data['buttonStyle'],
-                    size: ButtonMainSize::Small,
+                    size: UIButtonsMainSize::Small,
                     theme: $data['closeTheme']
                 ) ?>
             <?php endif; ?>
-            <?= Button::drawButtonMain(
+            <?= Button::drawUIButtonsMain(
                 className: 'header-static__close',
                 iconLeft: 'close',
-                style: ButtonMainStyle::Flat,
-                size: ButtonMainSize::Small,
+                style: UIButtonsMainStyle::Flat,
+                size: UIButtonsMainSize::Small,
                 theme: $data['closeTheme'],
                 attributes: ['type' => 'button', 'aria-label' => $data['closeLabel'], 'data-header-banner-close' => '']
             ) ?>

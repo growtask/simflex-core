@@ -2,8 +2,8 @@
 
 namespace Simflex\Core\Layout\Components\Promo\PromoHeader\PromoHeaderStatic;
 
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
-use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
+use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
 use Simflex\Core\Layout\LayoutBase;
 
 /**
@@ -55,8 +55,8 @@ class Layout extends LayoutBase
             ) + [
                 'key' => static::getKey($text, $buttonText, $buttonLink),
                 'theme' => $theme->value,
-                'buttonStyle' => ButtonMainStyle::Gray,
-                'closeTheme' => ButtonMainTheme::Dark,
+                'buttonStyle' => UIButtonsMainStyle::Gray,
+                'closeTheme' => UIButtonsMainTheme::Dark,
             ]
         );
     }

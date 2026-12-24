@@ -1,14 +1,14 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\UI\Badge\BadgeSize;
-use Simflex\Core\Layout\Components\UI\Badge\BadgeStyle;
-use Simflex\Core\Layout\Components\UI\Badge\Layout as Badge;
-use Simflex\Core\Layout\Components\UI\Link\LinkMain\Layout as Link;
-use Simflex\Core\Layout\Components\UI\Link\LinkMain\LinkMainSize;
-use Simflex\Core\Layout\Components\UI\Marker\Layout as Marker;
-use Simflex\Core\Layout\Components\UI\Marker\MarkerSize;
-use Simflex\Core\Layout\Components\UI\Marker\MarkerTheme;
+use Simflex\Core\Layout\Components\UI\UIBadges\UIBadgesMain\UIBadgesMainSize;
+use Simflex\Core\Layout\Components\UI\UIBadges\UIBadgesMain\UIBadgesMainStyle;
+use Simflex\Core\Layout\Components\UI\UIBadges\UIBadgesMain\Layout as UIBadgesMain;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksMain\Layout as Link;
+use Simflex\Core\Layout\Components\UI\UILinks\UILinksMain\UILinksMainSize;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\Layout as UIMarkerMain;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\UIMarkerMainSize;
+use Simflex\Core\Layout\Components\UI\UIMarker\UIMarkerMain\UIMarkerMainTheme;
 
 $esc = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 $h = 'h' . (int)$data['headingLevel'];
@@ -25,9 +25,9 @@ $classes = [
 ];
 
 $markerSize = match ($data['size']) {
-    's' => MarkerSize::ExtraSmall,
-    'l' => MarkerSize::Large,
-    default => MarkerSize::Medium,
+    's' => UIMarkerMainSize::ExtraSmall,
+    'l' => UIMarkerMainSize::Large,
+    default => UIMarkerMainSize::Medium,
 };
 $hasSign = $data['type'] === 'number' ? $data['number'] !== '' : $data['icon'] !== '';
 ?>
@@ -42,11 +42,11 @@ $hasSign = $data['type'] === 'number' ? $data['number'] !== '' : $data['icon'] !
             <?php if ($hasSign && $data['type'] === 'number'): ?>
                 <span class="benefit__sign benefit__number"><?= $esc($data['number']) ?></span>
             <?php elseif ($hasSign): ?>
-                <?= Marker::drawMarker(
+                <?= UIMarkerMain::drawUIMarkerMain(
                     className: 'benefit__sign',
                     icon: $data['icon'],
                     size: $markerSize,
-                    theme: $data['theme'] === 'dark' ? MarkerTheme::Dark : MarkerTheme::Light
+                    theme: $data['theme'] === 'dark' ? UIMarkerMainTheme::Dark : UIMarkerMainTheme::Light
                 ) ?>
             <?php endif; ?>
             <?php if ($line): ?>
@@ -63,21 +63,21 @@ $hasSign = $data['type'] === 'number' ? $data['number'] !== '' : $data['icon'] !
             <p class="benefit__text"><?= $esc($data['text']) ?></p>
         <?php endif; ?>
         <?php if ($data['badge'] !== ''): ?>
-            <?= Badge::drawBadge(
+            <?= UIBadgesMain::drawUIBadgesMain(
                 className: 'benefit__badge',
                 text: $esc($data['badge']),
-                style: BadgeStyle::Secondary,
-                size: BadgeSize::Medium,
+                style: UIBadgesMainStyle::Secondary,
+                size: UIBadgesMainSize::Medium,
                 icon: 'clock'
             ) ?>
         <?php endif; ?>
         <?php if ($data['link']): ?>
-            <?= Link::drawLinkMain(
+            <?= Link::drawUILinksMain(
                 className: 'benefit__link',
                 text: (string)$data['link']['text'],
                 href: (string)$data['link']['href'],
                 iconRight: 'chevron-right',
-                size: $data['size'] === 's' ? LinkMainSize::Small : LinkMainSize::Medium,
+                size: $data['size'] === 's' ? UILinksMainSize::Small : UILinksMainSize::Medium,
                 attributes: [
                     // Имя ссылки включает видимый текст и называет, о чём она
                     'aria-label' => (string)($data['link']['label']

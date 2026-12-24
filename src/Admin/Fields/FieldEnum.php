@@ -107,13 +107,13 @@ class FieldEnum extends FieldString
         $value = $row[$this->name] ?? null;
 
         // смена статуса сохраняется сразу (action=change_enum, theme/js/list.js)
-        return \Simflex\Core\Layout\Components\UI\Dropdown\DropdownMain\Layout::drawDropdownMainSelect(
+        return \Simflex\Core\Layout\Components\UI\UIDropdown\UIDropdownMain\Layout::drawUIDropdownMainSelect(
             $this->name . '_' . $row[$this->tablePk],
             $options,
             $value === null || $value === '' ? null : (string)$value,
             placeholder: '—',
-            size: \Simflex\Core\Layout\Components\UI\Dropdown\DropdownMain\DropdownMainSize::Small,
-            theme: \Simflex\Core\Layout\Components\UI\Dropdown\DropdownMain\DropdownMainTheme::from(
+            size: \Simflex\Core\Layout\Components\UI\UIDropdown\UIDropdownMain\UIDropdownMainSize::Small,
+            theme: \Simflex\Core\Layout\Components\UI\UIDropdown\UIDropdownMain\UIDropdownMainTheme::from(
                 \Simflex\Core\Admin\Page::get()->getTheme()
             ),
             disabled: $this->readonly,

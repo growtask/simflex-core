@@ -8,11 +8,11 @@
 use Simflex\Core\Layout\Components\Base\BaseGeo\BaseGeoList\BaseGeoListStyle;
 use Simflex\Core\Layout\Components\Base\BaseGeo\BaseGeoList\BaseGeoListTheme;
 use Simflex\Core\Layout\Components\Base\BaseGeo\BaseGeoList\Layout as BaseGeoList;
-use Simflex\Core\Layout\Components\UI\Tab\TabMain\Layout as Tab;
+use Simflex\Core\Layout\Components\UI\UITabs\UITabsMain\Layout as Tab;
 
 $cities = ['Москва', 'Московский', 'Мурманск', 'Мытищи', 'Набережные Челны', 'Нижний Новгород'];
 // пункты списка — вкладки Tabs/main: стили вкладки подключаются отрисовкой
-Tab::drawTabMain(text: '');
+Tab::drawUITabsMain(text: '');
 
 ?>
 <?php foreach (BaseGeoListStyle::cases() as $style): ?>

@@ -9,20 +9,20 @@
  */
 
 use Simflex\Core\Admin\Page;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\Layout as TextInput;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainSize;
-use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainTheme;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\Layout as TextInput;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainSize;
+use Simflex\Core\Layout\Components\UI\UIInputs\UIInputsMain\UIInputsMainTheme;
 
 $attributes = ['name' => $name, 'aria-label' => strip_tags((string)$this->label)];
 if ($readonly) {
     $attributes['readonly'] = 'readonly';
 }
 ?>
-<?= TextInput::drawInputMain(
+<?= TextInput::drawUIInputsMain(
     className: 'form-input__text',
     placeholder: (string)$placeholder,
-    size: InputMainSize::Small,
-    theme: InputMainTheme::from(Page::get()->getTheme()),
+    size: UIInputsMainSize::Small,
+    theme: UIInputsMainTheme::from(Page::get()->getTheme()),
     reset: !$readonly,
     id: 'field-' . $name . '-' . substr(md5((string)$this->table), 0, 6),
     attributes: $attributes,

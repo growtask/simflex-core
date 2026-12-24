@@ -1,11 +1,11 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\UI\Accordion\AccordionSize;
-use Simflex\Core\Layout\Components\UI\Accordion\AccordionTheme;
-use Simflex\Core\Layout\Components\UI\Accordion\Layout as Accordion;
-use Simflex\Core\Layout\Components\UI\Other\Separator\Layout as Separator;
-use Simflex\Core\Layout\Components\UI\Other\Separator\SeparatorTheme;
+use Simflex\Core\Layout\Components\UI\UIAccordion\UIAccordionMain\UIAccordionMainSize;
+use Simflex\Core\Layout\Components\UI\UIAccordion\UIAccordionMain\UIAccordionMainTheme;
+use Simflex\Core\Layout\Components\UI\UIAccordion\UIAccordionMain\Layout as UIAccordionMain;
+use Simflex\Core\Layout\Components\UI\UISeparator\Layout as UISeparator;
+use Simflex\Core\Layout\Components\UI\UISeparator\UISeparatorTheme;
 
 $esc = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 $h = 'h' . (int)$data['headingLevel'];
@@ -15,7 +15,7 @@ $classes = ['info-faq', "info-faq-theme_{$data['theme']}", $data['className']];
 <div class="<?= $esc(implode(' ', array_filter($classes))) ?>" <?= buildAttrs($data['attributes']) ?>>
     <?php foreach ($data['chapters'] as $index => $chapter): ?>
         <?php if ($index > 0): ?>
-            <?= Separator::drawSeparator(className: 'info-faq__line', theme: SeparatorTheme::from($data['theme'])) ?>
+            <?= UISeparator::drawUISeparator(className: 'info-faq__line', theme: UISeparatorTheme::from($data['theme'])) ?>
         <?php endif; ?>
         <section class="info-faq__chapter">
             <?php if ($chapter['title'] !== ''): ?>
@@ -25,11 +25,11 @@ $classes = ['info-faq', "info-faq-theme_{$data['theme']}", $data['className']];
                 <?php foreach ($chapter['columns'] as $column): ?>
                     <ul class="info-faq__column">
                         <?php foreach ($column as $item): ?>
-                            <?= Accordion::drawAccordion(
+                            <?= UIAccordionMain::drawUIAccordionMain(
                                 title: $esc($item['title']),
                                 description: (string)($item['text'] ?? ''),
-                                size: AccordionSize::Medium,
-                                theme: AccordionTheme::from($data['theme']),
+                                size: UIAccordionMainSize::Medium,
+                                theme: UIAccordionMainTheme::from($data['theme']),
                                 multipleOpen: true
                             ) ?>
                         <?php endforeach; ?>
