@@ -19,9 +19,9 @@ use Simflex\Core\Layout\Components\UI\Input\InputMain\InputMainTheme;
 use Simflex\Core\Layout\Components\UI\Tooltip\TooltipMain\Layout as Tooltip;
 use Simflex\Core\Layout\Components\UI\Tooltip\TooltipMain\TooltipMainPosition;
 use Simflex\Core\Layout\Components\UI\Tooltip\TooltipMain\TooltipMainTheme;
-use Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderAvatar\PlaceholderAvatarSize;
-use Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderAvatar\Layout as Placeholder;
-use Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderAvatar\PlaceholderAvatarTheme;
+use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersAvatar\PartsPlaceholdersAvatarSize;
+use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersAvatar\Layout as Placeholder;
+use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersAvatar\PartsPlaceholdersAvatarTheme;
 use Simflex\Core\System\Container;
 
 $theme = $page->getTheme();
@@ -95,10 +95,10 @@ $action = fn(string $icon, string $label, array $attributes) => Tooltip::drawToo
         </div>
         <hr class="menu__divider">
         <a class="menu-account" href="<?= Page::url('account') ?>">
-            <?= Placeholder::drawPlaceholderAvatar(
+            <?= Placeholder::drawPartsPlaceholdersAvatar(
                 $userName,
-                size: PlaceholderAvatarSize::Medium,
-                theme: PlaceholderAvatarTheme::from($theme),
+                size: PartsPlaceholdersAvatarSize::Medium,
+                theme: PartsPlaceholdersAvatarTheme::from($theme),
                 className: 'menu-account__avatar',
             ) ?>
             <span class="menu-account__text">

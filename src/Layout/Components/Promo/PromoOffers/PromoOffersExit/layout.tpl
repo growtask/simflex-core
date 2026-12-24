@@ -1,7 +1,7 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderImg\Layout as PlaceholderImg;
+use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersImg\Layout as PartsPlaceholdersImg;
 use Simflex\Core\Layout\Components\Promo\PromoOffers\PromoOffersCoupon\Layout as PromoOffersCoupon;
 use Simflex\Core\Layout\Components\Promo\PromoOffers\PromoOffersCoupon\PromoOffersCouponTheme;
 use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
@@ -22,7 +22,7 @@ $coupon = $data['coupon'];
 ?>
 <div class="<?= $esc(implode(' ', array_filter($classes))) ?>" <?= buildAttrs($attrs) ?>>
     <div class="offer-exit__img">
-        <?= PlaceholderImg::drawPlaceholderImg(src: $data['image'], alt: $data['imageAlt'], imgClass: 'offer-exit__pic') ?>
+        <?= PartsPlaceholdersImg::drawPartsPlaceholdersImg(src: $data['image'], alt: $data['imageAlt'], imgClass: 'offer-exit__pic') ?>
     </div>
     <div class="offer-exit__text">
         <p class="offer-exit__title"><?= $esc($data['title']) ?></p>

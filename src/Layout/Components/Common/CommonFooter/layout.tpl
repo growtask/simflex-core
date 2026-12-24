@@ -7,9 +7,9 @@ use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
 use Simflex\Core\Layout\Components\UI\Link\LinkContact\LinkContactSize;
 use Simflex\Core\Layout\Components\UI\Link\LinkContact\LinkContactType;
 use Simflex\Core\Layout\Components\UI\Link\LinkContact\Layout as Contact;
-use Simflex\Core\Layout\Components\Parts\Brand\BrandLogo\Layout as BrandLogo;
-use Simflex\Core\Layout\Components\Parts\Brand\BrandMadeBy\Layout as BrandMadeBy;
-use Simflex\Core\Layout\Components\Parts\Brand\BrandMadeIn\Layout as BrandMadeIn;
+use Simflex\Core\Layout\Components\Parts\PartsBrand\PartsBrandLogo\Layout as PartsBrandLogo;
+use Simflex\Core\Layout\Components\Parts\PartsBrand\PartsBrandMadeBy\Layout as PartsBrandMadeBy;
+use Simflex\Core\Layout\Components\Parts\PartsBrand\PartsBrandMadeIn\Layout as PartsBrandMadeIn;
 use Simflex\Core\Layout\Components\UI\Other\Separator\Layout as Separator;
 use Simflex\Core\Layout\Components\UI\Other\Separator\SeparatorOrientation;
 use Simflex\Core\Layout\Components\UI\Button\ButtonSocialSmall\Layout as Social;
@@ -30,7 +30,7 @@ $buttonAttrs = $data['modal'] !== '' ? ['data-modal' => $data['modal']] : [];
     <div class="footer__container">
         <div class="footer__contact-us">
             <div class="footer__callback">
-                <?= BrandLogo::drawBrandLogo(
+                <?= PartsBrandLogo::drawPartsBrandLogo(
                     className: 'footer__logo',
                     name: $data['logoName'],
                     src: $data['logoSrc']
@@ -120,13 +120,13 @@ $buttonAttrs = $data['modal'] !== '' ? ['data-modal' => $data['modal']] : [];
     <div class="footer__bottom-info">
         <p class="footer__copyright">© <?= $e($data['company']) ?> <?= (int)$data['year'] ?></p>
         <div class="footer__dev-info">
-            <?= BrandMadeIn::drawBrandMadeIn(
+            <?= PartsBrandMadeIn::drawPartsBrandMadeIn(
                 className: 'footer__made-in',
                 href: $data['madeInHref'],
                 name: $data['madeInName'],
                 label: 'Создано в студии ' . $data['madeInName']
             ) ?>
-            <?= BrandMadeBy::drawBrandMadeBy(
+            <?= PartsBrandMadeBy::drawPartsBrandMadeBy(
                 className: 'footer__made-by',
                 href: $data['madeByHref'],
                 name: $data['madeByName'],

@@ -2,7 +2,7 @@
 
 namespace Simflex\Core\Layout\Components\Services\ServicesTariff\ServicesTariffList;
 
-use Simflex\Core\Layout\Components\Base\Slider\SliderMain\Layout as SliderMain;
+use Simflex\Core\Layout\Components\Base\BaseSlider\BaseSliderMain\Layout as BaseSliderMain;
 use Simflex\Core\Layout\Components\Services\ServicesTariff\ServicesTariffMain\Layout as ServicesTariffMain;
 use Simflex\Core\Layout\Components\Services\ServicesTariff\ServicesTariffMain\ServicesTariffMainTheme;
 use Simflex\Core\Layout\LayoutBase;
@@ -16,7 +16,7 @@ class Layout extends LayoutBase
 {
     public static function initAssets(): void
     {
-        SliderMain::useSwiper();
+        BaseSliderMain::useSwiper();
         parent::initAssets();
     }
 

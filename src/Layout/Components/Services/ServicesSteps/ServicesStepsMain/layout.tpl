@@ -1,12 +1,12 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\Base\Item\ItemBenefit\ItemBenefitTheme;
-use Simflex\Core\Layout\Components\Base\Item\ItemBenefit\ItemBenefitType;
-use Simflex\Core\Layout\Components\Base\Item\ItemBenefit\Layout as Benefit;
-use Simflex\Core\Layout\Components\Base\Slider\SliderMain\Layout as Slider;
-use Simflex\Core\Layout\Components\Base\Slider\SliderMain\SliderMainTheme;
-use Simflex\Core\Layout\Components\Base\Slider\SliderMain\SliderMainType;
+use Simflex\Core\Layout\Components\Base\BaseItems\BaseItemsBenefit\BaseItemsBenefitTheme;
+use Simflex\Core\Layout\Components\Base\BaseItems\BaseItemsBenefit\BaseItemsBenefitType;
+use Simflex\Core\Layout\Components\Base\BaseItems\BaseItemsBenefit\Layout as Benefit;
+use Simflex\Core\Layout\Components\Base\BaseSlider\BaseSliderMain\Layout as Slider;
+use Simflex\Core\Layout\Components\Base\BaseSlider\BaseSliderMain\BaseSliderMainTheme;
+use Simflex\Core\Layout\Components\Base\BaseSlider\BaseSliderMain\BaseSliderMainType;
 use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
 use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
 
@@ -17,16 +17,16 @@ $last = count($data['steps']) - 1;
 $items = [];
 foreach ($data['steps'] as $i => $step) {
     $done = $data['progress'] && !empty($step['done']);
-    $items[] = Benefit::drawItemBenefit(
+    $items[] = Benefit::drawBaseItemsBenefit(
         title: (string)$step['title'],
         text: (string)($step['text'] ?? ''),
         icon: $done ? 'check' : '',
         number: str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT),
         badge: (string)($step['badge'] ?? ''),
         line: !$scroll && $i !== $last,
-        type: $done ? ItemBenefitType::Icon : ItemBenefitType::Number,
+        type: $done ? BaseItemsBenefitType::Icon : BaseItemsBenefitType::Number,
         card: $scroll,
-        theme: ItemBenefitTheme::from($data['theme']),
+        theme: BaseItemsBenefitTheme::from($data['theme']),
         headingLevel: min(6, $data['headingLevel'] + 1),
         className: 'steps__step' . ($done ? ' steps__step_done' : ''),
         attributes: $done ? ['aria-label' => 'Пройдено: ' . $step['title']] : [],
@@ -40,10 +40,10 @@ $classes = ['steps', "steps_style_{$data['style']}", "steps-theme_{$data['theme'
         <<?= $h ?> class="steps__title"><?= $esc($data['title']) ?></<?= $h ?>>
     <?php endif; ?>
     <?php if ($scroll): ?>
-        <?= Slider::drawSliderMain(
+        <?= Slider::drawBaseSliderMain(
             cards: array_map(static fn(string $li) => '<ul class="steps__card">' . $li . '</ul>', $items),
-            type: SliderMainType::None,
-            theme: SliderMainTheme::from($data['theme']),
+            type: BaseSliderMainType::None,
+            theme: BaseSliderMainTheme::from($data['theme']),
             heading: false,
             label: $data['title'] !== '' ? $data['title'] : 'Шаги',
             className: 'steps__slider slider_view_tablet',

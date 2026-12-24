@@ -1,11 +1,11 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\Base\Item\ItemBenefit\ItemBenefitLayout;
-use Simflex\Core\Layout\Components\Base\Item\ItemBenefit\ItemBenefitSize;
-use Simflex\Core\Layout\Components\Base\Item\ItemBenefit\ItemBenefitTheme;
-use Simflex\Core\Layout\Components\Base\Item\ItemBenefit\Layout as Benefit;
-use Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderImg\Layout as Img;
+use Simflex\Core\Layout\Components\Base\BaseItems\BaseItemsBenefit\BaseItemsBenefitLayout;
+use Simflex\Core\Layout\Components\Base\BaseItems\BaseItemsBenefit\BaseItemsBenefitSize;
+use Simflex\Core\Layout\Components\Base\BaseItems\BaseItemsBenefit\BaseItemsBenefitTheme;
+use Simflex\Core\Layout\Components\Base\BaseItems\BaseItemsBenefit\Layout as Benefit;
+use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersImg\Layout as Img;
 use Simflex\Core\Layout\Components\Services\ServicesPrice\ServicesPriceMain\Layout as Price;
 use Simflex\Core\Layout\Components\Services\ServicesPrice\ServicesPriceMain\ServicesPriceMainTheme;
 use Simflex\Core\Layout\Components\UI\Badge\BadgeStyle;
@@ -19,18 +19,18 @@ $cover = $data['layout'] === 'cover';
 // у cover текст на тёмной подложке: содержимое в тёмной теме
 $inner = $cover ? 'dark' : $data['theme'];
 $media = $data['media'] !== '' ? $data['media']
-    : ($data['image'] !== '' ? Img::drawPlaceholderImg(src: $data['image'], alt: $data['imageAlt'], imgClass: 'hero__img',
+    : ($data['image'] !== '' ? Img::drawPartsPlaceholdersImg(src: $data['image'], alt: $data['imageAlt'], imgClass: 'hero__img',
         attributes: ['loading' => 'eager', 'fetchpriority' => 'high']) : '');
 $benefits = '';
 foreach ($data['benefits'] as $benefit) {
-    $benefits .= Benefit::drawItemBenefit(
+    $benefits .= Benefit::drawBaseItemsBenefit(
         title: (string)$benefit['title'],
         text: (string)($benefit['text'] ?? ''),
         icon: (string)($benefit['icon'] ?? 'check'),
         line: false,
-        size: ItemBenefitSize::Small,
-        layout: ItemBenefitLayout::Horizontal,
-        theme: ItemBenefitTheme::from($inner),
+        size: BaseItemsBenefitSize::Small,
+        layout: BaseItemsBenefitLayout::Horizontal,
+        theme: BaseItemsBenefitTheme::from($inner),
         headingLevel: 2,
     );
 }

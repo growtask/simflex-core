@@ -5,7 +5,7 @@ namespace Simflex\Core\Layout\Components\Promo\PromoOffers\PromoOffersSurvey;
 use Simflex\Core\Layout\LayoutBase;
 
 /**
- * Модуль опроса для `Base\Modal\ModalMain` (Figma: Promo/Offers/survey): заголовок, пять звёзд, необязательный комментарий и
+ * Модуль опроса для `Base\BaseModal\BaseModalMain` (Figma: Promo/Offers/survey): заголовок, пять звёзд, необязательный комментарий и
  * кнопки «Отправить» и «Пропустить»; в состоянии sent - «Спасибо!». Своей заливки и скругления у модуля нет (их даёт окно).
  * Звёзды - группа `role="radiogroup"` из кнопок `role="radio"` (стрелки переключают оценку). Выбор оценки открывает комментарий
  * и кнопки (state rated). «Отправить» шлёт на модуль отменяемое событие `offer-survey:submit` (detail: { rating, comment });

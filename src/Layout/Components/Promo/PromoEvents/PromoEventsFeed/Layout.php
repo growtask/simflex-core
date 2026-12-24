@@ -2,13 +2,13 @@
 
 namespace Simflex\Core\Layout\Components\Promo\PromoEvents\PromoEventsFeed;
 
-use Simflex\Core\Layout\Components\Parts\States\Layout as States;
-use Simflex\Core\Layout\Components\Parts\States\StatesStyle;
-use Simflex\Core\Layout\Components\Parts\States\StatesTheme;
+use Simflex\Core\Layout\Components\Parts\PartsStates\Layout as PartsStates;
+use Simflex\Core\Layout\Components\Parts\PartsStates\PartsStatesStyle;
+use Simflex\Core\Layout\Components\Parts\PartsStates\PartsStatesTheme;
 use Simflex\Core\Layout\LayoutBase;
 
 /**
- * Секция событий (Figma: Promo/Events/feed): область списка событий и её состояние ошибки - `Parts\States` error с
+ * Секция событий (Figma: Promo/Events/feed): область списка событий и её состояние ошибки - `Parts\PartsStates` error с
  * кнопкой «Повторить». Сам список (заголовок, фильтры, сетка карточек `PromoFixedEvent`, «Загрузить ещё») собирается на странице и
  * передаётся в `content`. Ширина блока ошибки (700, 628, 480 px и на весь экран на телефоне) зависит от ширины экрана: свойство
  * style из Figma отдельного параметра не имеет.
@@ -42,9 +42,9 @@ class Layout extends LayoutBase
         array                $attributes = []
     ): string {
         // Блок ошибки готовим здесь: его стили и разметка нужны и скрипту, когда ошибка приходит позже
-        $error = States::drawStates(
-            style: StatesStyle::Error,
-            theme: StatesTheme::from($theme->value),
+        $error = PartsStates::drawPartsStates(
+            style: PartsStatesStyle::Error,
+            theme: PartsStatesTheme::from($theme->value),
             title: $errorTitle,
             text: $errorText,
             secondaryButton: false,

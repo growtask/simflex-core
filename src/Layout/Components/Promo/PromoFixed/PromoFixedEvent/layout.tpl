@@ -1,7 +1,7 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderImg\Layout as PlaceholderImg;
+use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersImg\Layout as PartsPlaceholdersImg;
 use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\Layout as ButtonIcon;
 use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
 use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
@@ -24,7 +24,7 @@ $buttonTheme = $dark ? ButtonMainTheme::Dark : ButtonMainTheme::Light;
 <article class="<?= $esc(implode(' ', array_filter($classes))) ?>" <?= buildAttrs($attrs) ?>>
     <?php if ($data['image'] !== ''): ?>
         <div class="fixed-event__img">
-            <?= PlaceholderImg::drawPlaceholderImg(src: $data['image'], alt: $data['imageAlt'], imgClass: 'fixed-event__pic', attributes: ['loading' => 'lazy']) ?>
+            <?= PartsPlaceholdersImg::drawPartsPlaceholdersImg(src: $data['image'], alt: $data['imageAlt'], imgClass: 'fixed-event__pic', attributes: ['loading' => 'lazy']) ?>
         </div>
     <?php endif; ?>
     <div class="fixed-event__head">

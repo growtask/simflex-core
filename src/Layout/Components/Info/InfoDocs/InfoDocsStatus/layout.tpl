@@ -1,17 +1,17 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\Parts\States\Layout as States;
-use Simflex\Core\Layout\Components\Parts\States\StatesStyle;
-use Simflex\Core\Layout\Components\Parts\States\StatesTheme;
+use Simflex\Core\Layout\Components\Parts\PartsStates\Layout as PartsStates;
+use Simflex\Core\Layout\Components\Parts\PartsStates\PartsStatesStyle;
+use Simflex\Core\Layout\Components\Parts\PartsStates\PartsStatesTheme;
 use Simflex\Core\Layout\Components\UI\Marker\MarkerStyle;
 
 $error = $data['style'] === 'error';
 ?>
 
-<?= States::drawStates(
-    style: $error ? StatesStyle::Error : StatesStyle::Empty,
-    theme: StatesTheme::from($data['theme']),
+<?= PartsStates::drawPartsStates(
+    style: $error ? PartsStatesStyle::Error : PartsStatesStyle::Empty,
+    theme: PartsStatesTheme::from($data['theme']),
     title: $data['title'] !== '' ? $data['title'] : ($error ? 'Не удалось загрузить документы' : 'Документов пока нет'),
     text: $data['text'] !== '' ? $data['text'] : ($error ? 'Проверьте соединение и повторите' : 'Они появятся здесь позже'),
     buttons: $error,

@@ -1,7 +1,7 @@
 /*
  * Галерея Services/Hero/gallery (Figma): большая картинка 480 × 360 (4:3), ui/xlarge; под ней через 12 миниатюры в ряд
  * через 12, ui/medium: активная — рамка 2 px color1/main, остальные — прозрачность 60 %. Телефон: картинки свайпом
- * (ui/large), под ними через 12 индикатор SliderStepItem m по центру, миниатюр нет.
+ * (ui/large), под ними через 12 индикатор BaseSliderStepItem m по центру, миниатюр нет.
  */
 .hero-gallery {
     display: flex;

@@ -5,10 +5,10 @@ namespace Simflex\Core\Layout\Components\Services\ServicesSteps\ServicesStepsMai
 use Simflex\Core\Layout\LayoutBase;
 
 /**
- * Блок «Как мы работаем» (Figma Services/Steps/main): заголовок, до шести шагов и кнопка. Шаг — ItemBenefit (число
+ * Блок «Как мы работаем» (Figma Services/Steps/main): заголовок, до шести шагов и кнопка. Шаг — BaseItemsBenefit (число
  * «01», заголовок, текст и бейдж времени), шаги соединяет линия; у последнего её нет. progress — пройденные шаги
  * (done) отмечены маркером с галочкой. Default: на FullHD и HD шаги в ряд, на планшете сеткой по три, на телефоне
- * столбиком с вертикальной линией; Scroll — карточки в слайдере SliderMain
+ * столбиком с вертикальной линией; Scroll — карточки в слайдере BaseSliderMain
  */
 class Layout extends LayoutBase
 {

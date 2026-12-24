@@ -2,19 +2,19 @@
 
 namespace Simflex\Core\Layout\Components\Services\ServicesHero\ServicesHeroGallery;
 
-use Simflex\Core\Layout\Components\Base\Slider\SliderMain\Layout as SliderMain;
+use Simflex\Core\Layout\Components\Base\BaseSlider\BaseSliderMain\Layout as BaseSliderMain;
 use Simflex\Core\Layout\LayoutBase;
 
 /**
  * Галерея картинок страницы услуги (Figma Services/Hero/gallery): большая картинка и до четырёх миниатюр — нажатие на
- * миниатюру открывает картинку; на телефоне миниатюр нет, картинки листаются свайпом, под ними индикатор SliderStepItem.
+ * миниатюру открывает картинку; на телефоне миниатюр нет, картинки листаются свайпом, под ними индикатор BaseSliderStepItem.
  * Листание — swiper (script.js). Подставляется в ServicesHeroMain (media) или выводится отдельно
  */
 class Layout extends LayoutBase
 {
     public static function initAssets(): void
     {
-        SliderMain::useSwiper();
+        BaseSliderMain::useSwiper();
         parent::initAssets();
     }
 

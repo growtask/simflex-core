@@ -5,7 +5,7 @@ namespace Simflex\Core\Layout\Components\Promo\PromoHeader\PromoHeaderModal;
 use Simflex\Core\Layout\LayoutBase;
 
 /**
- * Содержимое окна баннера шапки (Figma: Promo/Header/modal): заголовок, текст и кнопка. Модуль для Base/Modal/ModalMain:
+ * Содержимое окна баннера шапки (Figma: Promo/Header/modal): заголовок, текст и кнопка. Модуль для Base/BaseModal/BaseModalMain:
  * свою шапку, заливку и скругление даёт окно (передавайте результат в content). Если заголовок уже стоит в окне,
  * `$title` оставьте пустым. Без заголовка, текста и кнопки компонент ничего не выводит.
  *

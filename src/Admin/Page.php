@@ -8,8 +8,8 @@ use Simflex\Core\Admin\Handlers\Group;
 use Simflex\Core\Http\Assets;
 use Simflex\Core\Http\View;
 use Simflex\Core\Layout\LayoutManager;
-use Simflex\Core\Layout\Components\Parts\Brand\BrandLogo\Layout as BrandLogoLayout;
-use Simflex\Core\Layout\Components\Parts\Brand\BrandLogo\BrandLogoTheme;
+use Simflex\Core\Layout\Components\Parts\PartsBrand\PartsBrandLogo\Layout as BrandLogoLayout;
+use Simflex\Core\Layout\Components\Parts\PartsBrand\PartsBrandLogo\PartsBrandLogoTheme;
 use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
 use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
 use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
@@ -585,13 +585,13 @@ class Page
             ? asset($siteSrc, siteOnly: true)
             : asset('img/brand/logo' . ($isDark ? '-dark' : '') . '.svg');
 
-        return BrandLogoLayout::drawBrandLogo(
+        return BrandLogoLayout::drawPartsBrandLogo(
             className: $className,
             href: $href,
             name: $logo['name'],
             label: $logo['name'] . ($isHomeLink ? ' — главная админки' : ''),
             src: $src,
-            theme: $isDark ? BrandLogoTheme::Dark : BrandLogoTheme::Light,
+            theme: $isDark ? PartsBrandLogoTheme::Dark : PartsBrandLogoTheme::Light,
         );
     }
 

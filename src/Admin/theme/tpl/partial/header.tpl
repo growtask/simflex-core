@@ -11,9 +11,9 @@ use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
 use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
 use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
 use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
-use Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderAvatar\PlaceholderAvatarSize;
-use Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderAvatar\Layout as Placeholder;
-use Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderAvatar\PlaceholderAvatarTheme;
+use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersAvatar\PartsPlaceholdersAvatarSize;
+use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersAvatar\Layout as Placeholder;
+use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersAvatar\PartsPlaceholdersAvatarTheme;
 use Simflex\Core\System\Container;
 
 $theme = $page->getTheme();
@@ -39,6 +39,6 @@ $userName = (string)($user?->name ?: $user?->login);
         <div class="topbar__slots"><?= $slotsHtml ?></div>
     <?php endif ?>
     <a class="topbar__account" href="<?= Page::url('account') ?>" aria-label="Профиль: <?= htmlspecialchars($userName) ?>">
-        <?= Placeholder::drawPlaceholderAvatar($userName, size: PlaceholderAvatarSize::Small, theme: PlaceholderAvatarTheme::from($theme)) ?>
+        <?= Placeholder::drawPartsPlaceholdersAvatar($userName, size: PartsPlaceholdersAvatarSize::Small, theme: PartsPlaceholdersAvatarTheme::from($theme)) ?>
     </a>
 </header>

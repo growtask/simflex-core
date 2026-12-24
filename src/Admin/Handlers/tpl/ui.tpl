@@ -7,19 +7,19 @@
  */
 
 use Simflex\Core\Admin\Handlers\Ui;
-use Simflex\Core\Layout\Components\Base\Nav\NavBreadcrumbs\NavBreadcrumbsTheme;
-use Simflex\Core\Layout\Components\Base\Nav\NavBreadcrumbs\Layout as Breadcrumbs;
-use Simflex\Core\Layout\Components\Base\Nav\NavPagination\Layout as Pagination;
-use Simflex\Core\Layout\Components\Base\Nav\NavPagination\NavPaginationTheme;
-use Simflex\Core\Layout\Components\Base\Nav\NavPagination\NavPaginationType;
+use Simflex\Core\Layout\Components\Base\BaseNav\BaseNavBreadcrumbs\BaseNavBreadcrumbsTheme;
+use Simflex\Core\Layout\Components\Base\BaseNav\BaseNavBreadcrumbs\Layout as Breadcrumbs;
+use Simflex\Core\Layout\Components\Base\BaseNav\BaseNavPagination\Layout as Pagination;
+use Simflex\Core\Layout\Components\Base\BaseNav\BaseNavPagination\BaseNavPaginationTheme;
+use Simflex\Core\Layout\Components\Base\BaseNav\BaseNavPagination\BaseNavPaginationType;
 use Simflex\Core\Layout\Components\UI\Loader\LoaderMain\Layout as LoaderIcon;
 use Simflex\Core\Layout\Components\UI\Loader\LoaderMain\LoaderMainSize;
 use Simflex\Core\Layout\Components\UI\Loader\LoaderMain\LoaderMainStyle;
 use Simflex\Core\Layout\Components\UI\Loader\LoaderMain\LoaderMainTheme;
-use Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderAvatar\PlaceholderAvatarSize;
-use Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderAvatar\PlaceholderAvatarStyle;
-use Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderAvatar\Layout as Placeholder;
-use Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderAvatar\PlaceholderAvatarTheme;
+use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersAvatar\PartsPlaceholdersAvatarSize;
+use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersAvatar\PartsPlaceholdersAvatarStyle;
+use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersAvatar\Layout as Placeholder;
+use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersAvatar\PartsPlaceholdersAvatarTheme;
 use Simflex\Core\Layout\Components\UI\Badge\BadgeStyle;
 use Simflex\Core\Layout\Components\UI\Badge\Layout as Badge;
 use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
@@ -173,7 +173,7 @@ use Simflex\Core\Layout\Components\UI\Switch\SwitchSort\Layout as Sort;
             </div>
 
             <h3 class="ui-showcase__subtitle ui-m">nav/breadcrumbs</h3>
-            <?= Breadcrumbs::drawNavBreadcrumbs(
+            <?= Breadcrumbs::drawBaseNavBreadcrumbs(
                 [
                     ['name' => 'Каталог', 'link' => '#catalog'],
                     ['name' => 'Товары', 'link' => '#products'],
@@ -181,34 +181,34 @@ use Simflex\Core\Layout\Components\UI\Switch\SwitchSort\Layout as Sort;
                     ['name' => 'Ноутбук Apple MacBook Air'],
                 ],
                 homeLink: '#home',
-                theme: NavBreadcrumbsTheme::from($theme),
+                theme: BaseNavBreadcrumbsTheme::from($theme),
             ) ?>
 
             <h3 class="ui-showcase__subtitle ui-m">nav/pagination</h3>
             <?php foreach ([1, 10, 20] as $page): ?>
-                <?= Pagination::drawNavPagination($page, 20, '#page-{page}', theme: NavPaginationTheme::from($theme)) ?>
+                <?= Pagination::drawBaseNavPagination($page, 20, '#page-{page}', theme: BaseNavPaginationTheme::from($theme)) ?>
             <?php endforeach; ?>
-            <?= Pagination::drawNavPagination(
+            <?= Pagination::drawBaseNavPagination(
                 10,
                 20,
                 '#page-{page}',
-                type: NavPaginationType::Compact,
-                theme: NavPaginationTheme::from($theme),
+                type: BaseNavPaginationType::Compact,
+                theme: BaseNavPaginationTheme::from($theme),
                 search: false,
             ) ?>
 
             <h3 class="ui-showcase__subtitle ui-m">placeholders/avatar, no-image</h3>
             <div class="ui-showcase__row">
-                <?php foreach (PlaceholderAvatarSize::cases() as $size): ?>
-                    <?= Placeholder::drawPlaceholderAvatar('Иван Петров', size: $size, theme: PlaceholderAvatarTheme::from($theme)) ?>
-                    <?= Placeholder::drawPlaceholderAvatar(
+                <?php foreach (PartsPlaceholdersAvatarSize::cases() as $size): ?>
+                    <?= Placeholder::drawPartsPlaceholdersAvatar('Иван Петров', size: $size, theme: PartsPlaceholdersAvatarTheme::from($theme)) ?>
+                    <?= Placeholder::drawPartsPlaceholdersAvatar(
                         'Иван Петров',
                         size: $size,
-                        style: PlaceholderAvatarStyle::Silhouette,
-                        theme: PlaceholderAvatarTheme::from($theme),
+                        style: PartsPlaceholdersAvatarStyle::Silhouette,
+                        theme: PartsPlaceholdersAvatarTheme::from($theme),
                     ) ?>
                 <?php endforeach; ?>
-                <span class="ui-showcase__image"><?= Placeholder::drawPlaceholderAvatarNoImage(theme: PlaceholderAvatarTheme::from($theme)) ?></span>
+                <span class="ui-showcase__image"><?= Placeholder::drawPartsPlaceholdersAvatarNoImage(theme: PartsPlaceholdersAvatarTheme::from($theme)) ?></span>
             </div>
 
             <h3 class="ui-showcase__subtitle ui-m">Tabs/main</h3>

@@ -1,7 +1,7 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderImg\Layout as Img;
+use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersImg\Layout as Img;
 use Simflex\Core\Layout\Components\UI\Badge\BadgeSize;
 use Simflex\Core\Layout\Components\UI\Badge\BadgeStyle;
 use Simflex\Core\Layout\Components\UI\Badge\Layout as Badge;
@@ -19,7 +19,7 @@ $attrs = $data['attributes'] + ($data['disabled'] ? ['aria-disabled' => 'true'] 
 ?>
 <article class="<?= $esc(implode(' ', array_filter($classes))) ?>" <?= buildAttrs($attrs) ?>>
     <?php if ($data['image'] !== ''): ?>
-        <div class="service-card__image"><?= Img::drawPlaceholderImg(src: $data['image'], imgClass: 'service-card__img') ?></div>
+        <div class="service-card__image"><?= Img::drawPartsPlaceholdersImg(src: $data['image'], imgClass: 'service-card__img') ?></div>
     <?php endif; ?>
     <div class="service-card__info">
         <div class="service-card__text">

@@ -1,10 +1,10 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\Base\Slider\SliderStep\Layout as StepIndicator;
-use Simflex\Core\Layout\Components\Base\Slider\SliderStep\SliderStepSize;
-use Simflex\Core\Layout\Components\Base\Slider\SliderStep\SliderStepTheme;
-use Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderImg\Layout as PlaceholderImg;
+use Simflex\Core\Layout\Components\Base\BaseSlider\BaseSliderStep\Layout as StepIndicator;
+use Simflex\Core\Layout\Components\Base\BaseSlider\BaseSliderStep\BaseSliderStepSize;
+use Simflex\Core\Layout\Components\Base\BaseSlider\BaseSliderStep\BaseSliderStepTheme;
+use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersImg\Layout as PartsPlaceholdersImg;
 use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
 use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainStyle;
 use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
@@ -63,7 +63,7 @@ $button = static fn(string $class, array $slide, string $textKey, string $linkKe
                 ?>
                 <div class="page-main__slide" <?= buildAttrs($slideAttrs) ?>>
                     <?php if (($slide['image'] ?? '') !== ''): ?>
-                        <?= PlaceholderImg::drawPlaceholderImg(
+                        <?= PartsPlaceholdersImg::drawPartsPlaceholdersImg(
                             src: $slide['image'],
                             alt: $slide['alt'] ?? '',
                             imgClass: 'page-main__img',
@@ -112,13 +112,13 @@ $button = static fn(string $class, array $slide, string $textKey, string $linkKe
     </div>
 
     <?php if ($multiple && $data['steps']): ?>
-        <?= StepIndicator::drawSliderStep(
+        <?= StepIndicator::drawBaseSliderStep(
             className: 'page-main__steps',
             count: $total,
             active: 0,
             label: $data['label'],
-            size: SliderStepSize::Medium,
-            theme: $data['theme'] === 'dark' ? SliderStepTheme::Dark : SliderStepTheme::Light,
+            size: BaseSliderStepSize::Medium,
+            theme: $data['theme'] === 'dark' ? BaseSliderStepTheme::Dark : BaseSliderStepTheme::Light,
             attributes: ['data-page-main-steps' => '']
         ) ?>
     <?php endif; ?>

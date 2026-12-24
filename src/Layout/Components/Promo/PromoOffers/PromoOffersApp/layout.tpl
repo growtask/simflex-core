@@ -1,7 +1,7 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderImg\Layout as PlaceholderImg;
+use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersImg\Layout as PartsPlaceholdersImg;
 use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\ButtonIconSmallTheme;
 use Simflex\Core\Layout\Components\UI\Button\ButtonIconSmall\Layout as ButtonIcon;
 use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
@@ -48,7 +48,7 @@ $install = Button::drawButtonMain(
         </div>
         <div class="offer-app__qr">
             <div class="offer-app__qr-code">
-                <?= PlaceholderImg::drawPlaceholderImg(src: $data['qr'], alt: '', imgClass: 'offer-app__qr-img') ?>
+                <?= PartsPlaceholdersImg::drawPartsPlaceholdersImg(src: $data['qr'], alt: '', imgClass: 'offer-app__qr-img') ?>
             </div>
             <p class="offer-app__qr-text"><?= $esc($data['qrText']) ?></p>
         </div>

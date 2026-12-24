@@ -5,7 +5,7 @@ namespace Simflex\Core\Layout\Components\Services\ServicesHero\ServicesHeroMain;
 use Simflex\Core\Layout\LayoutBase;
 
 /**
- * Верх страницы услуги (Figma Services/Hero/main): бейджи, заголовок h1, описание, три преимущества ItemBenefit,
+ * Верх страницы услуги (Figma Services/Hero/main): бейджи, заголовок h1, описание, три преимущества BaseItemsBenefit,
  * блок цены ServicesPriceMain и кнопка «Портфолио»; картинка или галерея ServicesHeroGallery справа (right), слева (left), фоном с
  * затемнением (cover — текст белый) или без неё (center). На планшете и телефоне — столбиком, картинка под текстом
  */

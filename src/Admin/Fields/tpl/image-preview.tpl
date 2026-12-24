@@ -7,8 +7,8 @@
  */
 
 use Simflex\Core\Admin\Page;
-use Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderAvatar\Layout as Placeholder;
-use Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderAvatar\PlaceholderAvatarTheme;
+use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersAvatar\Layout as Placeholder;
+use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersAvatar\PartsPlaceholdersAvatarTheme;
 
 ?>
 <span class="td-image table__row-photo">
@@ -16,6 +16,6 @@ use Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderAvatar\Placehold
         <img src="<?= htmlspecialchars($src) ?>" alt="" loading="lazy"
              onerror="this.onerror=null;this.src='<?= htmlspecialchars($defaultImg) ?>'">
     <?php else: ?>
-        <?= Placeholder::drawPlaceholderAvatarNoImage(theme: PlaceholderAvatarTheme::from(Page::get()->getTheme())) ?>
+        <?= Placeholder::drawPartsPlaceholdersAvatarNoImage(theme: PartsPlaceholdersAvatarTheme::from(Page::get()->getTheme())) ?>
     <?php endif ?>
 </span>

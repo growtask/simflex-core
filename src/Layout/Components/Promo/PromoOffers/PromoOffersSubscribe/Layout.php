@@ -6,7 +6,7 @@ use Simflex\Core\Layout\Components\Promo\PromoOffers\PromoOffersCoupon\Layout as
 use Simflex\Core\Layout\LayoutBase;
 
 /**
- * Модуль подписки для `Base\Modal\ModalMain` (Figma: Promo/Offers/subscribe): картинка, предложение, поле e-mail, согласие,
+ * Модуль подписки для `Base\BaseModal\BaseModalMain` (Figma: Promo/Offers/subscribe): картинка, предложение, поле e-mail, согласие,
  * кнопка и примечание; в состоянии success - «Проверьте почту» и промокод. Своей заливки и скругления у модуля нет (их даёт
  * окно). Состояния error, sending и success сервер выводит при загрузке; скрипт сам проверяет e-mail и согласие (error),
  * на отправке ставит sending и шлёт на модуль отменяемое событие `offer-subscribe:submit` (`detail`: `{ email, form }`).

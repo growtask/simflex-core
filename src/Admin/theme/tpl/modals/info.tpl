@@ -6,15 +6,15 @@
  * @var \Simflex\Core\Admin\Page $page
  */
 
-use Simflex\Core\Layout\Components\Base\Modal\ModalMain\Layout as Modal;
-use Simflex\Core\Layout\Components\Base\Modal\ModalMain\ModalMainSize;
-use Simflex\Core\Layout\Components\Base\Modal\ModalMain\ModalMainTheme;
+use Simflex\Core\Layout\Components\Base\BaseModal\BaseModalMain\Layout as Modal;
+use Simflex\Core\Layout\Components\Base\BaseModal\BaseModalMain\BaseModalMainSize;
+use Simflex\Core\Layout\Components\Base\BaseModal\BaseModalMain\BaseModalMainTheme;
 use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
 use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainTheme;
 use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
 
 ?>
-<?= Modal::drawModalMain(
+<?= Modal::drawBaseModalMain(
     id: 'sf-modal-info',
     title: 'Информация',
     content: '<div class="modal-info__talbe-wrapper"></div>',
@@ -26,6 +26,6 @@ use Simflex\Core\Layout\Components\UI\Button\ButtonMain\Layout as Button;
         theme: ButtonMainTheme::from($page->getTheme()),
         iconLeft: 'pencil-line',
     ),
-    size: ModalMainSize::Medium,
-    theme: ModalMainTheme::from($page->getTheme()),
+    size: BaseModalMainSize::Medium,
+    theme: BaseModalMainTheme::from($page->getTheme()),
 ) ?>

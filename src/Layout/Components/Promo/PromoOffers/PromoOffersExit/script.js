@@ -1,6 +1,6 @@
 /**
  * Автопоказ окна для уходящего посетителя (.offer-exit[data-offer-exit-modal="<id окна>"]): один раз за визит
- * (sessionStorage `simflex:offer-exit`) открывает окно ModalMain через window.SimflexModal.open(id).
+ * (sessionStorage `simflex:offer-exit`) открывает окно BaseModalMain через window.SimflexModal.open(id).
  * Компьютер: курсор ушёл за верхний край страницы. Телефон (грубый указатель): посетитель вернулся на вкладку после паузы.
  * Включается через `data-offer-exit-delay` секунд после загрузки. События на модуле: offer-exit:show, offer-exit:use,
  * offer-exit:decline. Без библиотек.

@@ -6,7 +6,7 @@ use Simflex\Core\Layout\LayoutBase;
 
 /**
  * Состояния списка документов (Figma: Docs/status): пусто и ошибка загрузки, ставятся на место списка карточек
- * InfoLegalCard. Разметка — Parts/States с текстами списка: у пустого серый маркер (цвета disabled) и нет кнопок,
+ * InfoLegalCard. Разметка — Parts/PartsStates с текстами списка: у пустого серый маркер (цвета disabled) и нет кнопок,
  * у ошибки одна кнопка «Повторить».
  *
  * Классы-связи с Figma: .info-status (поверх .states).

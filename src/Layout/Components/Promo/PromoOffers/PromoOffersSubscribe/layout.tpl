@@ -1,7 +1,7 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderImg\Layout as PlaceholderImg;
+use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersImg\Layout as PartsPlaceholdersImg;
 use Simflex\Core\Layout\Components\Promo\PromoOffers\PromoOffersCoupon\Layout as PromoOffersCoupon;
 use Simflex\Core\Layout\Components\Promo\PromoOffers\PromoOffersCoupon\PromoOffersCouponTheme;
 use Simflex\Core\Layout\Components\UI\Button\ButtonMain\ButtonMainSize;
@@ -30,9 +30,9 @@ $successText = str_replace('%email%', $esc($data['email'] !== '' ? $data['email'
 ?>
 <div class="<?= $esc(implode(' ', array_filter($classes))) ?>" <?= buildAttrs($attrs) ?>>
     <div class="offer-subscribe__view" data-offer-subscribe-form-view <?= $success ? 'hidden' : '' ?>>
-        <?php /* картинка всегда: без src PlaceholderImg выводит заглушку */ ?>
+        <?php /* картинка всегда: без src PartsPlaceholdersImg выводит заглушку */ ?>
             <div class="offer-subscribe__img">
-                <?= PlaceholderImg::drawPlaceholderImg(src: $data['image'], alt: $data['imageAlt'], imgClass: 'offer-subscribe__pic') ?>
+                <?= PartsPlaceholdersImg::drawPartsPlaceholdersImg(src: $data['image'], alt: $data['imageAlt'], imgClass: 'offer-subscribe__pic') ?>
             </div>
         <div class="offer-subscribe__text">
             <p class="offer-subscribe__title"><?= $esc($data['title']) ?></p>

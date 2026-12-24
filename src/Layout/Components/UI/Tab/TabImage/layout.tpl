@@ -1,7 +1,7 @@
 <?php
 /** @var array $data */
 
-use Simflex\Core\Layout\Components\Parts\Placeholder\PlaceholderImg\Layout as PlaceholderImg;
+use Simflex\Core\Layout\Components\Parts\PartsPlaceholders\PartsPlaceholdersImg\Layout as PartsPlaceholdersImg;
 
 $classes = [
     'tab-image',
@@ -42,7 +42,7 @@ $tag = $isLink ? 'a' : 'button';
     <?php endif; ?>
     <?= buildAttrs($attributes) ?>>
     <?php if ($data['image'] !== ''): ?>
-        <span class="tab-image__img"><?= PlaceholderImg::drawPlaceholderImg(src: $data['image'], alt: $data['imageAlt']) ?></span>
+        <span class="tab-image__img"><?= PartsPlaceholdersImg::drawPartsPlaceholdersImg(src: $data['image'], alt: $data['imageAlt']) ?></span>
     <?php else: ?>
         <span class="tab-image__img tab-image__img_empty"><?php if ($data['icon'] !== ''): ?><?= renderIcon($data['icon'], 'tab-image__icon') ?><?php endif; ?></span>
     <?php endif; ?>

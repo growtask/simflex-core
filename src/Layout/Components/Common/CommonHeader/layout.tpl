@@ -10,7 +10,7 @@ use Simflex\Core\Layout\Components\UI\Link\LinkContact\LinkContactSize;
 use Simflex\Core\Layout\Components\UI\Link\LinkContact\LinkContactStyle;
 use Simflex\Core\Layout\Components\UI\Link\LinkContact\LinkContactType;
 use Simflex\Core\Layout\Components\UI\Link\LinkContact\Layout as Contact;
-use Simflex\Core\Layout\Components\Parts\Brand\BrandLogoAnim\Layout as BrandLogoAnim;
+use Simflex\Core\Layout\Components\Parts\PartsBrand\PartsBrandLogoAnim\Layout as PartsBrandLogoAnim;
 use Simflex\Core\Layout\Components\UI\Other\Separator\Layout as Separator;
 use Simflex\Core\Layout\Components\UI\Button\ButtonSocialSmall\Layout as Social;
 use Simflex\Core\Layout\Components\UI\Button\ButtonSocialSmall\ButtonSocialSmallNetwork;
@@ -29,7 +29,7 @@ $drawBar = function (string $idPrefix, bool $fixed) use ($data, $hasCta, $ctaAtt
     <div class="header__bar">
         <div class="header__top">
             <div class="header__container header__top-container">
-                <?= BrandLogoAnim::drawBrandLogoAnim(
+                <?= PartsBrandLogoAnim::drawPartsBrandLogoAnim(
                     className: 'header__logo',
                     href: $data['logoHref'],
                     name: $data['logoName'],
