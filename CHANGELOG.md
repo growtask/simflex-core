@@ -732,6 +732,13 @@
 
 ### Несовместимые изменения
 
+- **Имена компонентов Layout** — по схеме `<Раздел>/<Раздел><Блок>/<Раздел><Блок><Набор>`, блок и набор как в Figma:
+  `UI/Button/ButtonMain` → `UI/UIButtons/UIButtonsMain`, `drawButtonMain()` → `drawUIButtonsMain()`, `ButtonMainSize` →
+  `UIButtonsMainSize`. Переименованы все разделы ядра: `UI`, `Base`, `Parts`, `Info`, `Services`, `Promo`, `Common`.
+  Изменились папки, namespace, enum, draw-методы и адреса витрины `/ui?component=`. CSS-классы, data-атрибуты и события JS
+  прежние, старые имена удалены без алиасов. Исправьте `use` и вызовы; компоненты сайта, которые заменяют компоненты ядра,
+  перенесите в новые папки. В остальных записях этой версии компоненты названы так, как назывались на момент изменения;
+  таблица соответствия — `plans/component-naming-map.md` в репозитории `simflex-agents`.
 - **Файловый менеджер — отдельный пакет:** ядро передаёт ему запрос как `Simflex\FileManager\Request`
   и вызывает `Manager::setProtectedDirs()`, `setErrorLogger()`. Ядро и `simflex/file-manager` обновляются вместе:
   со старым пакетом API `/admin/fm` падает (нет класса `Request` пакета), новый пакет со старым ядром не защищает системные
