@@ -23,7 +23,7 @@ class LayoutShowcase
     public const DEMO_FILE = 'demo.tpl';
 
     /** Разделы витрины ядра: папка в Layout/Components => название; разделы расширений - getSections() */
-    public const SECTIONS = ['UI' => 'UI-компоненты', 'Parts' => 'Части страниц', 'Base' => 'Базовые компоненты', 'Services' => 'Услуги', 'Promo' => 'Промо', 'Info' => 'Информация'];
+    public const SECTIONS = ['UI' => 'UI-компоненты', 'Parts' => 'Части страниц', 'Base' => 'Базовые компоненты', 'Services' => 'Услуги', 'Promo' => 'Промо', 'Info' => 'Информация', 'Email' => 'Письма'];
 
     /** Названия групп (папок блоков), которые отличаются от имени папки */
     public const GROUP_TITLES = ['Other' => 'Прочее (нет в Figma)'];

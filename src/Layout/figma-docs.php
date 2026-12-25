@@ -457,4 +457,49 @@ return [
     'Promo/PromoEvents/PromoEventsFeed' => [
         ['Events/feed', 'секция событий: область списка и её состояние ошибки (Parts/PartsStates error с сообщением и кнопкой «Повторить»).', 'посетитель видит, что события не загрузились, и может повторить, а не смотрит на пустую страницу.', 'выбери state (default, error) и theme; список событий передаётся в content; ставь на место списка.', 'сам список (заголовок, фильтры, сетка карточек event, «Загрузить ещё») собирается на страницах Template; показ ошибки и повтор делает код сайта (event-feed:retry, window.SfEventFeed.setState).'],
     ],
+    'Email/EmailParts/EmailPartsHeader' => [
+        ['E-mail/header', 'шапка письма: логотип и подпись.', 'покупатель сразу видит, от кого письмо.', 'drawEmailPartsHeader(siteName, tagline); логотип — images/email/logo.png сайта или ядра.', 'логотип только PNG: SVG почтовые программы не показывают.'],
+    ],
+    'Email/EmailParts/EmailPartsActions' => [
+        ['E-mail/actions', 'две кнопки под карточкой: «Мой аккаунт» и «Корзина».', 'ведут в аккаунт и корзину из любого письма.', 'drawEmailPartsActions(actions); без списка берутся страницы расширений user и ecom.', 'не больше двух кнопок; в письмах о пароле и удалении аккаунта выключай.'],
+    ],
+    'Email/EmailParts/EmailPartsFooter' => [
+        ['E-mail/footer', 'подвал письма: телефон, почта, соцсети, ссылки.', 'покупатель находит контакты, не открывая сайт.', 'drawEmailPartsFooter(phone, email, socials, links); без значений — настройки сайта и меню подвала.', 'до шести ссылок; на телефоне ссылки уходят под контакты.'],
+    ],
+    'Email/EmailParts/EmailPartsLegal' => [
+        ['E-mail/legal', 'юридическая строка: год, компания, реквизиты.', 'закон требует указывать отправителя.', 'drawEmailPartsLegal(company, requisites, year).', 'реквизиты — настройка email_requisites.'],
+    ],
+    'Email/EmailParts/EmailPartsUnsubscribe' => [
+        ['E-mail/unsubscribe', 'почему письмо пришло и ссылка на отписку.', 'от рассылки можно отказаться, а не жаловаться на спам.', 'drawEmailPartsUnsubscribe(siteName, href).', 'только в рекламных письмах; без адреса предложение отписаться не выводится.'],
+    ],
+    'Email/EmailParts/EmailPartsThumb' => [
+        ['E-mail/thumb', 'миниатюра товара 104×104 с количеством в углу.', 'по картинке заказ узнают быстрее, чем по списку.', 'drawEmailPartsThumb(name, image, qty, href).', 'в Outlook количество стоит под картинкой.'],
+    ],
+    'Email/EmailParts/EmailPartsHighlight' => [
+        ['E-mail/highlight', 'выделенное значение: подпись и крупный текст.', 'главное число письма видно без чтения текста.', 'drawEmailPartsHighlight(label, value); пустое значение блок убирает.', 'один блок на письмо.'],
+    ],
+    'Email/EmailParts/EmailPartsCode' => [
+        ['E-mail/code', 'карточка с крупным кодом.', 'код удобно прочитать и скопировать.', 'drawEmailPartsCode(title, text, code, note).', 'код — текст, а не картинка; длинный переносится.'],
+    ],
+    'Email/EmailParts/EmailPartsWelcome' => [
+        ['E-mail/welcome', 'текстовая карточка: заголовок, текст, список, примечание, кнопка.', 'основа большинства писем.', 'drawEmailPartsWelcome(title, text, list, note, buttonText, buttonHref); пустые части не выводятся.', 'одна кнопка на карточку. Наборы bonus-credited и bonus-expire — эта же карточка с другим текстом.'],
+    ],
+    'Email/EmailParts/EmailPartsProduct' => [
+        ['E-mail/product', 'карточка с одним товаром, ценой и кнопкой.', 'возвращает покупателя к товару.', 'drawEmailPartsProduct(title, text, product, buttonText, buttonHref).', 'цены передавай готовыми строками.'],
+    ],
+    'Email/EmailParts/EmailPartsProductList' => [
+        ['E-mail/product-list', 'карточка со списком товаров.', 'показывает подборку в одном письме.', 'drawEmailPartsProductList(title, text, products, buttonText, buttonHref).', '3–5 товаров; наличие в списке не показывается.'],
+    ],
+    'Email/EmailParts/EmailPartsOrder' => [
+        ['E-mail/order', 'письмо о заказе: состояние, доставка, состав и итоги.', 'всё о заказе видно без входа в аккаунт.', 'drawEmailPartsOrder(...); части письма передаются готовыми строками.', 'до 10 миниатюр, остальные товары — на странице заказа.'],
+    ],
+    'Email/EmailFeedback/EmailFeedbackMain' => [
+        ['E-mail/feedback', 'письма об отзывах и вопросах.', 'покупатель узнаёт об ответе и о публикации отзыва.', 'drawEmailFeedbackMain(type, href, ...).', 'причину отказа пиши словами, понятными покупателю.'],
+    ],
+    'Email/EmailMarketing/EmailMarketingMain' => [
+        ['E-mail/marketing', 'рассылки: промокод, акция, приглашение друга, подборки.', 'возвращают покупателя в магазин.', 'drawEmailMarketingMain(type, title, text, ...); адрес отписки — unsubscribeHref в layout.', 'строка отписки обязательна; отправляй только подписанным.'],
+    ],
+    'Email/EmailRequests/EmailRequestsMain' => [
+        ['E-mail/requests', 'письма о заявке на звонок и на услугу.', 'подтверждают, что заявка дошла и когда ответят.', 'drawEmailRequestsMain(type, href, ...).', 'срок указывай тот, который магазин соблюдает.'],
+    ],
 ];
