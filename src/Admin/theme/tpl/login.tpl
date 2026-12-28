@@ -105,8 +105,10 @@ $card = $page->drawLogo('auth__logo', '/')
     . '</div>'
     . '</form>'
     . '<section class="auth-card auth-card_restore auth-card-theme_' . $theme . '" hidden>'
+    . '<div class="auth-card__head">'
     . '<h1 class="auth-card__title">Восстановление доступа</h1>'
     . '<p class="auth-card__text">Напишите администратору сайта — он задаст новый пароль.</p>'
+    . '</div>'
     . '<div class="auth-card__buttons">'
     . Button::drawUIButtonsMain(
         className: 'auth-card__back',

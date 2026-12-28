@@ -33,9 +33,8 @@
     @include spacing(max-width, 560px, 560px, 560px, 382px);
     @include spacing(padding, 40px, 40px, 20px, 20px);
 
-    @include Mobile {
-        @include spacing(padding-top, 32px);
-    }
+    // сверху отступ больше боковых: заголовок не должен прижиматься к краю карточки
+    @include spacing(padding-top, 48px, 48px, 40px, 32px);
 
     @include spacing(gap, 24px);
 
@@ -46,6 +45,12 @@
     &-theme_dark {
         background: var(--color-main-gray-darker);
         border-color: var(--color-main-gray-dark);
+    }
+
+    &__head {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 8px);
     }
 
     &__title {
