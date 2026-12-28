@@ -94,6 +94,7 @@ $card = $page->drawLogo('auth__logo', '/')
         theme: UIButtonsMainTheme::from($theme),
         attributes: ['type' => 'submit'],
         disabled: $state['isLocked'],
+        loader: true,
     )
     . Button::drawUIButtonsMain(
         className: 'auth-card__restore',
@@ -147,7 +148,19 @@ $card = $page->drawLogo('auth__logo', '/')
                     error.textContent = message;
                     error.classList.toggle('hidden', message === '');
                 };
+                const submit = form.querySelector('[type=submit]');
+                // пока ждём ответ сервера, «Войти» в загрузке и повторно форму не отправляет
+                const setSending = (isSending) => {
+                    submit.classList.toggle('loading', isSending);
+                    submit.setAttribute('aria-busy', String(isSending));
+                };
+                // возврат кнопкой «Назад» достаёт страницу из памяти браузера вместе с загрузкой
+                window.addEventListener('pageshow', () => setSending(false));
                 form.addEventListener('submit', (event) => {
+                    if (submit.classList.contains('loading')) {
+                        event.preventDefault();
+                        return;
+                    }
                     const empty = Object.keys(messages).map((id) => document.getElementById(id)).filter((input) => {
                         const isEmpty = (input.type === 'password' ? input.value : input.value.trim()) === '';
                         mark(input, isEmpty ? messages[input.id] : '');
@@ -156,7 +169,9 @@ $card = $page->drawLogo('auth__logo', '/')
                     if (empty.length) {
                         event.preventDefault();
                         empty[0].focus();
+                        return;
                     }
+                    setSending(true);
                 });
                 form.addEventListener('input', (event) => {
                     if (messages[event.target.id]) {
