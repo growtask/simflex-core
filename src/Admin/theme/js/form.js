@@ -3,7 +3,7 @@
  * вкладка с ошибкой валидации открывается сама), скрытие правой панели (localStorage), групповое редактирование —
  * поле приглушено, пока не отмечено «Изменять это поле»
  */
-import {register} from './admin.js';
+import {register, setLoading} from './admin.js';
 
 const ASIDE_KEY = 'sf-admin-edit-aside-hidden';
 
@@ -25,6 +25,27 @@ const storage = {
 };
 
 register('edit-form', (form) => {
+    // сохранение: в нажатой кнопке загрузка, повторно форма не отправляется. Кнопка не блокируется — её имя
+    // и значение уходят на сервер
+    let isSending = false;
+    window.addEventListener('pageshow', () => {
+        isSending = false;
+    });
+    form.addEventListener('submit', (event) => {
+        if (isSending) {
+            event.preventDefault();
+            return;
+        }
+        const button = event.submitter ?? form.querySelector('button[type="submit"]');
+        // после всех обработчиков: отменённая отправка загрузку не включает
+        setTimeout(() => {
+            if (!event.defaultPrevented) {
+                isSending = true;
+                setLoading(button, true);
+            }
+        });
+    });
+
     form.addEventListener('click', (event) => {
         const head = event.target.closest('.form-section__head');
         if (!head) {

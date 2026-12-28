@@ -8,7 +8,7 @@
  * файловый менеджер («Из библиотеки»).
  * Окно при открытии переносится в body, поэтому его элементы ищутся через окно, а не через корень таблицы.
  */
-import {confirm, register, request, toast} from './admin.js';
+import {confirm, register, request, setLoading, toast, whileLoading} from './admin.js';
 import {destroyTextEditors, initTextEditor, syncTextEditors} from '../../Plugins/Editor/text-editor.js';
 
 const NO_EDIT = '__NO_EDIT__';
@@ -247,7 +247,7 @@ register('table-editor', (root) => {
         window.SimflexModal.close(modal.id);
     };
 
-    const deleteRow = async (key) => {
+    const deleteRow = async (key, button) => {
         const isConfirmed = await confirm('Строка будет удалена.', {
             title: 'Удалить строку?',
             confirmText: 'Удалить',
@@ -257,6 +257,8 @@ register('table-editor', (root) => {
             return;
         }
         if (isVirtual) {
+            // таблица перерисовывается вместе с кнопкой
+            setLoading(button, true);
             try {
                 await request(actionUrl('vtDelete', {id: key}), {method: 'POST'});
             } catch (error) {
@@ -272,6 +274,8 @@ register('table-editor', (root) => {
     const upload = async (widget, file) => {
         const formData = new FormData();
         formData.append('file', file);
+        const button = widget.querySelector('[data-sf-table-upload]');
+        setLoading(button, true);
         try {
             const url = String(await request(actionUrl('upload_table_file'), {method: 'POST', data: formData})).trim();
             if (url === '') {
@@ -280,6 +284,8 @@ register('table-editor', (root) => {
             setFile(widget, url);
         } catch {
             toast('Файл не принят', {type: 'error'});
+        } finally {
+            setLoading(button, false);
         }
     };
 
@@ -289,18 +295,18 @@ register('table-editor', (root) => {
         if (event.target.closest('[data-sf-table-add]')) {
             openRow(null);
         } else if (event.target.closest('[data-sf-table-edit]')) {
-            openRow(rowKey);
+            whileLoading(event.target.closest('[data-sf-table-edit]'), () => openRow(rowKey));
         } else if (event.target.closest('[data-sf-table-delete]')) {
-            deleteRow(rowKey);
+            deleteRow(rowKey, event.target.closest('[data-sf-table-delete]'));
         } else if (pageButton) {
-            load(page + Number(pageButton.dataset.sfTablePage));
+            whileLoading(pageButton, () => load(page + Number(pageButton.dataset.sfTablePage)));
         }
     });
 
     modal.addEventListener('click', (event) => {
         const widget = event.target.closest('[data-sf-table-file]');
         if (event.target.closest('[data-sf-table-save]')) {
-            saveRow();
+            whileLoading(event.target.closest('[data-sf-table-save]'), saveRow);
         } else if (widget && event.target.closest('[data-sf-table-upload]')) {
             widget.querySelector('input[type="file"]').click();
         } else if (widget && event.target.closest('[data-sf-table-library]')) {

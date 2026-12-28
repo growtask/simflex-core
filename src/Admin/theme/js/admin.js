@@ -20,6 +20,42 @@ let toastHandler = null;
 let confirmHandler = null;
 
 /**
+ * Загрузка кнопки: пока она ждёт ответ сервера, в ней спиннер
+ * @param {Element|null|undefined} button
+ * @param {boolean} isLoading
+ */
+export function setLoading(button, isLoading) {
+    if (!button) {
+        return;
+    }
+    button.classList.toggle('loading', isLoading);
+    button.toggleAttribute('data-sf-loading', isLoading);
+    button.setAttribute('aria-busy', String(isLoading));
+}
+
+/**
+ * Выполняет запрос кнопки: загрузка на время task, повторное нажатие не запускает его второй раз
+ * @param {Element|null|undefined} button
+ * @param {function(): Promise<any>} task
+ */
+export async function whileLoading(button, task) {
+    if (button?.classList.contains('loading')) {
+        return;
+    }
+    setLoading(button, true);
+    try {
+        await task();
+    } finally {
+        setLoading(button, false);
+    }
+}
+
+// возврат кнопкой «Назад» достаёт страницу из памяти браузера вместе с загрузкой
+window.addEventListener('pageshow', () => {
+    document.querySelectorAll('[data-sf-loading]').forEach((button) => setLoading(button, false));
+});
+
+/**
  * @returns {string} CSRF-токен страницы
  */
 export function getCsrfToken() {

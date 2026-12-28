@@ -4,15 +4,21 @@
  * переключатели, статусы и порядок в ячейках (сохраняются сразу), меню фильтров колонок, окно фильтров, поиск
  * и теги фильтров
  */
-import {confirm, register, request, toast} from './admin.js';
+import {confirm, register, request, setLoading, toast, whileLoading} from './admin.js';
 
 const path = () => window.location.pathname;
 
-const submitListAction = async (url) => {
+// после успеха загрузка остаётся до открытия обновлённого списка
+const submitListAction = async (url, button) => {
+    if (button?.classList.contains('loading')) {
+        return;
+    }
+    setLoading(button, true);
     try {
         await request(url, {method: 'POST'});
         window.location.assign(path());
     } catch (error) {
+        setLoading(button, false);
         toast(error.message, {type: 'error'});
     }
 };
@@ -119,6 +125,7 @@ const initColumnFilters = (head) => {
         }
         const apply = event.target.closest('[data-sf-th-filter-apply]');
         if (apply) {
+            setLoading(apply, true);
             window.location.href = filtersUrl(apply.closest('.th-filter__menu'));
         }
     });
@@ -214,7 +221,7 @@ register('list', (list) => {
         if (action === 'edit') {
             window.location.href = `?action=form&ids=${ids.join(',')}`;
         } else if (action === 'copy') {
-            await submitListAction(`?action=copy&ids=${ids.join(',')}`);
+            await submitListAction(`?action=copy&ids=${ids.join(',')}`, button);
         } else if (action === 'delete') {
             const isConfirmed = await confirm(
                 ids.length === 1 ? 'Запись будет удалена без возможности восстановления.'
@@ -224,7 +231,7 @@ register('list', (list) => {
             if (isConfirmed) {
                 const params = new URLSearchParams({action: 'delete'});
                 ids.forEach((id) => params.append('rows[]', id));
-                await submitListAction(`?${params}`);
+                await submitListAction(`?${params}`, button);
             }
         }
     });
@@ -237,7 +244,7 @@ register('list', (list) => {
                 confirmText: 'Удалить',
                 danger: true,
             })) {
-                await submitListAction(remove.dataset.sfRowDelete);
+                await submitListAction(remove.dataset.sfRowDelete, remove);
             }
             return;
         }
@@ -245,8 +252,11 @@ register('list', (list) => {
         const info = event.target.closest('[data-sf-row-info]');
         if (info) {
             const modal = document.getElementById('sf-modal-info');
-            const html = await request(`?action=showDetail&id=${encodeURIComponent(info.dataset.sfRowInfo)}`);
-            modal.querySelector('.modal-info__talbe-wrapper').innerHTML = html;
+            // пункт меню закрывается вместе с меню — загрузка в кнопке «Ещё»
+            await whileLoading(info.closest('.tooltip-row1-info')?.querySelector('.btn-icon'), async () => {
+                const html = await request(`?action=showDetail&id=${encodeURIComponent(info.dataset.sfRowInfo)}`);
+                modal.querySelector('.modal-info__talbe-wrapper').innerHTML = html;
+            });
             modal.querySelector('.modal-info__btn-edit')
                 ?.setAttribute('href', `?action=form&${list.dataset.pk}=${encodeURIComponent(info.dataset.sfRowInfo)}`);
             window.SimflexModal?.open('sf-modal-info', info);
@@ -320,7 +330,8 @@ register('list', (list) => {
     });
 
     // окно фильтров
-    document.querySelector('[data-sf-filters-apply]')?.addEventListener('click', () => {
+    document.querySelector('[data-sf-filters-apply]')?.addEventListener('click', (event) => {
+        setLoading(event.currentTarget, true);
         window.location.href = filtersUrl(document.querySelector('[data-sf-filters-modal]'));
     });
 

@@ -34,6 +34,7 @@ $save = Button::drawUIButtonsMain(
     size: UIButtonsMainSize::Small,
     theme: UIButtonsMainTheme::from($theme),
     attributes: ['type' => 'submit'],
+    loader: true,
     iconLeft: 'check',
 );
 ?>

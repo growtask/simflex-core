@@ -392,6 +392,7 @@ echo Page::get()->drawPageHead(
             size: UIButtonsMainSize::Medium,
             theme: $buttonTheme,
             attributes: ['data-sf-filters-apply' => ''],
+            loader: true,
         ),
         size: BaseModalMainSize::Small,
         theme: BaseModalMainTheme::from($theme),

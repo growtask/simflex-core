@@ -21,6 +21,7 @@ $action = fn(string $id, string $text, string $icon, string $action, array $attr
     size: UIButtonsMainSize::Small,
     theme: $theme,
     attributes: $attributes + ['id' => $id, 'data-sf-list-action' => $action],
+    loader: true,
     iconLeft: $icon,
     disabled: true,
 );

@@ -73,6 +73,7 @@ $drawSwitchTreeControl = function (array $column) use ($theme, $buttonTheme, $se
                 size: UIButtonsMainSize::Small,
                 theme: $buttonTheme,
                 attributes: ['data-sf-table-upload' => ''],
+                loader: true,
                 iconLeft: 'upload',
             )
             // файл из файлового менеджера (window.fileManager)
@@ -235,6 +236,7 @@ foreach ($attributes as $key => $attribute) {
             size: UIButtonsMainSize::Small,
             theme: $buttonTheme,
             attributes: ['data-sf-table-save' => ''],
+            loader: true,
             iconLeft: 'check',
         ) . Button::drawUIButtonsMain(
             text: 'Отмена',
