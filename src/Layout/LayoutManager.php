@@ -2,6 +2,7 @@
 
 namespace Simflex\Core\Layout;
 
+use Simflex\Core\System\ExtensionConfig;
 use Simflex\Core\System\Location;
 use ScssPhp\ScssPhp\Compiler;
 use ScssPhp\ScssPhp\Exception\SassException;
@@ -38,6 +39,12 @@ class LayoutManager
      * @var array Все используемые скрипты
      */
     public static array $usedScripts = [];
+
+    /**
+     * @var bool Подключать ли скрипты расширений (ExtensionConfig::$siteScripts). Витрина /ui выключает: компоненты на ней
+     *      с выдуманными данными, запросы им не нужны
+     */
+    public static bool $useSiteScripts = true;
 
     /**
      * @var bool Если true, отрисованные макеты собирают поля своих схем, см. ./sf layout/generate
@@ -90,6 +97,13 @@ class LayoutManager
                 PageAssets::js(Assets::publish($dir . '/script.js'));
             }
         }
+        if (static::$useSiteScripts && Container::getLocation() === Location::Site) {
+            foreach (ExtensionConfig::getAll() as $extension) {
+                foreach ($extension->getSiteScripts() as $script) {
+                    PageAssets::js(Assets::publish($script));
+                }
+            }
+        }
         foreach (static::$usedLayouts as $class) {
             $class::initAssets();
         }
@@ -102,7 +116,8 @@ class LayoutManager
         if (!$config->devMode) {
             $cachePath = '';
             foreach (static::$usedStyles as $style) {
-                $cachePath .= md5($style);
+                // время и размер: файл изменили или обновили пакет - стили соберутся заново
+                $cachePath .= md5($style . (is_file($style) ? '|' . filemtime($style) . '|' . filesize($style) : ''));
             }
 
             $cachePath = '/cache/css/' . $cachePrefix . md5($cachePath) . '.css';

@@ -124,3 +124,8 @@
         }
     }
 }
+
+/* Окно результата (resultModal) лежит в body, вне .callback: результат занимает всю его ширину */
+[data-callback-modal-result] > .result {
+    max-width: none;
+}

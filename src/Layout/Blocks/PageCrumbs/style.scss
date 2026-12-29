@@ -1,0 +1,12 @@
+/* Крошки (Figma: breadcrumbs): отступ сверху 20, на tablet и mobile скрыты - там остаётся «Назад» в шапке */
+.page-crumbs {
+    @include spacing(padding-top, 20px);
+    padding-bottom: 0;
+
+    @include Tablet {
+        display: none;
+    }
+    @include Mobile {
+        display: none;
+    }
+}

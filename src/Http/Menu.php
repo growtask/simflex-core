@@ -2,6 +2,7 @@
 
 namespace Simflex\Core\Http;
 
+use Simflex\Core\Extensions\Content\Models\Content;
 use Simflex\Core\Models\Menu as MenuModel;
 use Simflex\Core\System\Container;
 
@@ -94,7 +95,12 @@ class Menu
 
         static::$tree = [];
         $rows = MenuModel::findAdv()->asArray()->select(['*', 'component AS class'])->where(['active' => 1])->orderBy('npp')->all();
+        $hidden = Content::getHiddenPaths();
         foreach ($rows as $row) {
+            // страница на тестовых данных: вне режима разработки её нет
+            if ($hidden && in_array(parse_url((string)$row['link'], PHP_URL_PATH), $hidden, true)) {
+                continue;
+            }
             static::$tree[(int)$row['menu_pid']][(int)$row['menu_id']] = $row;
             static::$byId[(int)$row['menu_id']] = $row;
             static::$byLink[$row['link']] ??= $row;

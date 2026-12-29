@@ -43,6 +43,15 @@ abstract class Response implements \Simflex\Core\System\DI\Service
     }
 
     /**
+     * Страницы нет: прерывает компонент, сайт отвечает кодом 404 и страницей ошибки по тому же адресу, без редиректа.
+     * Вызывается из компонентов и контроллеров сайта; JSON API отвечает ApiException::notFound()
+     */
+    public function notFound(): never
+    {
+        throw new NotFoundException('Страница не найдена');
+    }
+
+    /**
      * Устанавливает cookie
      *
      * @param string $name Имя

@@ -13,3 +13,11 @@
     font-style: italic;
     font-display: swap;
 }
+
+/*
+ * Inter вариативный: с auto браузер сужает крупный текст (ось opsz), в Figma она не меняется - заголовок 42px
+ * выходил на 5% уже макета. Файл подключает только сайт, в админке остаётся auto из reset
+ */
+:root {
+    font-optical-sizing: none;
+}

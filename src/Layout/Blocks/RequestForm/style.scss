@@ -1,0 +1,89 @@
+/*
+ * Связаться с нами (Figma: r-form): голубая рамка, белая карточка с формой и картинка той же высоты справа.
+ * На tablet и mobile картинка под формой, на mobile рамка во всю ширину экрана.
+ */
+.request-form {
+    @include Mobile {
+        padding-inline: 0;
+    }
+
+    &__container {
+        display: flex;
+        box-sizing: border-box;
+        background: var(--color-main-color1-lighter);
+        @include spacing(gap, 40px, 40px, 16px, 16px);
+        @include spacing(padding, 40px, 40px, 16px, 16px);
+        @include spacing(border-radius, 40px, 40px, 32px, 32px);
+
+        @include Tablet {
+            flex-direction: column;
+        }
+        @include Mobile {
+            flex-direction: column;
+        }
+    }
+
+    &__body,
+    &__image {
+        flex: 1 1 0;
+        box-sizing: border-box;
+        min-width: 0;
+        border-radius: var(--radius-ui-xlarge);
+
+        @include Tablet {
+            flex: none;
+        }
+        @include Mobile {
+            flex: none;
+        }
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        background: var(--color-main-gray-white);
+        @include spacing(gap, 20px);
+        @include spacing(padding, 40px, 40px, 20px, 20px);
+        // высота карточки в макете (с виджетом капчи)
+        @include spacing(min-height, 638px, 638px, 0px, 0px);
+    }
+
+    &__head {
+        display: flex;
+        flex-direction: column;
+        @include spacing(gap, 12px);
+    }
+
+    &__title {
+        @include h3;
+        margin: 0;
+        color: var(--color-main-gray-black);
+    }
+
+    &__text {
+        @include t2;
+        margin: 0;
+        color: var(--color-text-icon-gray-dark);
+    }
+
+    &__image {
+        position: relative;
+        overflow: hidden;
+
+        @include Tablet {
+            height: vwt(280px);
+        }
+        @include Mobile {
+            height: vwm(280px);
+        }
+
+        img {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+}

@@ -24,6 +24,7 @@ class Layout extends LayoutBase
      * @param array<string,mixed> $values Значения полей (email)
      * @param array<string,string> $errors Ошибки полей
      * @param bool $guard Защита от ботов (ловушка и токен)
+     * @param bool $resultModal Результат в отдельном окне, форма остаётся на месте
      */
     public static function drawBaseFormMailing(
         string           $id = '',
@@ -39,6 +40,7 @@ class Layout extends LayoutBase
         BaseFormCallbackState $state = BaseFormCallbackState::Default,
         BaseFormMailingTheme $theme = BaseFormMailingTheme::Light,
         string           $className = '',
+        bool             $resultModal = false,
     ): string {
         LayoutManager::useLayout(static::class);
 
@@ -66,6 +68,7 @@ class Layout extends LayoutBase
             state: $state,
             theme: BaseFormCallbackTheme::from($theme->value),
             className: trim('mailing ' . $className),
+            resultModal: $resultModal,
         );
     }
 }

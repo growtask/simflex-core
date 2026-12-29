@@ -57,6 +57,11 @@
         display: flex;
         align-items: center;
         @include spacing(gap, 8px);
+
+        // переход по номеру делает скрипт; без него остаются ссылки
+        @media (scripting: none) {
+            display: none;
+        }
     }
 
     &__input {

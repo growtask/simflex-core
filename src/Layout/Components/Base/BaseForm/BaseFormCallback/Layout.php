@@ -3,6 +3,9 @@
 namespace Simflex\Core\Layout\Components\Base\BaseForm\BaseFormCallback;
 
 use Simflex\Core\Extensions\Form\FormGuard;
+use Simflex\Core\Layout\Components\Base\BaseModal\BaseModalMain\BaseModalMainSize;
+use Simflex\Core\Layout\Components\Base\BaseModal\BaseModalMain\BaseModalMainTheme;
+use Simflex\Core\Layout\Components\Base\BaseModal\BaseModalMain\Layout as Modal;
 use Simflex\Core\Layout\Components\Base\BaseForm\BaseFormResult\Layout as Result;
 use Simflex\Core\Layout\Components\Base\BaseForm\BaseFormResult\BaseFormResultStyle;
 use Simflex\Core\Layout\Components\Base\BaseForm\BaseFormResult\BaseFormResultTheme;
@@ -56,6 +59,7 @@ class Layout extends LayoutBase
      * @param array<string,string> $hidden Дополнительные скрытые поля: имя => значение
      * @param string $className Дополнительные CSS-классы корня
      * @param array<string,mixed> $attributes HTML-атрибуты корня
+     * @param bool $resultModal Результат в отдельном окне, форма остаётся на месте; для форм на странице, не в окне
      */
     public static function drawBaseFormCallback(
         string $id = '',
@@ -80,7 +84,8 @@ class Layout extends LayoutBase
         BaseFormCallbackState $state = BaseFormCallbackState::Default,
         BaseFormCallbackTheme $theme = BaseFormCallbackTheme::Light,
         string $className = '',
-        array $attributes = []
+        array $attributes = [],
+        bool $resultModal = false
     ): string {
         if ($id === '') {
             $id = 'callback-' . substr(md5(uniqid('', true)), 0, 8);
@@ -217,9 +222,17 @@ class Layout extends LayoutBase
         $hiddenFields = ['form' => $form, 'page' => $page] + $hidden;
         $guardHtml = $guard ? [FormGuard::TOKEN_FIELD => (new FormGuard())->issueToken()] : [];
 
+        $modalHtml = $resultModal ? Modal::drawBaseModalMain(
+            id: $id . '-result',
+            content: '<div data-callback-modal-result></div>',
+            size: BaseModalMainSize::Small,
+            theme: $dark ? BaseModalMainTheme::Dark : BaseModalMainTheme::Light,
+        ) : '';
+
         return static::draw(
             compact(
                 'id',
+                'modalHtml',
                 'action',
                 'fields',
                 'consentHtml',

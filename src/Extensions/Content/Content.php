@@ -27,11 +27,15 @@ class Content extends ComponentBase
     public function get(string $path = ''): ?ModelContent
     {
         $path = $path ?: Container::getRequest()->getPath();
-        if ($content = $this->factory->getStatic(ModelContent::class)::findOne(['path' => $path, 'active' => 1])) {
+        $content = $this->factory->getStatic(ModelContent::class)::findOne(['path' => $path, 'active' => 1]);
+        if ($content && !$content->isVisible()) {
+            $content = null;
+        }
+        if ($content) {
             $content['params'] = unserialize($content['params']);
         }
 
-        // /404 — служебная страница, на которую перенаправляются несуществующие пути
+        // /404 — необязательная страница сайта с текстом ошибки, см. getNotFoundHtml()
         if (!$content && $path !== '/404') {
             Log::warning('active content with path {path} not found', ['path' => $path]);
         }
@@ -42,7 +46,11 @@ class Content extends ComponentBase
     public static function getStatic(string $path = ''): ?ModelContent
     {
         $path = $path ?: Container::getRequest()->getPath();
-        if ($content = Container::getFactory()->getStatic(ModelContent::class)::findOne(['active' => 1, 'path' => $path])) {
+        $content = Container::getFactory()->getStatic(ModelContent::class)::findOne(['active' => 1, 'path' => $path]);
+        if ($content && !$content->isVisible()) {
+            return null;
+        }
+        if ($content) {
             $content['params'] = unserialize($content['params']);
         }
 
@@ -66,7 +74,7 @@ class Content extends ComponentBase
             $query = $query->andWhere('content_id != ' . $except);
         }
 
-        $children = $query->orderBy($sort)->all();
+        $children = ModelContent::onlyVisible($query)->orderBy($sort)->all();
         foreach ($children as $child) {
             $child['params'] = unserialize($child['params']);
         }
@@ -87,7 +95,7 @@ class Content extends ComponentBase
             $children = $children->andWhere('content_id != ' . $except);
         }
 
-        $children = $children->all();
+        $children = ModelContent::onlyVisible($children)->all();
 
         foreach ($children as $child) {
             $child['params'] = unserialize($child['params']);
@@ -105,10 +113,10 @@ class Content extends ComponentBase
     protected static function getChildrenByPath(string $path): array
     {
         Profiler::traceStart(__CLASS__, __FUNCTION__);
-        $children = ModelContent::findAdv()->where([
+        $children = ModelContent::onlyVisible(ModelContent::findAdv()->where([
             'path' => $path,
             'active' => 1,
-        ])->orderBy('title ASC')->all();
+        ]))->orderBy('title ASC')->all();
 
         foreach ($children as $child) {
             $child['params'] = unserialize($child['params']);
@@ -122,10 +130,10 @@ class Content extends ComponentBase
     {
         Profiler::traceStart(__CLASS__, __FUNCTION__);
         $parent = ModelContent::findOne(['path' => $path, 'active' => 1])['content_id'];
-        $res = ModelContent::findAdv()->where([
+        $res = ModelContent::onlyVisible(ModelContent::findAdv()->where([
             'active' => 1,
             'pid' => $parent,
-        ])->orderBy('date DESC')->all();
+        ]))->orderBy('date DESC')->all();
 
         $children = [];
         foreach ($res as $c) {
@@ -165,7 +173,7 @@ class Content extends ComponentBase
                 $query->andWhere('content_id <> :ignore')->bind(['ignore' => $ignore]);
             }
 
-            foreach ($query->all() as $c) {
+            foreach (ModelContent::onlyVisible($query)->all() as $c) {
                 $c['params'] = unserialize((string)$c['params']);
                 $children[] = $c;
             }
@@ -179,21 +187,15 @@ class Content extends ComponentBase
     {
         Profiler::traceStart($this, __FUNCTION__);
 
-        $content = $this->get();
-
         $link = Container::getRequest()->getPath();
+        // сам адрес /404 - тоже ответ 404, даже если такая страница есть
+        $content = $link === '/404' ? null : $this->get();
         if ($content) {
             if (!Container::getRequest()->isAjax()) {
                 $this->breadcrumbs($content);
             }
 
-            $meta = $content['params'] ?? [];
-            PageSeo::seo(
-                ($meta['meta_title'] ?? '') ?: $content['title'],
-                $meta['meta_de'] ?? '',
-                $meta['meta_kw'] ?? '',
-                exactTitle: ($meta['meta_title'] ?? '') !== '',
-            );
+            static::setPageSeo($content);
 
             $children = [];
             $page = 0;
@@ -207,6 +209,7 @@ class Content extends ComponentBase
                     ->from('content')
                     ->select(['content_id', 'title', 'short', 'text', 'path', 'photo', 'date', 'params'])
                     ->where(['active' => 1, 'pid' => (int)$content['content_id']]);
+                ModelContent::onlyVisible($query);
                 // поиск по параметрам: ?search[]=слово, все слова
                 foreach ((array)$request->get('search', []) as $i => $word) {
                     if (trim((string)$word) !== '') {
@@ -237,34 +240,71 @@ class Content extends ComponentBase
 
             $html = $this->render(static::findTemplateFile(ContentTemplates::file($content->template)), get_defined_vars());
         } else {
-            if ($link === '/404') {
-                Container::getResponse()->setStatusCode(404);
-            } else {
-                Profiler::traceEnd($this, __FUNCTION__);
-                header('Location: /404');
-                exit;
-            }
-
-            // загружаем главную здесь, чтобы избежать проблем с шаблонизатором
-            $content = $this->get('/');
-            $html = $this->render(self::findTemplateFile('base/404.tpl'), get_defined_vars());
+            Profiler::traceEnd($this, __FUNCTION__);
+            Container::getResponse()->notFound();
         }
 
         Profiler::traceEnd($this, __FUNCTION__);
         return $html;
     }
 
+    /**
+     * Содержимое страницы ошибки 404: страница сайта с путём /404 своим шаблоном, если она есть, иначе шаблон base/404.tpl.
+     * В base/404.tpl переменная $content - главная страница: из неё берут общие тексты
+     */
+    public function getNotFoundHtml(): string
+    {
+        $link = Container::getRequest()->getPath();
+        $content = self::getStatic('/404');
+        if ($content) {
+            static::setPageSeo($content);
+            $file = ContentTemplates::file($content->template);
+        } else {
+            $content = self::getStatic('/');
+            $file = 'base/404.tpl';
+        }
+
+        return $this->render(self::findTemplateFile($file), [
+            'content' => $content,
+            'link' => $link,
+            'children' => [],
+            'page' => 0,
+            'pages' => 0,
+            'hasPrev' => false,
+            'hasNext' => false,
+        ]);
+    }
+
+    /**
+     * Заголовок окна, описание и ключевые слова из полей «Мета» страницы; без своего заголовка - название страницы
+     */
+    protected static function setPageSeo(ModelContent $content): void
+    {
+        $meta = is_array($content['params']) ? $content['params'] : [];
+        PageSeo::seo(
+            (string)(($meta['meta_title'] ?? '') ?: $content['title']),
+            $meta['meta_de'] ?? '',
+            $meta['meta_kw'] ?? '',
+            exactTitle: ($meta['meta_title'] ?? '') !== '',
+        );
+    }
+
     protected function breadcrumbs($content): void
     {
-        Breadcrumbs::add($content['title'], $content['path']);
+        $path = [$content];
         $id = (int)$content['pid'];
         while ($id) {
-            $content = new AQ()->asArray()->from('content')->select(['pid', 'title', 'path'])->where(['content_id' => $id])->fetchOne();
+            $content = new AQ()->asArray()->from('content')->select(['pid', 'title', 'path', 'template'])->where(['content_id' => $id])->fetchOne();
             $id = 0;
             if ($content) {
-                Breadcrumbs::add($content['title'], $content['path']);
+                if (!in_array((string)$content['template'], ContentTemplates::getHidden(), true)) {
+                    array_unshift($path, $content);
+                }
                 $id = (int)$content['pid'];
             }
+        }
+        foreach ($path as $page) {
+            Breadcrumbs::add($page['title'], $page['path']);
         }
     }
 

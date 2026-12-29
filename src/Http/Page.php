@@ -6,6 +6,8 @@ use Simflex\Core\System\Container;
 use Simflex\Core\System\ExtensionRegistry;
 use Simflex\Core\System\DI\Injector;
 use Simflex\Core\DB\AQ;
+use Simflex\Core\Extensions\Breadcrumbs\Breadcrumbs;
+use Simflex\Core\Extensions\Content\Content;
 use Simflex\Core\Models\ModuleItem;
 use Simflex\Core\Models\Seo;
 use Simflex\Core\Http\Html\HtmlRequest;
@@ -34,13 +36,18 @@ class Page
 
     /**
      * Выполняет модули и компонент страницы. Модули с modulePostexec() выполняются после компонента,
-     * остальные - до; {position_<имя>} в HTML компонента заменяется модулями позиции
+     * остальные - до; {position_<имя>} в HTML компонента заменяется модулями позиции. Страницы нет
+     * (Response::notFound()) - вместо компонента страница ошибки с кодом 404
      */
     public function init(): void
     {
         $this->initRequest();
 
-        $component = $this->getComponent();
+        try {
+            $component = $this->getComponent();
+        } catch (NotFoundException) {
+            $component = null;
+        }
 
         $rows = static::moduleRows(static::getModuleQuery()->orderBy('npp, item_id')->all());
         $menuId = (int)(Menu::getCurrent()['menu_id'] ?? 0);
@@ -48,7 +55,11 @@ class Page
 
         $this->executeModules(array_filter($rows, fn(array $row) => !$row['postexec']));
 
-        $this->content = $component->execute();
+        try {
+            $this->content = $component ? $component->execute() : $this->getNotFoundContent();
+        } catch (NotFoundException) {
+            $this->content = $this->getNotFoundContent();
+        }
         if (str_contains($this->content, '{position_')) {
             foreach ($this->positions as $name => $html) {
                 $this->content = str_replace('{position_' . $name . '}', implode("\n", $html), $this->content);
@@ -56,6 +67,25 @@ class Page
         }
 
         $this->executeModules(array_filter($rows, fn(array $row) => $row['postexec']));
+    }
+
+    /**
+     * Страница ошибки 404: её выводит компонент страниц сайта (Content::getNotFoundHtml()). Заголовок и крошки, которые
+     * успел задать прерванный компонент, сбрасываются
+     */
+    protected function getNotFoundContent(): string
+    {
+        Container::getResponse()->setStatusCode(404);
+        PageSeo::reset();
+        PageSeo::seo('Страница не найдена');
+        Breadcrumbs::reset();
+
+        $class = Container::getConfig()->defaultComponent;
+        if (!is_a($class, Content::class, true)) {
+            $class = Content::class;
+        }
+
+        return new $class(...Injector::resolveClass($class))->getNotFoundHtml();
     }
 
     /**

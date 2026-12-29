@@ -62,13 +62,7 @@ class ConsoleLayout extends ConsoleBase
                     'class: \\' . ltrim($field['class'], '\\') . '::class',
                     'label: ' . var_export($field['label'], true),
                 ];
-                $params = [];
-                if ($field['default'] !== '') {
-                    $params['defaultValue'] = $field['default'];
-                }
-                foreach ($field['params'] as $key => $value) {
-                    $params[lcfirst(str_replace('_', '', ucwords((string)$key, '_')))] = $value;
-                }
+                $params = array_diff_key(LayoutBase::getFieldArguments($field), ['name' => 0, 'class' => 0, 'label' => 0]);
                 // именованные аргументы в порядке конструктора FieldDefinition
                 foreach ((new \ReflectionMethod(FieldDefinition::class, '__construct'))->getParameters() as $parameter) {
                     if (array_key_exists($parameter->name, $params)) {

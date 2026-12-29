@@ -2,6 +2,8 @@
 
 namespace Simflex\Core\Extensions\Content\Models;
 
+use Simflex\Core\DB\AQ;
+use Simflex\Core\Extensions\Content\ContentTemplates;
 use Simflex\Core\System\Buffer;
 use Simflex\Core\System\ModelBase;
 
@@ -25,6 +27,40 @@ class Content extends ModelBase
 {
     protected static string $table = 'content';
     protected static string $primaryKeyName = 'content_id';
+
+    /**
+     * Есть ли страница на сайте: страницы на тестовых данных видны только в режиме разработки
+     */
+    public function isVisible(): bool
+    {
+        return !in_array((string)$this['template'], ContentTemplates::getHidden(), true);
+    }
+
+    /**
+     * Добавляет в запрос страниц условие: только те, что есть на сайте, см. isVisible()
+     */
+    public static function onlyVisible(AQ $query): AQ
+    {
+        if ($hidden = array_values(ContentTemplates::getHidden())) {
+            $names = array_map(static fn(int $i): string => "hidden_$i", array_keys($hidden));
+            $query->andWhere('(template IS NULL OR template NOT IN (:' . implode(', :', $names) . '))')
+                ->bind(array_combine($names, $hidden));
+        }
+
+        return $query;
+    }
+
+    /**
+     * Пути страниц, которых сейчас нет на сайте: ссылки на них не выводятся
+     *
+     * @return list<string>
+     */
+    public static function getHiddenPaths(): array
+    {
+        $hidden = ContentTemplates::getHidden();
+
+        return $hidden ? array_column(static::findAdv()->asArray()->select(['path'])->where(['template' => $hidden])->all(), 'path') : [];
+    }
 
     public function loadFrom(string $path): ?Content
     {

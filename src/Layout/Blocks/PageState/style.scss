@@ -1,0 +1,4 @@
+/* Состояние страницы (Figma: error, empty): отступы сверху и снизу 160 / 160 / 80 / 80 */
+.page-state {
+    @include spacing(padding-block, 160px, 160px, 80px, 80px);
+}

@@ -22,7 +22,7 @@ use Simflex\Core\Admin\Table\Table;
 use Simflex\Core\Extensions\Content\Models\Content as ModelContent;
 
 /**
- * Страницы сайта. В форме — поля шаблона страницы (provider/templates.php)
+ * Страницы сайта. В форме — поля шаблона страницы, см. ContentTemplates
  */
 class Content extends Table
 {
@@ -38,7 +38,7 @@ class Content extends Table
                 name: 'template',
                 class: FieldContentTemplateSelect::class,
                 label: 'Шаблон',
-                help: 'Шаблоны страниц объявляются в provider/templates.php',
+                help: 'После смены шаблона сохраните страницу: появятся его поля',
                 e2n: true,
                 width: '176',
                 filter: true,
@@ -204,7 +204,7 @@ class Content extends Table
         $contentId = (int)($this->request->request($this->pk->name, 0));
         $params = parent::tableParamsLoad();
 
-        // поля шаблона страницы, объявленные в коде (provider/templates.php)
+        // поля шаблона страницы, объявленные в коде (ContentTemplates)
         $template = $contentId ? ModelContent::findOne(['content_id' => $contentId])?->template : null;
         foreach (Repository::getTemplateParams((string)$template, $this->table) as $pid => $rows) {
             foreach ($rows as $id => $row) {
@@ -213,5 +213,17 @@ class Content extends Table
         }
 
         return $params;
+    }
+
+    /**
+     * Значения полей, которых нет в форме (шаблон сменили, расширение отключили), остаются в записи: вернётся поле -
+     * вернётся и его значение
+     */
+    protected function getPostedParams(): array
+    {
+        $contentId = (int)$this->request->post($this->pk->name, 0);
+        $saved = $contentId ? unserialize((string)ModelContent::findOne(['content_id' => $contentId])?->params) : [];
+
+        return array_replace(is_array($saved) ? $saved : [], parent::getPostedParams());
     }
 }

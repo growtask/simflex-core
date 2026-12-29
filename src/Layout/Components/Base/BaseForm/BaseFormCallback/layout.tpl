@@ -49,4 +49,5 @@ $id = $data['id'];
     <?php // результаты кладутся на место формы скриптом, чтобы озвучивались как живая область ?>
     <template data-callback-template="success"><?= $data['success'] ?></template>
     <template data-callback-template="error"><?= $data['failure'] ?></template>
+    <?= $data['modalHtml'] ?>
 </div>

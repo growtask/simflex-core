@@ -20,7 +20,7 @@ class Resolver
         $request = Container::getRequest();
         // пути без конечного «/»: адрес со слэшем — несуществующая страница
         if (strlen($request->getPath()) > 1 && str_ends_with($request->getPath(), '/')) {
-            Container::getResponse()->redirectNow('/404');
+            Container::getResponse()->notFound();
         }
 
         if ($route = & $routes[trim($request->getPath(), '/')]) {

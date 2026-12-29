@@ -80,6 +80,7 @@ class Repository
                 $row['pos'] = $row['position'] = $block->pos;
                 $row['group_name'] = $block->label;
                 $row['tab'] = $block->tab;
+                $row['is_test_data'] = $block->isTestData;
                 $row['field_type'] = $row['class'];
                 $row['default_value'] = $field->defaultValue;
                 $out[''][$row['param_id']] = $row;

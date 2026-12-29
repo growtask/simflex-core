@@ -85,6 +85,18 @@
     }
 }
 
+/* Ошибка поля формы без своего места для неё (SfServer.submit) */
+.form-error {
+    display: block;
+    color: var(--color-states-error-dark);
+    @include spacing(margin-top, 2px);
+    @include t4;
+
+    &[hidden] {
+        display: none;
+    }
+}
+
 .uppercase {
     text-transform: uppercase;
 }

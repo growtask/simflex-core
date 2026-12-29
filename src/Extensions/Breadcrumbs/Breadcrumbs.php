@@ -11,7 +11,12 @@ class Breadcrumbs extends ModuleBase
     protected array $crumbs = [];
     protected static array $skip = [];
 
-    protected function content(): string
+    /**
+     * Путь к текущей странице: «Главная», пункты меню, затем добавленные через add()
+     *
+     * @return list<array{name: string, link: string}> от главной к текущей странице
+     */
+    public static function getTrail(): array
     {
         $arr = [];
         $menu = Menu::getById();
@@ -27,10 +32,19 @@ class Breadcrumbs extends ModuleBase
         if (!$is_main) {
             $arr[md5('/')] = ['name' => 'Главная', 'link' => '/'];
         }
-        $this->crumbs = array_reverse($arr);
 
-        $arr = array_reverse(self::$arr);
-        $this->crumbs = array_merge($this->crumbs, $arr);
+        return array_values(array_diff_key(array_merge(array_reverse($arr), self::$arr), array_flip(self::$skip)));
+    }
+
+    /** Адрес раздела, в котором лежит текущая страница: ссылка «Назад»; пусто - страница на верхнем уровне */
+    public static function getParentLink(): string
+    {
+        return (string)(array_slice(static::getTrail(), -2, 1)[0]['link'] ?? '');
+    }
+
+    protected function content(): string
+    {
+        $this->crumbs = static::getTrail();
 
         $cnt = count($this->crumbs);
         if ($cnt > 1) {
@@ -47,7 +61,7 @@ class Breadcrumbs extends ModuleBase
 
     public static function get(): array
     {
-        $arr = array_reverse(self::$arr);
+        $arr = self::$arr;
         foreach (self::$skip as $s) {
             unset($arr[$s]);
         }
@@ -57,7 +71,7 @@ class Breadcrumbs extends ModuleBase
 
     public static function getLast(): array
     {
-        return self::$arr[array_key_first(self::$arr)] ?? [];
+        return self::$arr[array_key_last(self::$arr)] ?? [];
     }
 
     public static function remove($link): void
@@ -65,6 +79,14 @@ class Breadcrumbs extends ModuleBase
         self::$skip[] = md5($link);
     }
 
+    /** Убирает все добавленные крошки */
+    public static function reset(): void
+    {
+        self::$arr = [];
+        self::$skip = [];
+    }
+
+    /** Добавляет крошку в конец пути: сначала разделы, последней - текущая страница */
     public static function add($name, $link): void
     {
         if (!isset(self::$arr[md5($link)])) {

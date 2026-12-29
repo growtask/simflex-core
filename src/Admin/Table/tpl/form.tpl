@@ -21,6 +21,9 @@ use Simflex\Core\Admin\Fields\Field;
 use Simflex\Core\Admin\Page;
 use Simflex\Core\Helpers\Str;
 use Simflex\Core\Http\Csrf;
+use Simflex\Core\Layout\Components\UI\UIBadges\UIBadgesMain\Layout as Badge;
+use Simflex\Core\Layout\Components\UI\UIBadges\UIBadgesMain\UIBadgesMainSize;
+use Simflex\Core\Layout\Components\UI\UIBadges\UIBadgesMain\UIBadgesMainStyle;
 use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainSize;
 use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainStyle;
 use Simflex\Core\Layout\Components\UI\UIButtons\UIButtonsMain\UIButtonsMainTheme;
@@ -73,11 +76,11 @@ $drawInputMain = function (Field $field, string $input) use ($isGroup, $theme): 
     return $html . '</div>';
 };
 
-// секции: колонка (main / aside) => ключ => [title, tab, inputs]
+// секции: колонка (main / aside) => ключ => [title, tab, inputs, isTestData]
 $sections = ['main' => [], 'aside' => []];
-$addInput = function (string $column, string $title, string $tab, string $html) use (&$sections): void {
+$addInput = function (string $column, string $title, string $tab, string $html, bool $isTestData = false) use (&$sections): void {
     $key = $tab . '|' . $title;
-    $sections[$column][$key] ??= ['title' => $title, 'tab' => $tab, 'inputs' => []];
+    $sections[$column][$key] ??= ['title' => $title, 'tab' => $tab, 'inputs' => [], 'isTestData' => $isTestData];
     $sections[$column][$key]['inputs'][] = $html;
 };
 
@@ -105,7 +108,8 @@ foreach (['left' => 'main', 'right' => 'aside'] as $position => $column) {
                 $column,
                 ($param['group_name'] ?? '') ?: 'Параметры',
                 (string)($param['tab'] ?? ''),
-                $drawInputMain($field, $field->input($field->value))
+                $drawInputMain($field, $field->input($field->value)),
+                !empty($param['is_test_data'])
             );
         }
     }
@@ -132,13 +136,21 @@ foreach ($tabs as $tab => $tabLabel) {
 }
 $hasTabs = count($tabs) > 1;
 
-$drawSection = function (array $section, int $index, string $column) use ($hasTabs, $tabIds): string {
+$testDataBadge = Badge::drawUIBadgesMain(
+    className: 'form-section__badge',
+    text: 'Тестовые данные',
+    style: UIBadgesMainStyle::Alert,
+    size: UIBadgesMainSize::Small,
+    attributes: ['title' => 'Серверной логики пока нет: на рабочем сайте секция не видна'],
+);
+$drawSection = function (array $section, int $index, string $column) use ($hasTabs, $tabIds, $testDataBadge): string {
     $id = 'sf-form-section-' . $column . '-' . $index;
     $tabAttr = $hasTabs ? ' data-sf-tab="' . $tabIds[$section['tab']] . '"' : '';
 
     return '<section class="form-section form-section_open"' . $tabAttr . ' data-sf-form-section>'
         . '<h2 class="form-section__title"><button type="button" class="form-section__head" aria-expanded="true"'
         . ' aria-controls="' . $id . '"><span class="form-section__name">' . $section['title'] . '</span>'
+        . ($section['isTestData'] ? $testDataBadge : '')
         . renderIcon('chevron-m-down', 'form-section__chevron') . '</button></h2>'
         . '<div class="form-section__body" id="' . $id . '"><div class="form-section__grid">'
         . implode('', $section['inputs']) . '</div></div></section>';

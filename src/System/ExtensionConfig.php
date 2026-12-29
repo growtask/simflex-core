@@ -8,13 +8,15 @@ use Simflex\Core\Admin\NoticeSource;
 use Simflex\Core\Admin\Handler;
 use Simflex\Core\Admin\MenuItem;
 use Simflex\Core\Cron\CronJob;
+use Simflex\Core\Extensions\Content\ContentTemplate;
+use Simflex\Core\Extensions\Content\ContentTemplateBlock;
 
 /**
  * Настройки расширения (composer-пакета Simflex): файл `provider/extensions/<имя>.php` сайта возвращает
  * объект-наследник. Установщик пакетов копирует этот файл из `src/provider/extensions` пакета.
  *
  * Расширение объявляет маршруты, события, сервисы, консольные команды, а также свои компоненты, модули, задачи cron,
- * разделы админки, пункты меню админки и привилегии. Ядро объединяет их с объявлениями сайта; сайт главнее:
+ * разделы админки, пункты меню админки, привилегии и шаблоны страниц. Ядро объединяет их с объявлениями сайта; сайт главнее:
  * его наследник класса расширения заменяет сам класс (компонент, модуль, раздел), задача cron с тем же ключом —
  * задачу расширения, а пункты меню и привилегии он меняет в своих `Menu` и `Privilege`.
  */
@@ -48,6 +50,12 @@ abstract class ExtensionConfig
      *      (компоненты Catalog/CatalogSearch/CatalogSearchMain - `Simflex\Catalog\Layout\Components\Catalog\CatalogSearch\CatalogSearchMain`)
      */
     protected array $layoutSections = [];
+
+    /**
+     * @var list<string> скрипты расширения для всех страниц сайта (не админки): путь от корня пакета. Они слушают события
+     *      компонентов и шлют запросы через window.SfServer. На витрине `/ui` не подключаются
+     */
+    protected array $siteScripts = [];
 
     /** @var string composer-пакет расширения; пусто - `simflex/<name>` */
     protected string $package = '';
@@ -129,13 +137,65 @@ abstract class ExtensionConfig
      */
     public function getLayoutRoot(): ?string
     {
+        return $this->getPackageDirectory('src/Layout/Components');
+    }
+
+    /**
+     * Секции страниц объявлять не нужно: витрина находит их по папкам `Layout/Blocks/<Имя>`
+     *
+     * @return string|null папка секций страниц пакета (`src/Layout/Blocks`); null - пакет не установлен или папки нет
+     */
+    public function getLayoutBlocksRoot(): ?string
+    {
+        return $this->getPackageDirectory('src/Layout/Blocks');
+    }
+
+    /**
+     * @return list<string> полные пути скриптов расширения для страниц сайта ($siteScripts); файлов, которых нет в пакете, в списке нет
+     */
+    public function getSiteScripts(): array
+    {
+        $root = $this->siteScripts ? $this->getPackageDirectory('') : null;
+
+        return $root === null
+            ? []
+            : array_values(array_filter(array_map(static fn(string $path): string => "$root/$path", $this->siteScripts), is_file(...)));
+    }
+
+    /**
+     * @param string $path Папка от корня composer-пакета расширения
+     * @return string|null Полный путь; null - пакет не установлен или папки нет
+     */
+    private function getPackageDirectory(string $path): ?string
+    {
         $package = $this->package !== '' ? $this->package : 'simflex/' . $this->name;
         if (!InstalledVersions::isInstalled($package)) {
             return null;
         }
-        $root = InstalledVersions::getInstallPath($package) . '/src/Layout/Components';
+        $directory = InstalledVersions::getInstallPath($package) . '/' . $path;
 
-        return is_dir($root) ? (string)realpath($root) : null;
+        return is_dir($directory) ? (string)realpath($directory) : null;
+    }
+
+    /**
+     * Шаблоны страниц расширения, как в provider/templates.php сайта. Шаблон сайта с тем же ключом главнее
+     *
+     * @return array<string, ContentTemplate> ключ => шаблон; ключ - с именем расширения (catalog_product)
+     */
+    public function getContentTemplates(): array
+    {
+        return [];
+    }
+
+    /**
+     * Блоки полей, которые расширение добавляет в шаблоны ядра и других расширений: его секции на их страницах.
+     * Нет такого шаблона - блоки не нужны; шаблон, который сайт объявил сам, не меняется
+     *
+     * @return array<string, list<ContentTemplateBlock>> ключ шаблона => блоки
+     */
+    public function getContentTemplateBlocks(): array
+    {
+        return [];
     }
 
     /**

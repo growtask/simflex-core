@@ -259,6 +259,7 @@ abstract class ConfigBase
             'migrate' => \Simflex\Core\DB\Cli\Migrator::class,
             'layout' => \Simflex\Core\Layout\ConsoleLayout::class,
             'cron' => \Simflex\Core\Cron\ConsoleCron::class,
+            'site' => \Simflex\Core\Console\ConsoleSite::class,
         ];
         foreach (ExtensionConfig::getAll() as $config) {
             $commands = array_merge($commands, $config->getCommands());

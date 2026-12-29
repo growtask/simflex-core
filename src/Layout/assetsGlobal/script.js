@@ -506,3 +506,276 @@
         });
     });
 })();
+
+/**
+ * Связь компонентов с сервером. Компоненты только сообщают о действиях (события sf:*), запросы шлют скрипты
+ * расширений (ExtensionConfig::$siteScripts) через window.SfServer:
+ *   request(url, data, {method})  - запрос и ответ JSON (конверт JSON API); при ошибке бросает SfServer.Error
+ *                                   {message, status, code, errors}. data - объект или FormData (файлы, поле csrf).
+ *                                   Тело JSON защищает от запросов с чужих сайтов: сервер принимает его без токена
+ *   run(element, action)          - выполняет action, пока она идёт, элемент занят (aria-busy, isBusy()): повторное
+ *                                   нажатие не проходит. Ошибка показывается тостом. true - действие удалось
+ *   toast(message, type, options) - тост; без стопки тостов на странице ничего не делает
+ *   setCount(name, number)        - счётчики [data-sf-count="<name>"] (шапка, вкладки): 0 - скрыты
+ *   refresh(name)                 - перечитывает со страницы части [data-sf-refresh="<name>"] без перезагрузки
+ *   submit(form)                  - отправка формы: ошибки полей у полей, прочие тостом
+ * Форма form[data-sf-submit] отправляется сама; успех - событие sf:form-success {data} и тост из data-success.
+ */
+(() => {
+    if (window.SfServer) {
+        return;
+    }
+    const NETWORK = 'Нет связи с сервером. Проверьте интернет и повторите';
+    const SERVER = 'Не удалось выполнить действие, попробуйте позже';
+
+    class ServerError extends Error {
+        constructor(message, {status = 0, code = 0, errors = {}} = {}) {
+            super(message);
+            Object.assign(this, {status, code, errors});
+        }
+    }
+
+    const request = async (url, data = {}, {method = 'POST'} = {}) => {
+        const isForm = data instanceof FormData;
+        const options = {
+            method,
+            credentials: 'same-origin',
+            headers: {'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest'},
+        };
+        if (method !== 'GET') {
+            options.body = isForm ? data : JSON.stringify(data);
+            if (!isForm) {
+                options.headers['Content-Type'] = 'application/json';
+            }
+        }
+        let response;
+        try {
+            response = await fetch(url, options);
+        } catch (e) {
+            throw new ServerError(NETWORK);
+        }
+        let answer;
+        try {
+            answer = await response.json();
+        } catch (e) {
+            throw new ServerError(SERVER, {status: response.status});
+        }
+        const error = answer?.error;
+        if (!response.ok || error?.code) {
+            throw new ServerError(error?.message || SERVER, {status: response.status, code: error?.code, errors: error?.errors || {}});
+        }
+        return answer;
+    };
+
+    const toast = (message, type = 'default', options = {}) => window.sfToast?.(message, {type, ...options}) ?? null;
+
+    const busy = new WeakSet();
+    const isBusy = (element) => busy.has(element);
+    const run = async (element, action) => {
+        if (busy.has(element)) {
+            return false;
+        }
+        busy.add(element);
+        element.setAttribute('aria-busy', 'true');
+        try {
+            await action();
+            return true;
+        } catch (error) {
+            if (!(error instanceof ServerError)) {
+                console.error(error);
+            }
+            toast(error instanceof ServerError ? error.message : SERVER, 'error');
+            return false;
+        } finally {
+            busy.delete(element);
+            element.removeAttribute('aria-busy');
+        }
+    };
+
+    const setCount = (name, number) => document.querySelectorAll(`[data-sf-count="${name}"]`).forEach((node) => {
+        node.textContent = String(number);
+        node.hidden = !number;
+    });
+
+    /*----------ОБНОВЛЕНИЕ ЧАСТИ СТРАНИЦЫ-----------*/
+    const FOCUSABLE = 'a[href], button, input, select, textarea';
+    const loaded = (node) => new Promise((resolve) => {
+        node.onload = node.onerror = resolve;
+    });
+    // новой части могут быть нужны стили и скрипты компонентов, которых на странице ещё не было
+    const addStyles = (page) => Promise.all([...page.querySelectorAll('link[rel="stylesheet"][href]')].map((link) => {
+        const current = [...document.querySelectorAll('link[rel="stylesheet"][href]')];
+        if (current.some((node) => node.href === link.href)) {
+            return null;
+        }
+        // тот же файл с другой версией (режим разработки) заменяется, прочие встают перед стилями сайта
+        const old = current.find((node) => new URL(node.href).pathname === new URL(link.href).pathname);
+        const node = document.importNode(link, true);
+        const ready = loaded(node).then(() => old?.remove());
+        old || current.length ? (old || current[0]).before(node) : document.head.append(node);
+        return ready;
+    }));
+    const addScripts = (page) => Promise.all([...page.querySelectorAll('script[src]')].map((script) => {
+        if ([...document.scripts].some((node) => node.src === script.src)) {
+            return null;
+        }
+        // скрипт, вставленный через importNode, браузер не выполняет
+        const node = document.createElement('script');
+        node.src = script.src;
+        node.async = false;
+        const ready = loaded(node);
+        document.body.append(node);
+        return ready;
+    }));
+    const versions = {};
+    const refresh = async (name) => {
+        const selector = `[data-sf-refresh="${name}"]`;
+        if (!document.querySelector(selector)) {
+            return;
+        }
+        const version = versions[name] = (versions[name] || 0) + 1;
+        let html;
+        try {
+            const response = await fetch(location.href, {credentials: 'same-origin', cache: 'no-store'});
+            html = response.ok ? await response.text() : '';
+        } catch (e) {
+            html = '';
+        }
+        // пришёл ответ на более ранний запрос - покажется следующий
+        if (version !== versions[name]) {
+            return;
+        }
+        if (!html) {
+            throw new ServerError(NETWORK);
+        }
+        const page = new DOMParser().parseFromString(html, 'text/html');
+        await addStyles(page);
+        const fresh = [...page.querySelectorAll(selector)];
+        document.querySelectorAll(selector).forEach((part, i) => {
+            if (!fresh[i]) {
+                part.remove();
+                return;
+            }
+            // фокус остаётся на том же по счёту элементе; части с другим составом получают фокус целиком
+            const before = [...part.querySelectorAll(FOCUSABLE)];
+            const index = before.indexOf(document.activeElement);
+            const node = document.importNode(fresh[i], true);
+            part.replaceWith(node);
+            if (index >= 0) {
+                const after = [...node.querySelectorAll(FOCUSABLE)];
+                if (after.length === before.length) {
+                    after[index].focus({preventScroll: true});
+                } else {
+                    node.tabIndex = -1;
+                    node.focus({preventScroll: true});
+                }
+            }
+        });
+        await addScripts(page);
+        document.dispatchEvent(new CustomEvent('sf:refresh', {detail: {name}}));
+    };
+
+    /*----------ФОРМЫ-----------*/
+    const errorBox = (field) => {
+        const host = field.closest('.text-input__wrapper, .textarea__wrapper, .checkbox, .select') || field.parentElement;
+        let box = host.querySelector('.text-input__error-message, .textarea__message, .form-error');
+        if (!box) {
+            box = document.createElement('span');
+            box.className = 'form-error';
+            host.append(box);
+        }
+        return {host, box};
+    };
+    const clearError = (field) => {
+        if (field?.getAttribute?.('aria-invalid') !== 'true') {
+            return;
+        }
+        const {host, box} = errorBox(field);
+        box.textContent = '';
+        box.hidden = true;
+        host.classList.remove('is-error');
+        field.removeAttribute('aria-invalid');
+        field.removeAttribute('aria-describedby');
+    };
+    const showErrors = (form, errors) => {
+        const lost = [];
+        let first = null;
+        Object.entries(errors).forEach(([name, message]) => {
+            const item = form.elements[name] || form.elements[`${name}[]`];
+            const field = item instanceof RadioNodeList ? item[0] : item;
+            if (!field || field.type === 'hidden') {
+                lost.push(message);
+                return;
+            }
+            const {host, box} = errorBox(field);
+            box.id ||= `sf-error-${Math.random().toString(36).slice(2, 9)}`;
+            box.textContent = message;
+            box.hidden = false;
+            box.classList.remove('hidden');
+            host.classList.add('is-error');
+            field.setAttribute('aria-invalid', 'true');
+            field.setAttribute('aria-describedby', box.id);
+            first ||= field;
+        });
+        first?.focus();
+        return lost;
+    };
+
+    const collect = (form) => {
+        const data = new FormData(form);
+        // с файлами форма уходит как есть (нужно поле csrf), без них - телом JSON
+        if ([...data.values()].some((value) => value instanceof File && value.size)) {
+            return data;
+        }
+        const body = {};
+        for (const [name, value] of data.entries()) {
+            if (value instanceof File) {
+                continue;
+            }
+            if (name.endsWith('[]')) {
+                (body[name.slice(0, -2)] ||= []).push(value);
+            } else {
+                body[name] = value;
+            }
+        }
+        return body;
+    };
+
+    const submit = (form) => {
+        [...form.elements].forEach(clearError);
+        const button = form.querySelector('[type="submit"]');
+        const load = (on) => button && window.SfUi?.buttonLoad?.(button, on);
+        return run(form, async () => {
+            load(true);
+            try {
+                const answer = await request(form.getAttribute('action') || location.href, collect(form));
+                if (form.dataset.success) {
+                    toast(form.dataset.success, 'success');
+                }
+                form.dispatchEvent(new CustomEvent('sf:form-success', {bubbles: true, detail: {data: answer}}));
+            } catch (error) {
+                const errors = Object.keys(error.errors || {}).length ? showErrors(form, error.errors) : [error.message];
+                if (errors.length) {
+                    throw new ServerError(errors.join('. '), error);
+                }
+            } finally {
+                load(false);
+            }
+        });
+    };
+
+    document.addEventListener('submit', (event) => {
+        const form = event.target.closest('form[data-sf-submit]');
+        if (form && !event.defaultPrevented) {
+            event.preventDefault();
+            submit(form);
+        }
+    });
+    ['input', 'change'].forEach((type) => document.addEventListener(type, (event) => {
+        if (event.target.form?.matches('[data-sf-submit]')) {
+            clearError(event.target);
+        }
+    }));
+
+    window.SfServer = {Error: ServerError, request, run, isBusy, toast, setCount, refresh, submit};
+})();

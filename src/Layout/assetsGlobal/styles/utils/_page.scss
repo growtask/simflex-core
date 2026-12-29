@@ -1,0 +1,26 @@
+/*
+ * Каркас страницы (Figma, страница Template): поля, отступы секций и заголовок секции.
+ * Секция (Layout/Blocks) выводит <section class="page-section">, внутри - .page-section__title и содержимое.
+ * Стили лежат в слое utilities, поэтому style.scss секции переопределяет их без повышения веса.
+ */
+
+/* Поля страницы: 250 / 45 / 16 / 16. Переменная нужна блокам, которые выходят за поля или задают их сами */
+:root {
+    @include spacing(--page-gutter, 250px, 45px, 16px, 16px);
+}
+
+/* Отступы сверху и снизу 80 / 80 / 40 / 40, между заголовком и содержимым 40 / 40 / 32 / 32 */
+.page-section {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding-inline: var(--page-gutter);
+    @include spacing(padding-block, 80px, 80px, 40px, 40px);
+    @include spacing(gap, 40px, 40px, 32px, 32px);
+}
+
+.page-section__title {
+    @include h2;
+    margin: 0;
+    color: var(--color-main-gray-black);
+}

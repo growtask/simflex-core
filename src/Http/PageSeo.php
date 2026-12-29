@@ -47,6 +47,15 @@ class PageSeo
     }
 
     /**
+     * Сбрасывает заголовок и мета-теги, в том числе зафиксированные
+     */
+    public static function reset(): void
+    {
+        static::$title = static::$description = static::$keywords = static::$metatags = static::$metaRaw = '';
+        static::$isFinal = static::$isExactTitle = false;
+    }
+
+    /**
      * Добавляет произвольную строку в head
      */
     public static function addMetaRaw(string $str): void

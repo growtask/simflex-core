@@ -2,6 +2,8 @@
 
 namespace Simflex\Core\Extensions\Content;
 
+use Simflex\Core\Admin\Fields\FieldString;
+use Simflex\Core\Admin\Fields\FieldText;
 use Simflex\Core\Admin\Table\FieldDefinition;
 
 /**
@@ -15,12 +17,27 @@ readonly class ContentTemplateBlock
      * @param FieldDefinition[] $fields
      * @param string $pos Колонка формы: left|right
      * @param string $tab Вкладка формы (как FieldDefinition::$tab)
+     * @param bool $isTestData Секция на тестовых данных: у заголовка блока надпись «Тестовые данные»
      */
     public function __construct(
         public string $label,
         public array $fields,
         public string $pos = 'left',
         public string $tab = '',
+        public bool $isTestData = false,
     ) {
+    }
+
+    /**
+     * Блок «Мета» в правой колонке: заголовок окна, ключевые слова и описание. Страница применяет их через
+     * Content::setPageSeo()
+     */
+    public static function meta(): self
+    {
+        return new self('Мета', [
+            new FieldDefinition(name: 'meta_title', class: FieldString::class, label: 'Заголовок'),
+            new FieldDefinition(name: 'meta_kw', class: FieldText::class, label: 'Ключевые слова'),
+            new FieldDefinition(name: 'meta_de', class: FieldText::class, label: 'Описание'),
+        ], pos: 'right');
     }
 }

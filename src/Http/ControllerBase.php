@@ -31,7 +31,7 @@ class ControllerBase extends ComponentBase
     protected function fallback(): string
     {
         // отдаем 404
-        $this->response->redirectNow('/404');
+        $this->response->notFound();
     }
 
     /**

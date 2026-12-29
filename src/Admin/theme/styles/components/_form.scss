@@ -101,6 +101,11 @@
         @include h5;
     }
 
+    /* надпись у заголовка: шеврон остаётся у правого края */
+    &__badge {
+        margin-right: auto;
+    }
+
     &__chevron {
         flex-shrink: 0;
         fill: currentColor;

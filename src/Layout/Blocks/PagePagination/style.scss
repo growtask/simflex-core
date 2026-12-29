@@ -1,0 +1,25 @@
+/* Пагинация (Figma: pagination): номера слева, переход по номеру справа; на tablet и mobile только номера */
+.page-pagination {
+    padding-top: 0;
+    @include spacing(padding-bottom, 40px, 40px, 32px, 32px);
+    @include spacing(gap, 20px, 20px, 16px, 16px);
+
+    .pagination {
+        justify-content: space-between;
+    }
+
+    @include Tablet {
+        .pagination__search {
+            display: none;
+        }
+    }
+    @include Mobile {
+        .pagination__pages {
+            justify-content: flex-start;
+        }
+
+        .pagination__search {
+            display: none;
+        }
+    }
+}

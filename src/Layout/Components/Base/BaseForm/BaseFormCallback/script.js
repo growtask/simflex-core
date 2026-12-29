@@ -20,6 +20,7 @@
             if (!this.form || !this.resultBox) {
                 return;
             }
+            this.modal = document.getElementById(`${this.form.id}-result`);
             this.submitButton = this.form.querySelector('.callback__submit');
             this.sending = false;
 
@@ -30,12 +31,14 @@
             // ошибка поля пропадает, когда его начинают править
             this.form.addEventListener('input', event => this.clearError(event.target));
             this.form.addEventListener('change', event => this.clearError(event.target));
-            this.root.addEventListener('click', event => {
+            // окно результата при открытии переезжает в body
+            [this.root, this.modal].forEach(host => host?.addEventListener('click', event => {
                 const action = event.target.closest('[data-callback-action]');
                 if (action) {
+                    event.stopPropagation();
                     this.handleAction(action.getAttribute('data-callback-action'));
                 }
-            });
+            }));
 
             // ошибки, пришедшие с сервера при выводе формы
             const initial = root.getAttribute('data-errors');
@@ -171,37 +174,38 @@
 
             this.setSending(true);
             try {
-                const response = await fetch(this.form.getAttribute('action'), {
-                    method: 'POST',
-                    body: JSON.stringify(Object.fromEntries(new FormData(this.form))),
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-Requested-With': 'XMLHttpRequest',
-                        'Accept': 'application/json',
-                    },
-                    credentials: 'same-origin',
-                });
-                // ответ - конверт JSON API: {error: {code, message, errors}}
-                const data = await response.json();
+                // форма без адреса - образец на тестовых данных: сразу показывает успех
+                const action = this.form.getAttribute('action');
+                if (action) {
+                    await window.SfServer.request(action, Object.fromEntries(new FormData(this.form)));
+                }
                 this.setSending(false);
-                const errors = data?.error?.errors ?? {};
-                if (response.ok && !data?.error?.code) {
-                    this.showResult('success');
-                } else if (Object.keys(errors).length) {
-                    this.showErrors(errors);
+                this.showResult('success');
+            } catch (error) {
+                this.setSending(false);
+                if (Object.keys(error.errors ?? {}).length) {
+                    this.showErrors(error.errors);
                 } else {
                     this.showResult('error');
                 }
-            } catch (e) {
-                this.setSending(false);
-                this.showResult('error');
             }
         }
 
-        /** Результат встаёт на место формы */
+        /** Результат встаёт на место формы, а с окном результата (resultModal) - в окно */
         showResult(type) {
             const template = this.root.querySelector(`[data-callback-template="${type}"]`);
             if (!template) {
+                return;
+            }
+            if (this.modal && window.SimflexModal) {
+                const box = this.modal.querySelector('[data-callback-modal-result]');
+                box.replaceChildren(template.content.cloneNode(true));
+                this.modal.querySelector('.modal__dialog')
+                    .setAttribute('aria-label', box.querySelector('.result__title')?.textContent ?? '');
+                if (type === 'success') {
+                    this.reset();
+                }
+                window.SimflexModal.open(this.modal.id, this.submitButton);
                 return;
             }
             this.resultBox.replaceChildren(template.content.cloneNode(true));
@@ -221,7 +225,17 @@
             this.root.classList.remove('callback-state_success', 'callback-state_error');
         }
 
+        reset() {
+            this.form.reset();
+            this.form.querySelectorAll('.textarea__field, .text-input__field')
+                .forEach(el => el.dispatchEvent(new Event('input', {bubbles: true})));
+        }
+
         handleAction(action) {
+            if (this.modal) {
+                window.SimflexModal.close(this.modal.id);
+                return;
+            }
             if (action === 'retry') {
                 this.showForm();
                 const first = this.form.querySelector('input:not([type="hidden"]):not([tabindex="-1"]), textarea');
@@ -232,9 +246,7 @@
             }
 
             // reset: форма очищается; в окне Modal окно закрывается
-            this.form.reset();
-            this.form.querySelectorAll('.textarea__field').forEach(el => el.dispatchEvent(new Event('input', {bubbles: true})));
-            this.form.querySelectorAll('.text-input__field').forEach(el => el.dispatchEvent(new Event('input', {bubbles: true})));
+            this.reset();
             this.showForm();
             const modal = this.root.closest('.modal');
             if (modal && window.SimflexModal) {

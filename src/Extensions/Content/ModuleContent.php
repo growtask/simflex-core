@@ -26,7 +26,7 @@ class ModuleContent extends ModuleBase
         if ($cnt_limit) {
             $query->limit((int)$cnt_limit);
         }
-        $rows = $query->all();
+        $rows = Content::onlyVisible($query)->all();
 
         if (!count($rows)) {
             return '';

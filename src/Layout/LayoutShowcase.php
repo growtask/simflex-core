@@ -14,7 +14,10 @@ use Simflex\Core\System\ExtensionConfig;
  * Компоненты ищутся в Layout/Components ядра, в src/Layout/Components расширений (разделы, которые расширение
  * объявило в ExtensionConfig::$layoutSections, например Catalog) и в Layout/Components сайта. Компонент сайта с тем
  * же путём (UI/UIBadges/UIBadgesMain, Catalog/CatalogSearch/CatalogSearchMain) переопределяет компонент ядра или расширения: его demo.tpl заменяет ядровый. Если у сайта
- * его нет, берётся файл ядра, но он рисует класс ядра: чтобы показать сайтовую версию, добавьте в сайт свой demo.tpl.
+ * его нет, берётся файл ядра. Заменённые сайтом layout.tpl, стили и скрипт он показывает, а свой класс сайта (Layout.php) -
+ * нет: для него добавьте в сайт свой demo.tpl.
+ * Секции страниц (раздел «Секции», ключ Blocks/Benefits) ищутся так же, но в Layout/Blocks ядра, расширений и сайта:
+ * раздел общий для всех пакетов, объявлять секции не нужно, описаний Figma у них нет.
  * Витрина (страница) живёт в шаблоне сайта и работает только в режиме разработки.
  */
 class LayoutShowcase
@@ -22,8 +25,14 @@ class LayoutShowcase
     /** Имя файла демо в папке компонента */
     public const DEMO_FILE = 'demo.tpl';
 
-    /** Разделы витрины ядра: папка в Layout/Components => название; разделы расширений - getSections() */
-    public const SECTIONS = ['UI' => 'UI-компоненты', 'Parts' => 'Части страниц', 'Base' => 'Базовые компоненты', 'Services' => 'Услуги', 'Promo' => 'Промо', 'Info' => 'Информация', 'Email' => 'Письма'];
+    /** Файлы сайта, по которым видно, что он меняет компонент: хватает одного */
+    protected const array SITE_FILES = ['Layout.php', self::DEMO_FILE, 'layout.tpl', 'style.scss', 'style.css', 'script.js'];
+
+    /** Раздел секций страниц: папка Layout/Blocks ядра, расширений и сайта */
+    public const SECTION_BLOCKS = 'Blocks';
+
+    /** Разделы витрины ядра: папка в Layout/Components (секции - Layout/Blocks) => название; разделы расширений - getSections() */
+    public const SECTIONS = ['UI' => 'UI-компоненты', 'Parts' => 'Части страниц', 'Base' => 'Базовые компоненты', 'Services' => 'Услуги', 'Promo' => 'Промо', 'Info' => 'Информация', 'Email' => 'Письма', self::SECTION_BLOCKS => 'Секции'];
 
     /** Названия групп (папок блоков), которые отличаются от имени папки */
     public const GROUP_TITLES = ['Other' => 'Прочее (нет в Figma)'];
@@ -74,7 +83,11 @@ class LayoutShowcase
         foreach (static::roots() as $root) {
             $core += static::scan($root['root'], $root['sections']);
         }
-        $site = static::scan(static::siteRoot(), array_keys($sections));
+        foreach (static::blockRoots() as $root) {
+            $core += static::scan($root, [static::SECTION_BLOCKS]);
+        }
+        $site = static::scan(static::siteRoot(), array_diff(array_keys($sections), [static::SECTION_BLOCKS]), static::SITE_FILES)
+            + static::scan(static::siteRoot(static::SECTION_BLOCKS), [static::SECTION_BLOCKS], static::SITE_FILES);
         $components = [];
         foreach (array_keys($core + $site) as $key) {
             $sectionKey = strstr($key, '/', true);
@@ -91,8 +104,8 @@ class LayoutShowcase
                 'section' => $sectionKey,
                 'group' => $group,
                 'name' => basename($key),
-                'package' => static::packageOf($sectionKey),
-                'root' => static::packageRoot($sectionKey),
+                'package' => static::packageOf($key),
+                'root' => static::packageRoot($key),
                 'inCore' => isset($core[$key]),
                 'inSite' => isset($site[$key]),
                 'overrides' => isset($core[$key]) && isset($site[$key]),
@@ -100,12 +113,13 @@ class LayoutShowcase
                 'demoSource' => $demo[1],
             ];
         }
-        // порядок как на страницах Figma (его задают figma-docs.php), остальные - по алфавиту в конце
+        // порядок как на страницах Figma (его задают figma-docs.php), затем остальные по алфавиту, секции страниц - последними
         $figmaOrder = array_flip(array_keys(static::getAllFigmaDocs()));
         uksort($components, static fn(string $left, string $right): int => [
+            static::isBlock($left),
             $figmaOrder[$left] ?? PHP_INT_MAX,
             strtolower($left),
-        ] <=> [$figmaOrder[$right] ?? PHP_INT_MAX, strtolower($right)]);
+        ] <=> [static::isBlock($right), $figmaOrder[$right] ?? PHP_INT_MAX, strtolower($right)]);
 
         return $components;
     }
@@ -140,8 +154,8 @@ class LayoutShowcase
      */
     public static function getFiles(string $key): array
     {
-        $core = static::listFiles(static::packageRoot((string)strstr($key . '/', '/', true)) . '/' . $key);
-        $site = static::listFiles(static::siteRoot() . '/' . $key);
+        $core = static::listFiles(static::packageRoot($key) . '/' . $key);
+        $site = static::listFiles(static::siteRoot($key) . '/' . $key);
         $names = array_unique(array_merge(array_keys($core), array_keys($site)));
         sort($names, SORT_NATURAL | SORT_FLAG_CASE);
         $files = [];
@@ -243,7 +257,7 @@ class LayoutShowcase
             static::PACKAGE_CORE => [
                 'package' => static::PACKAGE_CORE,
                 'root' => static::coreRoot(),
-                'sections' => array_keys(static::SECTIONS),
+                'sections' => array_values(array_diff(array_keys(static::SECTIONS), [static::SECTION_BLOCKS])),
             ],
         ];
         foreach (static::packages() as $section => $package) {
@@ -254,30 +268,71 @@ class LayoutShowcase
         return array_values($roots);
     }
 
-    /** Пакет раздела: PACKAGE_CORE или имя расширения */
-    protected static function packageOf(string $section): string
+    /**
+     * @param string $key Ключ компонента или секции
+     * @return bool Это секция страницы (Blocks/Benefits)
+     */
+    public static function isBlock(string $key): bool
     {
-        return static::packages()[$section]['package'] ?? static::PACKAGE_CORE;
+        return $key === static::SECTION_BLOCKS || str_starts_with($key, static::SECTION_BLOCKS . '/');
     }
 
-    /** Папка компонентов пакета раздела */
-    protected static function packageRoot(string $section): string
+    /**
+     * Папки Layout пакетов, в которых есть секции (Layout/Blocks): ядро, затем расширения в порядке загрузки
+     *
+     * @return array<string, string> Пакет => папка, от которой считается ключ секции
+     */
+    protected static function blockRoots(): array
     {
-        return static::packages()[$section]['root'] ?? static::coreRoot();
+        $roots = [static::PACKAGE_CORE => __DIR__];
+        foreach (ExtensionConfig::getAll() as $extension) {
+            $root = $extension->getLayoutBlocksRoot();
+            if ($root !== null) {
+                $roots[$extension->name] = dirname($root);
+            }
+        }
+
+        return $roots;
     }
 
-    protected static function siteRoot(): string
+    /** Пакет компонента или секции: PACKAGE_CORE или имя расширения */
+    protected static function packageOf(string $key): string
     {
-        return Container::getPaths()->getRoot('Layout/Components');
+        if (static::isBlock($key)) {
+            foreach (static::blockRoots() as $package => $root) {
+                if (is_dir($root . '/' . $key)) {
+                    return $package;
+                }
+            }
+        }
+
+        return static::packages()[explode('/', $key)[0]]['package'] ?? static::PACKAGE_CORE;
+    }
+
+    /** Папка пакета, от которой считается ключ: Layout/Components, у секций - Layout */
+    protected static function packageRoot(string $key): string
+    {
+        if (static::isBlock($key)) {
+            return static::blockRoots()[static::packageOf($key)];
+        }
+
+        return static::packages()[explode('/', $key)[0]]['root'] ?? static::coreRoot();
+    }
+
+    /** Папка сайта, от которой считается ключ: Layout/Components, у секций - Layout */
+    protected static function siteRoot(string $key = ''): string
+    {
+        return Container::getPaths()->getRoot(static::isBlock($key) ? 'Layout' : 'Layout/Components');
     }
 
     /**
      * Папки компонентов разделов витрины
      *
      * @param list<string> $sections Разделы (папки в корне)
+     * @param list<string> $names Файлы, по которым папка считается компонентом
      * @return array<string, true> Ключ - путь папки от корня компонентов
      */
-    protected static function scan(string $root, array $sections): array
+    protected static function scan(string $root, array $sections, array $names = ['Layout.php', self::DEMO_FILE]): array
     {
         $keys = [];
         foreach ($sections as $section) {
@@ -289,7 +344,7 @@ class LayoutShowcase
             );
             /** @var \SplFileInfo $file */
             foreach ($iterator as $file) {
-                if (in_array($file->getFilename(), ['Layout.php', static::DEMO_FILE], true)) {
+                if (in_array($file->getFilename(), $names, true)) {
                     $keys[str_replace('\\', '/', substr($file->getPath(), strlen($root) + 1))] = true;
                 }
             }
@@ -305,11 +360,11 @@ class LayoutShowcase
      */
     protected static function pick(string $key, string $name, bool $inCore, bool $inSite): ?array
     {
-        $site = static::siteRoot() . '/' . $key . '/' . $name;
+        $site = static::siteRoot($key) . '/' . $key . '/' . $name;
         if ($inSite && is_file($site)) {
             return [$site, static::SOURCE_SITE];
         }
-        $core = static::packageRoot((string)strstr($key, '/', true)) . '/' . $key . '/' . $name;
+        $core = static::packageRoot($key) . '/' . $key . '/' . $name;
         if ($inCore && is_file($core)) {
             return [$core, static::SOURCE_CORE];
         }
