@@ -30,8 +30,13 @@ class FieldRelation extends Field
 
     public function input($value): string
     {
-        $id = $this->getRecordId();
-        $rows = $id ? $this->getRelated($id) : [];
+        // форма, показанная снова после ошибки сохранения, — с выбранными в ней записями
+        if ($this->getPosted() !== null) {
+            $rows = $this->getNames($this->getPostedIds());
+        } else {
+            $id = $this->getRecordId();
+            $rows = $id ? $this->getRelated($id) : [];
+        }
 
         return $this->render('tags', [
             'name' => $this->name,
@@ -54,8 +59,7 @@ class FieldRelation extends Field
             return '';
         }
 
-        $posted = array_map('intval', explode(',', (string)$this->getPosted()));
-        $posted = array_values(array_diff(array_unique(array_filter($posted)), [$id]));
+        $posted = array_values(array_diff($this->getPostedIds(), [$id]));
         $old = array_merge([$id], array_keys($this->getRelated($id)));
         $new = array_merge([$id], $posted);
 
@@ -74,6 +78,32 @@ class FieldRelation extends Field
         });
 
         return '';
+    }
+
+    /**
+     * @return list<int>
+     */
+    protected function getPostedIds(): array
+    {
+        return array_values(array_unique(array_filter(array_map('intval', explode(',', (string)$this->getPosted())))));
+    }
+
+    /**
+     * @param list<int> $ids
+     * @return array<int, string> Подписи записей: id => подпись, в порядке выбора
+     */
+    protected function getNames(array $ids): array
+    {
+        if (!$ids) {
+            return [];
+        }
+        $rows = (new AQ())->asArray()->from($this->table)
+            ->select([DB::wrapName($this->tablePk) . ' AS id', DB::wrapName((string)$this->params['name']) . ' AS name'])
+            ->where([$this->tablePk => $ids])
+            ->all();
+        $names = array_map('strval', array_column($rows, 'name', 'id'));
+
+        return array_replace(array_intersect_key(array_flip($ids), $names), $names);
     }
 
     /**

@@ -4,9 +4,11 @@ namespace Simflex\Core\Admin\Table;
 
 use Simflex\Core\Admin\Fields\FieldMultiKey;
 use Simflex\Core\Admin\Fields\FieldAlias;
+use Simflex\Core\Admin\Fields\FieldBool;
 use Simflex\Core\Admin\Fields\DateRange;
 use Simflex\Core\Admin\Fields\FieldDate;
 use Simflex\Core\Admin\Fields\FieldDateTime;
+use Simflex\Core\Admin\Fields\FieldDouble;
 use Simflex\Core\Admin\Fields\FieldFile;
 use Simflex\Core\Admin\Fields\FieldImage;
 use Simflex\Core\Admin\Fields\FieldPassword;
@@ -1164,6 +1166,9 @@ abstract class Table extends Handler
 
         if ($this->request->post()) {
             $row = $this->request->post() + $row;
+            if ($isAdd && $this->isSaveFailed()) {
+                $row = $this->withPosted($row);
+            }
         }
 
         $pk = 0;
@@ -1173,17 +1178,8 @@ abstract class Table extends Handler
             if ($rrow = $this->getQuery()->where($where)->fetchOne()) {
                 $row = $rrow;
                 $version = $this->getVersion($rrow);
-                if ($this->conflict) {
-                    // не сохранили из-за чужой правки — в форме остаются отправленные значения, не затёртые записью
-                    foreach ($this->fields as $field) {
-                        $posted = $this->request->post($field->name);
-                        if (is_string($posted)) {
-                            $row[$field->name] = $posted;
-                        }
-                    }
-                    if (array_key_exists('params', $row) && is_array($this->request->post('params'))) {
-                        $row['params'] = serialize($this->getPostedParams());
-                    }
+                if ($this->isSaveFailed()) {
+                    $row = $this->withPosted($row);
                 }
                 if ($this->title) {
                     $title = $this->title;
@@ -1300,6 +1296,51 @@ abstract class Table extends Handler
 
         $this->formBeforeOutput($row);
         return $ui . $this->render(__DIR__ . '/tpl/form.tpl', get_defined_vars());
+    }
+
+    /**
+     * Запись не сохранили (ошибка в значениях или чужая правка), и форма показывается снова
+     */
+    protected function isSaveFailed(): bool
+    {
+        return $this->conflict || $this->errors;
+    }
+
+    /**
+     * Значения записи, поверх которых — отправленные из формы: введённое не теряется, пока запись не сохранена.
+     * Поля, которые форма не меняет (только чтение, пароль, пустой файл или дата), остаются из записи
+     *
+     * @param array<string, mixed> $row
+     * @return array<string, mixed>
+     */
+    protected function withPosted(array $row): array
+    {
+        foreach ($this->fields as $field) {
+            if ($field->readonly || $field->hidden || $field instanceof FieldPassword) {
+                continue;
+            }
+            $posted = $this->request->post($field->name);
+            if ($field instanceof FieldBool) {
+                // выключенный переключатель не отправляется
+                $posted = $posted === null ? '0' : '1';
+            } elseif (!is_string($posted)) {
+                continue;
+            } elseif ($field instanceof FieldFile || $field instanceof FieldDouble) {
+                // имя файла из его адреса; число с запятой
+                $posted = (string)$field->getPOST();
+            }
+            if ($posted === '' && ($field instanceof FieldFile || $field instanceof FieldDateTime && !$field->e2n)) {
+                continue;
+            }
+            $row[$field->name] = $posted;
+            // значение, заданное полю разделом (formFieldInput()), — из записи
+            $field->value = '';
+        }
+        if (array_filter($this->params)) {
+            $row['params'] = serialize($this->getPostedParams());
+        }
+
+        return $row;
     }
 
     protected function formBeforeOutput(array &$row): void
