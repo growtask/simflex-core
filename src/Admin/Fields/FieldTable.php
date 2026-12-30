@@ -93,6 +93,33 @@ class FieldTable extends Field
         return json_encode(['s' => $struct, 'v' => $values], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
     }
 
+    public function show($row): string
+    {
+        return $this->showDetail($row);
+    }
+
+    /**
+     * В списке и карточке записи — превью первой картинки (строки по колонке order), без колонки image — число строк
+     */
+    public function showDetail($row): string
+    {
+        $data = json_decode((string)($row[$this->name] ?? ''), true);
+        $rows = is_array($data) && is_array($data['v'] ?? null) ? $data['v'] : [];
+        $struct = $data['s'] ?? json_decode((string)($this->params['struct'] ?? ''), true)['s'] ?? [];
+        $imageColumn = array_column($struct, 'n', 't')['image'] ?? null;
+        if ($imageColumn === null) {
+            return $this->cell((string)count($rows), 'num');
+        }
+
+        usort($rows, static fn($a, $b) => (int)($a['order'] ?? 0) <=> (int)($b['order'] ?? 0));
+        $images = array_values(array_filter(array_column($rows, $imageColumn)));
+
+        return $this->render('image-preview', [
+            'src' => (string)($images[0] ?? ''),
+            'defaultImg' => asset('img/default-img.png'),
+        ]);
+    }
+
     public function input($value): string
     {
         $value = (string)$value;

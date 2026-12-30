@@ -3,6 +3,7 @@
 namespace Simflex\Core;
 
 use Dotenv\Dotenv;
+use Simflex\Core\Admin\Auth;
 use Simflex\Core\Admin\Page as AdminPage;
 use Simflex\Core\Admin\Plugins\Editor\Editor;
 use Simflex\Core\Auth\Auth\BasicAuthMiddleware;
@@ -123,7 +124,12 @@ class Kernel
         $this->initLogger();
 
         if ($location === Location::Admin) {
-            $this->getAdminCsrfRejection(Container::getRequest() ?? new HtmlRequest())?->send();
+            $request = Container::getRequest() ?? new HtmlRequest();
+            $rejection = $this->getAdminCsrfRejection($request);
+            if ($rejection && !$request->isAjax() && $request->getPath() === AdminPage::url('login')) {
+                Auth::rejectExpiredForm($request->request('r'));
+            }
+            $rejection?->send();
         }
 
         Log::debug('Simflex Framework v' . getSimflexVersion());

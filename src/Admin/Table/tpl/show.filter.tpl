@@ -88,6 +88,7 @@ $reset = Page::get()->getPath() . '?' . http_build_query(['filter' => [$field->n
                 size: UIButtonsMainSize::Small,
                 theme: $buttonTheme,
                 attributes: ['data-sf-th-filter-apply' => ''],
+                loader: true,
             ) ?>
             <?= Button::drawUIButtonsMain(
                 className: 'th-filter__reset',

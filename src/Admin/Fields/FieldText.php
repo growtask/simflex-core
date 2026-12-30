@@ -76,13 +76,10 @@ class FieldText extends Field
     protected function getEditorOptions(): array
     {
         $recordId = $this->tablePk !== '' ? $this->getRecordId() : 0;
-        $autosaveKey = $recordId && $this->table !== ''
-            ? 'sf-' . $this->table . '-' . $recordId . '-' . $this->inputName()
-            : '';
-
         // файлы записи — в своей папке: public/uf/images/<таблица>/<запись>/ (новая запись — /<таблица>/)
         $mediaPath = $this->table !== '' ? '/' . $this->table . ($recordId ? '/' . $recordId : '') : '/';
-        $options = Editor::getInitOptions($this->getEditorPreset(), !$this->readonly, $autosaveKey, $mediaPath);
+        // без черновика в браузере: текст сохраняется только вместе с записью
+        $options = Editor::getInitOptions($this->getEditorPreset(), !$this->readonly, mediaPath: $mediaPath);
         if ($this->placeholder !== '') {
             $options['placeholder'] = $this->placeholder;
         }

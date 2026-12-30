@@ -168,6 +168,7 @@ $save = fn(string $class) => Button::drawUIButtonsMain(
     size: UIButtonsMainSize::Small,
     theme: $buttonTheme,
     attributes: ['type' => 'submit', 'name' => 'submit_apply'],
+    loader: true,
     iconLeft: 'check',
 );
 ?>
@@ -203,6 +204,7 @@ $save = fn(string $class) => Button::drawUIButtonsMain(
                 size: UIButtonsMainSize::Small,
                 theme: $buttonTheme,
                 attributes: ['type' => 'submit', 'name' => $this::OVERWRITE_FIELD, 'value' => '1'],
+                loader: true,
             ) . Button::drawUIButtonsMain(
                 text: 'Открыть их версию',
                 link: '?action=form&' . $this->pk->name . '=' . (int)($row[$this->pk->name] ?? 0),
@@ -295,6 +297,7 @@ $save = fn(string $class) => Button::drawUIButtonsMain(
             size: UIButtonsMainSize::Small,
             theme: $buttonTheme,
             attributes: ['type' => 'submit', 'name' => 'submit_save'],
+            loader: true,
         ) ?>
         <?= Button::drawUIButtonsMain(
             className: 'edit-bar__cancel',

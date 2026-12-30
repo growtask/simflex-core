@@ -88,6 +88,53 @@ body {
     }
 }
 
+// загрузка кнопки-иконки: своего спиннера у Buttons/icon-small нет
+.btn-icon.loading {
+    position: relative;
+    pointer-events: none;
+
+    .btn-icon__icon {
+        opacity: 0;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        box-sizing: border-box;
+        border: 2px solid currentColor;
+        border-right-color: transparent;
+        border-radius: 50%;
+        animation: btn-icon-spin 800ms linear infinite;
+        @include spacing(width, 16px);
+        @include spacing(height, 16px);
+    }
+}
+
+@keyframes btn-icon-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+// загрузка кнопки в админке всегда без текста: спиннер по центру, в том числе у кнопок с иконкой (в ките у них
+// спиннер встаёт на место иконки, а текст остаётся)
+.btn.loading:has(.btn__text):has(.btn__icon_left, .btn__icon_right) {
+    .btn__text,
+    .btn__icon {
+        opacity: 0;
+    }
+
+    .btn__icon_left,
+    .btn__icon_right {
+        display: inline-flex;
+    }
+
+    .btn__loader {
+        position: absolute;
+        order: 0;
+    }
+}
+
 .page {
     display: flex;
     flex-direction: column;
